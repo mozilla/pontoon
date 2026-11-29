@@ -280,7 +280,11 @@ export function EditorProvider({ children }: { children: React.ReactElement }) {
         handle.current.value,
       ]);
       next.focusField.current = next.fields[0];
-      setResult(buildMessageEntry(next.base, next.fields, buildOpts));
+      setResult(
+        next.sourceView
+          ? parseEntryFromFluentSource(sourceEntry, next.fields)
+          : buildMessageEntry(next.base, next.fields, buildOpts),
+      );
       return next;
     };
 
