@@ -33,7 +33,12 @@ export function getTermVariants(
     { keys: Set<string>; defaultKeys: Set<string> }
   >();
   for (const alt of value.alt) {
-    for (const [i, selector] of value.sel.entries()) {
+    for (const [i, sel] of value.sel.entries()) {
+      const selector = value.decl[sel]?.$;
+      if (!selector) {
+        continue;
+      }
+
       const rawKey = alt.keys[i];
       let key: string;
       const isDefault = typeof rawKey !== 'string';

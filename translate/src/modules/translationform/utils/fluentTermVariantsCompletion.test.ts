@@ -154,6 +154,38 @@ describe('getTermVariants', () => {
       { key: 'mugg', isDefault: true },
     ]);
   });
+
+  it('uses the variable name for function selectors', () => {
+    // Parsed from `{ NUMBER($n) -> ... }`
+    const value: FluentTermType['value'] = {
+      decl: {
+        n_1: { $: 'n', fn: 'number', attr: { 'fluent-fn': 'NUMBER' } },
+      },
+      sel: ['n_1'],
+      alt: [
+        { keys: ['one'], pat: ['one'] },
+        { keys: [{ '*': 'other' }], pat: ['other'] },
+      ],
+    };
+
+    expect(variantKeys(getTermVariants(value))).toEqual([
+      { selector: 'n', keys: ['one', 'other'] },
+    ]);
+  });
+
+  it('skips selectors without a variable', () => {
+    // Parsed from `{ "x" -> ... }`
+    const value: FluentTermType['value'] = {
+      decl: { sel_1: { _: 'x', fn: 'string' } },
+      sel: ['sel_1'],
+      alt: [
+        { keys: ['x'], pat: ['x'] },
+        { keys: [{ '*': 'other' }], pat: ['other'] },
+      ],
+    };
+
+    expect(getTermVariants(value)).toEqual([]);
+  });
 });
 
 describe('fluentTermVariantsCompletion', () => {
