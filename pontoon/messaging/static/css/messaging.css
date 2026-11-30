@@ -290,7 +290,7 @@
   }
 
   #sent {
-    background: var(--black-3);
+    background: var(--background-1);
 
     .no {
       padding: 20px;

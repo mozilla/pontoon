@@ -15,7 +15,7 @@
 .entity.selected,
 .entity.sibling:hover,
 .entity:hover {
-  background-color: var(--dark-grey-1);
+  background-color: var(--background-hover-1);
 }
 
 .entity > div {

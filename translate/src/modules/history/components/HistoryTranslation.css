@@ -13,7 +13,7 @@
 }
 
 .history .translation:not(.cannot-copy):hover {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }
 
 .history .translation .content {

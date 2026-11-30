@@ -19,7 +19,7 @@
 
 .user-notifications-menu .selector .badge {
   background: var(--notification-badge-background);
-  border: 3px solid var(--black-3);
+  border: 3px solid var(--background-1);
   border-radius: 12px;
   color: var(--translation-color);
   font-size: 12px;

@@ -21,7 +21,7 @@
 }
 
 .project-menu.closed .selector:hover {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }
 
 .project-menu .selector .icon {

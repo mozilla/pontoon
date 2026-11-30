@@ -83,5 +83,5 @@
 }
 
 .failed-checks .anyway:hover {
-  color: var(--white-1);
+  color: var(--editor-menu-action-button-color);
 }

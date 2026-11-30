@@ -298,7 +298,7 @@
         right: 0;
         visibility: hidden;
         padding: 7px 0 0 7px;
-        background-color: var(--black-3);
+        background-color: var(--background-1);
       }
 
       &:hover .utility-container {

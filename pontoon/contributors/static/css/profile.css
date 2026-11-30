@@ -212,7 +212,7 @@ h4.superuser {
 }
 
 #insights .chart-group-navigation ul li .icon {
-  background-color: var(--black-3);
+  background-color: var(--background-1);
   border-radius: 50%;
   display: inline-block;
   margin-right: 8px;
@@ -461,7 +461,7 @@ svg.js-calendar-graph-svg {
 #timeline .contribution-month {
   margin-left: -45px;
   margin-bottom: 10px;
-  background-color: var(--black-3);
+  background-color: var(--background-1);
   padding: 10px 0 10px;
   font-weight: bold;
 }
@@ -485,7 +485,7 @@ svg.js-calendar-graph-svg {
 
 #timeline .heading .icon {
   background: var(--panel-background);
-  border: 2px solid var(--black-3);
+  border: 2px solid var(--background-1);
   box-sizing: border-box;
   display: block;
   height: 36px;

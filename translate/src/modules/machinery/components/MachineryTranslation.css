@@ -14,7 +14,7 @@
 
 .machinery .translation:not(.cannot-copy):hover,
 .machinery .translation.selected {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }
 
 .machinery .translation > header {

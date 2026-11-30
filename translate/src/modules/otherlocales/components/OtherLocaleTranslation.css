@@ -14,7 +14,7 @@
 
 .other-locales .translation:not(.cannot-copy):hover,
 .other-locales .translation.selected {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }
 
 .other-locales .translation > header {

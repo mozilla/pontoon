@@ -3,7 +3,7 @@
 }
 
 .addon-promotion {
-  background: var(--black-3);
+  background: var(--background-1);
   border-bottom: 1px solid var(--addon-promotion-border);
   height: 44px;
   position: fixed;
@@ -37,7 +37,7 @@
 }
 
 .addon-promotion .get {
-  background: var(--black-3);
+  background: var(--background-1);
   border-radius: 3px;
   color: var(--translation-color);
   font-weight: normal;
@@ -46,5 +46,5 @@
 }
 
 .addon-promotion .get:hover {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }

@@ -59,7 +59,7 @@ button {
 }
 
 body {
-  background: var(--black-3);
+  background: var(--background-1);
   color: var(--text-color);
 }
 
@@ -619,7 +619,7 @@ body.addon-promotion-active #addon-promotion {
 }
 
 #addon-promotion .get {
-  background: var(--black-3);
+  background: var(--background-1);
   border-radius: 3px;
   color: var(--text-color);
   font-weight: normal;
@@ -628,11 +628,11 @@ body.addon-promotion-active #addon-promotion {
 }
 
 #addon-promotion .get:hover {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }
 
 body > header {
-  background: var(--black-3);
+  background: var(--background-1);
   border-bottom: 1px solid var(--main-border-1);
   height: 60px;
   transition: margin-top 0.3s;
@@ -714,7 +714,7 @@ header .right .select .menu {
 
 #notifications .button .badge {
   background: var(--notification-badge-background);
-  border: 3px solid var(--black-3);
+  border: 3px solid var(--background-1);
   border-radius: 12px;
   color: var(--text-color);
   display: none;
@@ -886,7 +886,7 @@ header .right .select .menu {
 }
 
 .notification-list li.horizontal-separator {
-  border-color: var(--black-3);
+  border-color: var(--background-1);
   margin: 0;
 }
 
@@ -1098,7 +1098,7 @@ nav .links li {
 
 .submenu.tabs .links li.active {
   border-color: var(--main-border-1);
-  background: var(--black-3);
+  background: var(--background-1);
 }
 
 .submenu.tabs .links a {
