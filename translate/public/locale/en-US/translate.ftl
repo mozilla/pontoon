@@ -389,6 +389,7 @@ entities-StringNotFound--all-resources = All Resources
 
 translationform--label-with-example = { $label } (e.g. <stress>{ $example }</stress>)
 translationform--single-field-placeholder = Type translation and press Enter to save
+translationform--term-variant-default = default
 
 
 ## History
