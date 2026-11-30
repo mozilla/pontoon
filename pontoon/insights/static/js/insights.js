@@ -150,7 +150,7 @@ var Pontoon = (function (my) {
         const datasets = chart.data('dataset').map(function (item, index) {
           const color =
             item.name === 'Average (all locales)'
-              ? style.getPropertyValue('--white-1')
+              ? style.getPropertyValue('--chart-average')
               : colors[index % colors.length];
           return {
             type: 'line',
@@ -163,7 +163,9 @@ var Pontoon = (function (my) {
             pointRadius: 3.25,
             pointHoverRadius: 6,
             pointHoverBackgroundColor: color,
-            pointHoverBorderColor: style.getPropertyValue('--white-1'),
+            pointHoverBorderColor: style.getPropertyValue(
+              '--chart-hover-border',
+            ),
             spanGaps: true,
             fill: true,
             tension: 0.4,
@@ -224,7 +226,7 @@ var Pontoon = (function (my) {
                 position: 'nearest',
                 mode: 'index',
                 intersect: false,
-                borderColor: style.getPropertyValue('--white-1'),
+                borderColor: style.getPropertyValue('--chart-tooltip-border'),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {

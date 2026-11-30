@@ -171,6 +171,11 @@ html {
 
   /* Chart colors */
   --chart-primary: #7bc876;
+  --chart-average: #2a2a2a;
+  --chart-new-items: #f6f6f6;
+  --chart-border: #ffffff;
+  --chart-hover-border: #2a2a2a;
+  --chart-tooltip-border: #2a2a2a;
   --green-blue: #4fc4f666;
   --grey-9: #5f7285;
   --dark-purple: #f148fb33;

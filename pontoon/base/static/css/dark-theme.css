@@ -164,6 +164,11 @@
 
   /* Chart colors */
   --chart-primary: #7bc876;
+  --chart-average: #ffffff;
+  --chart-new-items: #272a2f;
+  --chart-border: #333941;
+  --chart-hover-border: #ffffff;
+  --chart-tooltip-border: #ffffff;
   --green-blue: #4fc4f666;
   --grey-9: #5f7285;
   --dark-purple: #f148fb33;

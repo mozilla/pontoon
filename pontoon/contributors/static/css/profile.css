@@ -360,7 +360,7 @@ h4.superuser {
 #contribution-graph rect.day:hover,
 #contribution-graph rect.day.selected {
   stroke-width: 1;
-  stroke: var(--white-1);
+  stroke: var(--chart-hover-border);
 }
 
 #contributions .graph-wrapper {
