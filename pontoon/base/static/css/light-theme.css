@@ -160,6 +160,9 @@ html {
   --diff-ins-color: #2c7022;
   --match-color: #c98712;
   --match-background: #fff4e2;
+  --placeable-background: #e8e8e8;
+  --placeable-border: #bbbbbb;
+  --placeable-color: #555555;
   --tags-brace-color: #6a1bcc;
   --tags-bracket-color: #2c7560;
   --tags-keyword-color: #6a1bcc;

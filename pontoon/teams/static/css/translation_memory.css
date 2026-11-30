@@ -125,9 +125,9 @@
 
           mark.placeable {
             background: var(--highlight-background);
-            border: 1px solid var(--light-grey-1);
+            border: 1px solid var(--placeable-border);
             border-radius: 2px;
-            color: var(--light-grey-6);
+            color: var(--placeable-color);
             font-style: normal;
             font-weight: normal;
             margin: 0 1px;

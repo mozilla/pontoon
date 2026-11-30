@@ -153,6 +153,9 @@
   --diff-ins-color: #9cd699;
   --match-color: #ffa10f;
   --match-background: #5a4d33;
+  --placeable-background: #4d5967;
+  --placeable-border: #5e6475;
+  --placeable-color: #cccccc;
   --tags-brace-color: #c79bff;
   --tags-bracket-color: #5fc7a8;
   --tags-keyword-color: #c79bff;
