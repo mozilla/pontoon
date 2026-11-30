@@ -39,7 +39,7 @@ describe('term variants autocomplete', () => {
   const terms: FluentTerms = {
     '-brand-name': {
       value: {
-        decl: {},
+        decl: { case: { $: 'case', fn: 'string' } },
         sel: ['case'],
         alt: [
           { keys: [{ '*': 'nominative' }], pat: ['Brand'] },

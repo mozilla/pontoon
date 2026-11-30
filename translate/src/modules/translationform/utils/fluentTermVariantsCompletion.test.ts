@@ -14,7 +14,7 @@ import type { VariantOptions } from './fluentTermVariantsCompletion';
 const terms: FluentTerms = {
   '-brand-name': {
     value: {
-      decl: {},
+      decl: { case: { $: 'case', fn: 'string' } },
       sel: ['case'],
       alt: [
         { keys: ['nominative'], pat: ['Brand'] },
@@ -24,7 +24,7 @@ const terms: FluentTerms = {
     },
     properties: null,
     translation_value: {
-      decl: {},
+      decl: { case: { $: 'case', fn: 'string' } },
       sel: ['case'],
       alt: [
         { keys: ['nor'], pat: ['marka'] },
@@ -36,7 +36,7 @@ const terms: FluentTerms = {
   },
   '-numeric-keys': {
     value: {
-      decl: {},
+      decl: { kasua: { $: 'kasua', fn: 'string' } },
       sel: ['kasua'],
       alt: [
         { keys: ['0'], pat: ['Firefox kontu'] },
@@ -73,7 +73,9 @@ describe('getTermVariants', () => {
     sel: string | SelectMessage['sel'],
     alt: SelectMessage['alt'],
   ): FluentTermType['value'] => ({
-    decl: {},
+    decl: Object.fromEntries(
+      [sel].flat().map((name) => [name, { $: name, fn: 'string' }]),
+    ),
     sel: [sel].flat(),
     alt,
   });
