@@ -15,7 +15,7 @@
 }
 
 .keyboard-shortcuts .overlay {
-  background: var(--black-3);
+  background: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   font-size: 13px;
   width: 400px;

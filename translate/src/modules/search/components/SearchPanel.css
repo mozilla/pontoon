@@ -26,7 +26,7 @@
   }
 
   & .menu {
-    background: var(--black-3);
+    background: var(--popup-background-2);
     border: 1px solid var(--main-border-1);
     box-sizing: border-box;
     position: absolute;

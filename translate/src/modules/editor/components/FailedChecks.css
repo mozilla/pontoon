@@ -1,5 +1,5 @@
 .failed-checks {
-  background: var(--black-3);
+  background: var(--popup-background-2);
   border-top: 1px solid var(--translation-border);
   bottom: 0;
   box-sizing: border-box;

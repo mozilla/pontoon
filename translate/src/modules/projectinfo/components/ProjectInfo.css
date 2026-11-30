@@ -13,7 +13,7 @@
 }
 
 .project-info .panel {
-  background: var(--black-3);
+  background: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   border-top: none;
   bottom: auto;

@@ -583,7 +583,7 @@ img.rounded {
 
 #addon-promotion {
   background: var(--addon-promotion-background);
-  border-bottom: 1px solid var(--dark-grey-1);
+  border-bottom: 1px solid var(--addon-promotion-border);
   height: 44px;
   position: fixed;
   top: -44px;

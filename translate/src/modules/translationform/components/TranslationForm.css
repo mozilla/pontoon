@@ -138,7 +138,7 @@
 
 .cm-tooltip {
   border: 1px solid var(--main-border-1) !important;
-  background-color: var(--black-3) !important;
+  background-color: var(--popup-background-2) !important;
   padding: 10px 12px;
 }
 

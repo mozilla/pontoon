@@ -1,6 +1,6 @@
 .terms-popup {
-  background-color: var(--black-3);
-  border: 1px solid var(--dark-grey-1);
+  background-color: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
   font-style: normal;
   max-width: 500px;
   position: absolute;

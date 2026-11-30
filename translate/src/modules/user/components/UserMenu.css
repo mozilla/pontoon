@@ -31,7 +31,7 @@
 }
 
 .user-menu .menu {
-  background-color: var(--black-3);
+  background-color: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   border-right: none;
   border-top: none;

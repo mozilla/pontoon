@@ -98,7 +98,7 @@
   right: 0;
   width: max-content;
   padding: 10px 12px;
-  background-color: var(--black-3);
+  background-color: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   color: var(--translation-secondary-color);
   overflow: hidden;

@@ -68,6 +68,7 @@ html {
 
   /* Popups */
   --popup-shadow: #000000dd;
+  --popup-border: #ffffff;
   --popup-secondary-color: #aaaaaa;
   --popup-link-color: #ff3366;
 
@@ -95,6 +96,7 @@ html {
   --hero-background-image: url(../img/background-light.svg);
   --hero-button-background: #ffffff;
   --hero-button-color: #000000;
+  --hero-nav-dot-background: #777777;
 
   /* Translation status */
   --status-translated: #7bc876;
@@ -126,6 +128,7 @@ html {
   --notification-link-color: #ff3366;
   --notification-unread-background: #ffffff;
   --addon-promotion-background: #ff3366;
+  --addon-promotion-border: #ffffff;
 
   /* Translation workspace */
   --translation-background: #f6f6f6;

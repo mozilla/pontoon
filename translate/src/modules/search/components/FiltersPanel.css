@@ -34,7 +34,7 @@
 }
 
 .filters-panel .menu {
-  background: var(--black-3);
+  background: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   bottom: auto;
   box-sizing: border-box;
@@ -127,7 +127,7 @@
 }
 
 .filters-panel .menu li .count {
-  background: var(--dark-grey-2);
+  background: var(--count-background);
   border-radius: 3px;
   color: var(--translation-soft-color);
   right: 4px;

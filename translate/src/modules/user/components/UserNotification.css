@@ -5,7 +5,7 @@
 }
 
 .user-notification:first-child {
-  border-color: var(--black-3);
+  border-color: var(--popup-background-2);
 }
 
 .user-notification:first-child:hover {
@@ -27,7 +27,7 @@
   }
 
   100% {
-    background: var(--black-3);
+    background: var(--popup-background-2);
   }
 }
 

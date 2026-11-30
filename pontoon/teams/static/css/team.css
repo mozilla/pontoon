@@ -73,8 +73,8 @@
 }
 
 #permissions-form .badge-tooltip {
-  background: var(--black-3);
-  border: 1px solid var(--dark-grey-1);
+  background: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
   border-radius: 10px;
   box-shadow: 0 0 20px -2px var(--popup-shadow);
   box-sizing: border-box;

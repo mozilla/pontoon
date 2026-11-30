@@ -61,6 +61,7 @@
 
   /* Popups */
   --popup-shadow: #000000dd;
+  --popup-border: #333941;
   --popup-secondary-color: #aaaaaa;
   --popup-link-color: #ff3366;
 
@@ -88,6 +89,7 @@
   --hero-background-image: url(../img/background.svg);
   --hero-button-background: #ffffff;
   --hero-button-color: #000000;
+  --hero-nav-dot-background: #999999;
 
   /* Translation status */
   --status-translated: #7bc876;
@@ -119,6 +121,7 @@
   --notification-link-color: #ff3366;
   --notification-unread-background: #333941;
   --addon-promotion-background: #ff3366;
+  --addon-promotion-border: #333941;
 
   /* Translation workspace */
   --translation-background: #3f4752;

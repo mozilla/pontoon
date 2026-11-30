@@ -33,8 +33,8 @@
   position: absolute;
   z-index: 1;
   padding: 10px 12px;
-  background-color: var(--black-3);
-  border: 1px solid var(--dark-grey-1);
+  background-color: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
 }
 
 .comments-mention-list .mention {
