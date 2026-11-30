@@ -33,6 +33,7 @@ export function createGetFluentTerms(
     if (!termsCache.has(key)) {
       const terms = fetchFluentTerms(project, locale);
       termsCache.set(key, terms);
+      terms.catch(() => termsCache.delete(key));
     }
 
     return termsCache.get(key)!;

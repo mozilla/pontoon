@@ -94,4 +94,16 @@ describe('createGetFluentTerms', () => {
 
     expect(terms).toBe(sample);
   });
+
+  it('should refetch after a failed request', async () => {
+    const getFluentTerms = createGetFluentTerms(project, locale);
+
+    GET.mockRejectedValueOnce(new Error('Network Error'));
+    await expect(getFluentTerms()).rejects.toThrow('Network Error');
+
+    GET.mockResolvedValue(sample);
+    await expect(getFluentTerms()).resolves.toBe(sample);
+
+    expect(GET).toHaveBeenCalledTimes(2);
+  });
 });
