@@ -57,15 +57,12 @@ export function getTermVariants(
     }
   }
 
-  return keysBySelector
-    .entries()
-    .map(([selector, { keys, defaultKeys }]) => ({
-      selector,
-      keys: [...keys]
-        .map((key) => ({ key, isDefault: defaultKeys.has(key) }))
-        .sort((a, b) => Number(a.isDefault) - Number(b.isDefault)),
-    }))
-    .toArray();
+  return Array.from(keysBySelector, ([selector, { keys, defaultKeys }]) => ({
+    selector,
+    keys: [...keys]
+      .map((key) => ({ key, isDefault: defaultKeys.has(key) }))
+      .sort((a, b) => Number(a.isDefault) - Number(b.isDefault)),
+  }));
 }
 
 export function fluentTermVariantsCompletion(
