@@ -55,7 +55,7 @@ describe('term variants autocomplete', () => {
   async function completeInto(doc: string, insert: string) {
     const view = tempView('fluent', doc, [
       fluentLanguageMode.data.of({
-        autocomplete: fluentTermVariantsCompletion(async () => terms),
+        autocomplete: fluentTermVariantsCompletion(async () => terms, 'default'),
       }),
     ]);
 

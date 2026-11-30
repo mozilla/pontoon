@@ -96,6 +96,7 @@ export const EditField = memo(
                 fluentLanguageMode.data.of({
                   autocomplete: fluentTermVariantsCompletion(
                     createGetFluentTerms(entity.project.slug, locale.code),
+                    l10n.getString('translationform--term-variant-default'),
                   ),
                 }),
               );

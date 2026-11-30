@@ -70,6 +70,7 @@ export function getTermVariants(
 
 export function fluentTermVariantsCompletion(
   getTerms: GetFluentTerms,
+  defaultLabel: string,
 ): CompletionSource {
   return async (context: CompletionContext) => {
     const textBefore = context.state.doc.sliceString(
@@ -122,7 +123,7 @@ export function fluentTermVariantsCompletion(
       options: variants.flatMap(({ selector, keys }, groupIndex) =>
         keys.map(({ key, isDefault }, keyIndex) => ({
           label: `${selector}: ${formatArgumentValue(key)}`,
-          detail: isDefault ? 'default' : undefined,
+          detail: isDefault ? defaultLabel : undefined,
           type: 'keyword',
           // Keep each group sorted the same way they are defined.
           // Note the default comes last as per `getTermVariants()` sorting.
