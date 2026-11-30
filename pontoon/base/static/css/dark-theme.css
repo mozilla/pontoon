@@ -122,9 +122,13 @@
 
   /* Translation workspace */
   --translation-background: #3f4752;
+  --translation-background-2: #4d5967;
   --translation-border: #5e6475;
+  --translation-border-2: #4d5967;
   --translation-color: #ffffff;
+  --translation-soft-color: #cccccc;
   --translation-secondary-color: #aaaaaa;
+  --translation-tertiary-color: #999999;
   --translation-main-button-error-background: #5f7285;
   --translation-subtitle-color: #888888;
   --editor-background: #333941;

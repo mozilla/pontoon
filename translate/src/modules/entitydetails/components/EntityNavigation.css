@@ -1,5 +1,5 @@
 .entity-navigation {
-  background: var(--grey-3);
+  background: var(--translation-background-2);
   border-bottom: 1px solid var(--main-border-1);
   padding: 12px 10px 13px;
 }
@@ -7,7 +7,7 @@
 .entity-navigation button {
   background: none;
   border: none;
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
   float: right;
   font-weight: 300;
   padding: 0;

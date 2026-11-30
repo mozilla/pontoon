@@ -3,14 +3,14 @@
   font-size: 14px;
 
   .visibility-switch {
-    color: var(--light-grey-7);
+    color: var(--translation-secondary-color);
     cursor: pointer;
     right: 0;
     position: absolute;
     width: 43px;
 
     &:hover {
-      color: var(--white-1);
+      color: var(--translation-color);
     }
 
     .fas {
@@ -52,14 +52,14 @@
     }
 
     li {
-      color: var(--light-grey-7);
+      color: var(--translation-secondary-color);
       cursor: pointer;
       font-weight: 300;
       padding: 2px 4px;
       line-height: 22px;
 
       &:hover {
-        color: var(--white-1);
+        color: var(--translation-color);
       }
 
       &.separator {
@@ -75,7 +75,7 @@
       }
 
       &.action-item {
-        color: var(--light-grey-7);
+        color: var(--translation-secondary-color);
         font-weight: 300;
         padding: 2px 4px;
         line-height: 22px;
@@ -86,12 +86,12 @@
           text-decoration: none;
 
           &:hover {
-            color: var(--white-1);
+            color: var(--translation-color);
           }
         }
 
         &:hover {
-          color: var(--white-1);
+          color: var(--translation-color);
           background-color: var(--highlight-background);
         }
       }
@@ -113,7 +113,7 @@
         }
 
         &:hover {
-          color: var(--white-1);
+          color: var(--translation-color);
           background-color: var(--highlight-background);
         }
       }
@@ -128,7 +128,7 @@
     background: none;
     border: none;
     background: var(--button-background-1);
-    color: var(--light-grey-7);
+    color: var(--translation-secondary-color);
     font-weight: 300;
     border-radius: 3px;
     margin-bottom: 5px;

@@ -47,7 +47,7 @@
 }
 
 .user-notification .verb {
-  color: var(--white-1);
+  color: var(--translation-color);
   padding: 0 3px;
 }
 
@@ -60,7 +60,7 @@
 }
 
 .user-notification table {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 13px;
   text-align: left;
   width: 100%;
@@ -75,7 +75,7 @@
 }
 
 .user-notification th {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   padding: 10px;
   text-transform: uppercase;
 }
@@ -102,7 +102,7 @@
 }
 
 .user-notification .message.trim a {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
 }
 
 .user-notification .message.trim p {
@@ -116,7 +116,7 @@
 .user-notification .message h4,
 .user-notification .message h5,
 .user-notification .message h6 {
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 14px;
   font-style: normal;
   font-weight: bold;
@@ -153,7 +153,7 @@
 
 .user-notification .timeago,
 .user-notification .date-display {
-  color: var(--light-grey-2);
+  color: var(--translation-tertiary-color);
   display: block;
   font-size: 11px;
   font-weight: normal;
@@ -163,5 +163,5 @@
 }
 
 .user-notification .deleted {
-  color: var(--light-grey-2);
+  color: var(--translation-tertiary-color);
 }

@@ -1,6 +1,6 @@
 .editor-menu {
   background: var(--editor-menu-background);
-  color: var(--white-1);
+  color: var(--translation-color);
   padding: 10px;
   position: relative;
 }

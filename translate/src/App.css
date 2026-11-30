@@ -190,9 +190,9 @@
   }
 
   #app > .main-content .third-column .react-tabs span.count {
-    background: var(--light-grey-6);
+    background: var(--translation-soft-color);
     box-shadow: 0 0 5px;
-    color: var(--light-grey-6); /* used as box-shadow color */
+    color: var(--translation-soft-color); /* used as box-shadow color */
     font-size: 0;
     height: 4px;
     width: 4px;

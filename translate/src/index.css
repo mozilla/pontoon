@@ -15,7 +15,7 @@ button {
 }
 
 body {
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 body,
@@ -27,7 +27,7 @@ html,
 
 a:link,
 a:visited {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-weight: 300;
   text-decoration: none;
 }

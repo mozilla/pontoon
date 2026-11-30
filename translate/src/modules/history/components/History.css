@@ -14,7 +14,7 @@
 }
 
 .history > p {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-style: italic;
   padding: 15px 10px;
 }

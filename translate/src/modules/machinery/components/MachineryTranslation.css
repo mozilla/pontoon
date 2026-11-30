@@ -18,7 +18,7 @@
 }
 
 .machinery .translation > header {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   display: block;
   font-size: 11px;
   font-weight: 300;
@@ -100,7 +100,7 @@
   padding: 10px 12px;
   background-color: var(--black-3);
   border: 1px solid var(--main-border-1);
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   overflow: hidden;
   list-style: none;
 }
@@ -114,7 +114,7 @@
 
 .machinery .translation > header li.ai-refine .dropdown-menu li:hover {
   background: var(--highlight-background);
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .machinery
@@ -131,7 +131,7 @@
 
 .machinery .translation > header .quality::after {
   content: '•';
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   padding-left: 3px;
 }
 

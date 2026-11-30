@@ -21,7 +21,7 @@
   background: var(--notification-badge-background);
   border: 3px solid var(--black-3);
   border-radius: 12px;
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
@@ -54,7 +54,7 @@
 }
 
 .user-notifications-menu .menu li {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 14px;
   font-weight: 300;
 }
@@ -77,12 +77,12 @@
 }
 
 .user-notifications-menu .menu li.no .title {
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 16px;
 }
 
 .user-notifications-menu .menu li.no .description {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 12px;
   padding-top: 4px;
 }
@@ -100,5 +100,5 @@
 
 .user-notifications-menu .menu .see-all a:hover {
   background: var(--highlight-background);
-  color: var(--white-1);
+  color: var(--translation-color);
 }

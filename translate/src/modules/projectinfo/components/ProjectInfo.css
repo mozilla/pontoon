@@ -17,7 +17,7 @@
   border: 1px solid var(--main-border-1);
   border-top: none;
   bottom: auto;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   padding: 10px 12px;
   position: absolute;
   top: 59px;
@@ -26,7 +26,7 @@
 }
 
 .project-info .panel h2 {
-  color: var(--light-grey-2);
+  color: var(--translation-tertiary-color);
   font-size: 14px;
   font-weight: 300;
   margin-bottom: 15px;

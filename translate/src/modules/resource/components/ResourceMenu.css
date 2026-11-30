@@ -33,7 +33,7 @@
   background-color: var(--black-3);
   border: 1px solid var(--main-border-1);
   border-top: none;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   line-height: 1.231em;
   list-style: none;
   padding: 10px 12px;
@@ -50,7 +50,7 @@
 }
 
 .resource-menu .menu .search-wrapper .icon {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 1.2em;
   position: absolute;
   left: 6px;

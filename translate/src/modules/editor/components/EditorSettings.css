@@ -19,7 +19,7 @@
   background-color: var(--black-3);
   border: 1px solid var(--main-border-1);
   bottom: auto;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   list-style: none;
   margin: 0;
   max-height: 318px;
@@ -32,7 +32,7 @@
 }
 
 .editor-settings .menu li {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   cursor: pointer;
   font-weight: 300;
   padding: 2px 4px;
@@ -45,7 +45,7 @@
 .editor-settings .menu li:hover,
 .editor-settings .menu li:hover a,
 .editor-settings .menu li:active a {
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .editor-settings .menu .horizontal-separator {

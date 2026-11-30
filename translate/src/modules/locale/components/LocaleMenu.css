@@ -29,7 +29,7 @@
 }
 
 .locale-menu-search .icon {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 1.2em;
   box-sizing: border-box;
   flex-shrink: 0;
@@ -42,7 +42,7 @@
 }
 
 .locale-menu-trigger .locale-name {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;

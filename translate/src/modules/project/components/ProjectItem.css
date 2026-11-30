@@ -6,7 +6,7 @@
 
 .project-menu .menu li a:hover {
   background: var(--highlight-background);
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .project-menu .menu li a .project {

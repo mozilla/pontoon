@@ -31,8 +31,8 @@
 }
 
 .comments-list .comment .content {
-  background-color: var(--grey-3);
-  border: solid 1px var(--grey-3);
+  background-color: var(--translation-background-2);
+  border: solid 1px var(--translation-background-2);
   border-radius: 4px;
   display: flex;
   font-size: 11px;
@@ -44,7 +44,7 @@
 
 .comments-list .comment .content p,
 .comments-list .comment .content span {
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
 }
 
 .comments-list .comment .content p:first-child {
@@ -52,7 +52,7 @@
 }
 
 .comments-list .comment .info {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 11px;
   font-weight: 300;
   margin-top: -2px;
@@ -62,13 +62,13 @@
 .comments-list .comment .info .pin-button:before {
   content: '•';
   padding: 0 3px 0 3px;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
 }
 
 .comments-list .comment .info .pin-button {
   background-color: transparent;
   border: none;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 11px;
   font-weight: 300;
   padding: 0;
@@ -77,13 +77,13 @@
 .comments-list .comment .info .delete-button:before {
   content: '•';
   padding: 0 3px 0 3px;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
 }
 
 .comments-list .comment .info .delete-button {
   background-color: transparent;
   border: none;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 11px;
   font-weight: 300;
   padding: 0;

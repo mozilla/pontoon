@@ -54,7 +54,7 @@
 
 .comments-mention-list .mention .user-avatar img {
   border-radius: 2px;
-  border: 1px solid var(--light-grey-1);
+  border: 1px solid var(--translation-border);
   margin-right: 8px;
 }
 
@@ -63,10 +63,10 @@
 }
 
 .comments-list .add-comment .submit-button {
-  background-color: var(--grey-3);
-  border: solid 1px var(--grey-3);
+  background-color: var(--translation-background-2);
+  border: solid 1px var(--translation-background-2);
   border-radius: 4px;
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
   display: flex;
   align-items: center;
   flex-shrink: 0;

@@ -23,7 +23,7 @@
 .addon-promotion .dismiss {
   background: transparent;
   border: none;
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 28px;
   padding: 0;
 }
@@ -39,7 +39,7 @@
 .addon-promotion .get {
   background: var(--black-3);
   border-radius: 3px;
-  color: var(--white-1);
+  color: var(--translation-color);
   font-weight: normal;
   margin-left: auto;
   padding: 7px 12px;

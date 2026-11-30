@@ -20,7 +20,7 @@
   background: transparent;
   border: 1px solid var(--translation-border);
   box-sizing: border-box;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   display: block;
   font-weight: normal;
   margin: 2px 5px 2px 0;
@@ -62,9 +62,9 @@
 }
 
 .translationform .accesskeys .key {
-  border: 1px solid var(--light-grey-1);
-  background: var(--grey-3);
-  color: var(--white-1);
+  border: 1px solid var(--translation-border);
+  background: var(--translation-background-2);
+  color: var(--translation-color);
   cursor: pointer;
   display: inline-block;
   line-height: 24px;
@@ -144,7 +144,7 @@
 
 .cm-tooltip-autocomplete ul li {
   align-items: center;
-  color: var(--light-grey-7) !important;
+  color: var(--translation-secondary-color) !important;
   display: flex;
   font-size: 13px;
   height: 22px;
@@ -157,7 +157,7 @@
 
 .cm-tooltip-autocomplete ul li[aria-selected] {
   background: var(--highlight-background) !important;
-  color: var(--white-1) !important;
+  color: var(--translation-color) !important;
 }
 
 .singlefield .cm-content,

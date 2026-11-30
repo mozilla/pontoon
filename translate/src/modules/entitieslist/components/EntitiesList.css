@@ -26,7 +26,7 @@
 }
 
 .entities .no-results {
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 28px;
   font-style: italic;
   font-weight: 300;
@@ -46,7 +46,7 @@
   position: sticky;
   bottom: 0;
   background: var(--overlay-background);
-  border-top: 1px solid var(--light-grey-1);
+  border-top: 1px solid var(--translation-border);
   box-sizing: border-box;
   line-height: 23px;
   padding: 10px 12px;

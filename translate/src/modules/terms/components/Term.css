@@ -1,5 +1,5 @@
 .terms-list .term {
-  border-bottom: 1px solid var(--light-grey-1);
+  border-bottom: 1px solid var(--translation-border);
   cursor: pointer;
   padding: 10px;
 }
@@ -10,15 +10,15 @@
 
 .terms-list .term:not(.cannot-copy):hover {
   background: var(--dark-grey-1);
-  border-color: var(--light-grey-1);
+  border-color: var(--translation-border);
 }
 
 .terms-list .term .text {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
 }
 
 .terms-list .term .part-of-speech {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 11px;
   font-weight: 300;
   padding-left: 3px;
@@ -49,11 +49,11 @@
 }
 
 .terms-list .term .translation {
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .terms-list .term .details {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-style: italic;
   padding: 5px 0 0 15px;
 }
