@@ -611,7 +611,7 @@ body.addon-promotion-active #addon-promotion {
 }
 
 #addon-promotion .dismiss:hover {
-  color: var(--black-3);
+  color: var(--fill-text-color);
 }
 
 #addon-promotion .text {
@@ -1296,7 +1296,7 @@ body > form,
 .controls li.active a.button,
 .controls .button.active {
   background: var(--accent-background);
-  color: var(--black-3);
+  color: var(--fill-text-color);
 }
 
 .controls .button.active {

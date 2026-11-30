@@ -77,6 +77,6 @@
 }
 
 .comments-list .add-comment .submit-button:hover {
-  color: var(--black-3);
+  color: var(--fill-text-color);
   background: var(--accent-background);
 }

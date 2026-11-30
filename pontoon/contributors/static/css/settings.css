@@ -451,7 +451,7 @@ form a:visited {
       border: none;
       border-radius: 3px;
       font-weight: 400;
-      color: var(--black-3);
+      color: var(--fill-text-color);
       font-size: 14px;
       padding: 6px 12px;
       text-align: center;

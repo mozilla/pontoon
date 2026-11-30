@@ -201,7 +201,7 @@
           .button.are-you-sure {
             display: none;
             background: var(--danger-background);
-            color: var(--black-3);
+            color: var(--fill-text-color);
           }
 
           .button.cancel {

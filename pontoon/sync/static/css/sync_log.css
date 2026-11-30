@@ -58,7 +58,7 @@
 
 .log-list .sync-now .button:hover {
   background: var(--accent-background);
-  color: var(--black-3);
+  color: var(--fill-text-color);
   cursor: pointer;
 }
 

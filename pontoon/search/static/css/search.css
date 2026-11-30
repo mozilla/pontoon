@@ -30,7 +30,7 @@
 
         .search.button {
           background: var(--accent-background);
-          color: var(--black-3);
+          color: var(--fill-text-color);
           font-size: 16px;
           height: 32px;
           width: 240px;

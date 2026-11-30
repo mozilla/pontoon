@@ -30,7 +30,7 @@
 #insights .controls .period-selector li .selector.active,
 #insights .controls .period-selector li .selector:hover {
   background: var(--accent-background);
-  color: var(--black-3);
+  color: var(--fill-text-color);
 }
 
 /* Active users */

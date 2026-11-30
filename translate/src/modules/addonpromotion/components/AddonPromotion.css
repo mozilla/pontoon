@@ -29,7 +29,7 @@
 }
 
 .addon-promotion .dismiss:hover {
-  color: var(--black-3);
+  color: var(--fill-text-color);
 }
 
 .addon-promotion .text {
