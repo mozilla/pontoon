@@ -898,7 +898,7 @@ header .right .select .menu {
 }
 
 .notifications .menu li.no .icon {
-  color: var(--dark-grey-1);
+  color: var(--notification-empty-icon-color);
   font-size: 92px;
   padding-bottom: 8px;
 }

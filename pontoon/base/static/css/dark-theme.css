@@ -67,12 +67,16 @@
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #3f4752;
   --inactive-icon-color-2: #4d5967;
+  --inactive-control-color: #4d5967;
   --muted-icon-color: #4d5967;
+  --warning-icon-color: #4d5967;
   --priority-star-hover-color: #333941;
   --check-box-off-color: #ff3366;
   --disabled-button-color: #666666;
   --messaging-empty-icon-color: #3f4752;
+  --notification-empty-icon-color: #333941;
   --skeleton-loader-background: #aaaaaa;
+  --wave-loader-background: #3f4752;
 
   /* Overlays (tooltips, banners, sticky toolbars and the lightbox) */
   --overlay-background: #000000dd;

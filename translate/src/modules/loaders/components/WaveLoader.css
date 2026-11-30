@@ -10,7 +10,7 @@
   overflow: hidden;
   width: 100%;
   height: 100%;
-  background: var(--dark-grey-2);
+  background: var(--wave-loader-background);
 }
 
 .wave-loader .animation {

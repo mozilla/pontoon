@@ -175,7 +175,7 @@
 }
 
 .item-list td.radio {
-  color: var(--grey-3);
+  color: var(--inactive-control-color);
 }
 
 .item-list td.check:before {

@@ -74,12 +74,16 @@ html {
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #d0d0d0;
   --inactive-icon-color-2: #d0d0d0;
+  --inactive-control-color: #e8e8e8;
   --muted-icon-color: #bbbbbb;
+  --warning-icon-color: #e8e8e8;
   --priority-star-hover-color: #ffffff;
   --check-box-off-color: #ff3366;
   --disabled-button-color: #999999;
   --messaging-empty-icon-color: #ededed;
+  --notification-empty-icon-color: #ffffff;
   --skeleton-loader-background: #707070;
+  --wave-loader-background: #e8e8e8;
 
   /* Overlays (tooltips, banners, sticky toolbars and the lightbox) */
   --overlay-background: #000000dd;
