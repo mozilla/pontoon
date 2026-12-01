@@ -60,25 +60,35 @@ export function useUpdateTranslationStatus(
     }
     NProgress.start();
 
-    const results = await setTranslationStatus(
-      change,
-      translationId,
-      resource,
-      ignoreWarnings,
-    );
+    let results: Awaited<ReturnType<typeof setTranslationStatus>> | null = null;
+    try {
+      results = await setTranslationStatus(
+        change,
+        translationId,
+        resource,
+        ignoreWarnings,
+      );
+    } catch (error) {
+      console.error(error);
+    }
 
     // Update the UI based on the response.
-    if (results.failedChecks) {
+    if (results?.failedChecks) {
+      const { failedChecks } = results;
       // Setting the editor value will update the editor result,
       // which also resets failed checks.
       // So to actually set failed checks,
       // we need to do so in the next event cycle with `setTimeout()`.
       setEditorFromHistory(results.string);
-      setTimeout(() => setFailedChecks(results.failedChecks, translationId));
+      setTimeout(() => setFailedChecks(failedChecks, translationId));
+    } else if (!results?.status) {
+      // The change failed, so the translation and stats on the server are
+      // unchanged: keep them as they are, rather than clearing them with the
+      // missing data of a failed response.
+      showNotification(getNotification(change, false));
+      updateHistory();
     } else {
-      // Show a notification to explain what happened.
-      const notif = getNotification(change, results.status);
-      showNotification(notif);
+      showNotification(getNotification(change, true));
 
       if (results.translation && change === 'approve') {
         // The change did work, we want to move on to the next Entity.
