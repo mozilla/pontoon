@@ -250,6 +250,21 @@ export const EditorData = createContext(initEditorData);
 export const EditorResult = createContext<MessageEntry | null>(null);
 export const EditorActions = createContext(initEditorActions);
 
+// In source view, parse the FTL source, otherwise rebuild the entry
+function getEntryFromFields(
+  sourceEntry: MessageEntry,
+  buildOpts: { escapeHTML: RegExp | null; trim: boolean },
+  {
+    base,
+    fields,
+    sourceView,
+  }: Pick<EditorData, 'base' | 'fields' | 'sourceView'>,
+): MessageEntry | null {
+  return sourceView
+    ? parseEntryFromFluentSource(sourceEntry, fields)
+    : buildMessageEntry(base, fields, buildOpts);
+}
+
 export function EditorProvider({ children }: { children: React.ReactElement }) {
   const locale = useContext(Locale);
   const { entity } = useContext(EntityView);
@@ -280,11 +295,7 @@ export function EditorProvider({ children }: { children: React.ReactElement }) {
         handle.current.value,
       ]);
       next.focusField.current = next.fields[0];
-      setResult(
-        next.sourceView
-          ? parseEntryFromFluentSource(sourceEntry, next.fields)
-          : buildMessageEntry(next.base, next.fields, buildOpts),
-      );
+      setResult(getEntryFromFields(sourceEntry, buildOpts, next));
       return next;
     };
 
@@ -319,7 +330,7 @@ export function EditorProvider({ children }: { children: React.ReactElement }) {
           }
           next.autofilled = manual
             ? null
-            : buildMessageEntry(next.base, next.fields, buildOpts);
+            : getEntryFromFields(sourceEntry, buildOpts, next);
           if (manual) {
             field.handle.current.focus();
           }
@@ -348,7 +359,7 @@ export function EditorProvider({ children }: { children: React.ReactElement }) {
             ...state,
             autofilled: manual
               ? null
-              : buildMessageEntry(state.base, state.fields, buildOpts),
+              : getEntryFromFields(sourceEntry, buildOpts, state),
             machinery: {
               manual,
               translation: getPlainMessage(entry),
@@ -398,11 +409,7 @@ export function EditorProvider({ children }: { children: React.ReactElement }) {
       setResultFromInput: () =>
         setState((state) => {
           // Inside setState() only to access the current `state` value
-          const { base, fields, sourceView } = state;
-          const result = sourceView
-            ? parseEntryFromFluentSource(sourceEntry, fields)
-            : buildMessageEntry(base, fields, buildOpts);
-          setResult(result);
+          setResult(getEntryFromFields(sourceEntry, buildOpts, state));
           return state;
         }),
 
