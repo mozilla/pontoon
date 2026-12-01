@@ -16,7 +16,7 @@
 }
 
 #string-not-found .title {
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 48px;
 }
 
@@ -58,7 +58,7 @@
 }
 
 #string-not-found .details .group {
-  background: var(--dark-grey-1);
+  background: var(--panel-background);
   border-radius: 6px;
   padding: 20px 22px;
 }
@@ -85,12 +85,12 @@
 }
 
 #string-not-found .detail .label {
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
   font-weight: 700;
 }
 
 #string-not-found .detail .value {
-  color: var(--light-grey-2);
+  color: var(--translation-tertiary-color);
   overflow-wrap: anywhere;
 }
 

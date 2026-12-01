@@ -62,7 +62,9 @@ var Pontoon = (function (my) {
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor:
                   style.getPropertyValue('--forest-green-1'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 order: 2,
                 fill: true,
                 tension: 0.4,
@@ -82,7 +84,9 @@ var Pontoon = (function (my) {
                 pointHoverBackgroundColor: style.getPropertyValue(
                   '--status-translated',
                 ),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 order: 1,
                 fill: true,
                 tension: 0.4,

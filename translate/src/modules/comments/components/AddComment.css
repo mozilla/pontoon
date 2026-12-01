@@ -5,7 +5,7 @@
 }
 
 .comments-list .add-comment .comment-editor {
-  background-color: var(--dark-grey-1);
+  background-color: var(--input-background-1);
   border: none;
   border-radius: 4px;
   color: var(--translation-color);
@@ -33,8 +33,8 @@
   position: absolute;
   z-index: 1;
   padding: 10px 12px;
-  background-color: var(--black-3);
-  border: 1px solid var(--dark-grey-1);
+  background-color: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
 }
 
 .comments-mention-list .mention {
@@ -44,7 +44,7 @@
 
 .comments-mention-list .mention:hover,
 .comments-mention-list .active-mention {
-  background: var(--dark-grey-2);
+  background: var(--highlight-background);
 }
 
 .comments-mention-list .mention .user-avatar {
@@ -54,7 +54,7 @@
 
 .comments-mention-list .mention .user-avatar img {
   border-radius: 2px;
-  border: 1px solid var(--light-grey-1);
+  border: 1px solid var(--translation-border);
   margin-right: 8px;
 }
 
@@ -63,10 +63,10 @@
 }
 
 .comments-list .add-comment .submit-button {
-  background-color: var(--grey-3);
-  border: solid 1px var(--grey-3);
+  background-color: var(--translation-background-2);
+  border: solid 1px var(--translation-background-2);
   border-radius: 4px;
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -77,6 +77,6 @@
 }
 
 .comments-list .add-comment .submit-button:hover {
-  color: var(--black-3);
+  color: var(--fill-text-color);
   background: var(--accent-background);
 }

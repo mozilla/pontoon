@@ -1,6 +1,6 @@
 .failed-checks {
-  background: var(--black-3);
-  border-top: 1px solid var(--light-grey-1);
+  background: var(--popup-background-2);
+  border-top: 1px solid var(--translation-border);
   bottom: 0;
   box-sizing: border-box;
   left: 0;
@@ -16,7 +16,7 @@
 .failed-checks .close {
   background: none;
   border: none;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   float: right;
   font-size: 24px;
   font-weight: 100;
@@ -26,7 +26,7 @@
 }
 
 .failed-checks .close:hover {
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .failed-checks .title {
@@ -54,7 +54,7 @@
 }
 
 .failed-checks .warning {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
 }
 
 .failed-checks .error:before {
@@ -62,7 +62,7 @@
 }
 
 .failed-checks .warning:before {
-  color: var(--grey-3);
+  color: var(--warning-icon-color);
 }
 
 .failed-checks .anyway {
@@ -70,7 +70,7 @@
   border: none;
   border-radius: 3px;
   bottom: 10px;
-  color: var(--black-3);
+  color: var(--fill-text-color);
   font-weight: 600;
   margin-left: 10px;
   padding: 10px;
@@ -83,5 +83,5 @@
 }
 
 .failed-checks .anyway:hover {
-  color: var(--white-1);
+  color: var(--editor-menu-action-button-color);
 }

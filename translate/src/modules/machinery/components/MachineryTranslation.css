@@ -14,11 +14,11 @@
 
 .machinery .translation:not(.cannot-copy):hover,
 .machinery .translation.selected {
-  background: var(--dark-grey-1);
+  background: var(--background-hover-1);
 }
 
 .machinery .translation > header {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   display: block;
   font-size: 11px;
   font-weight: 300;
@@ -98,9 +98,9 @@
   right: 0;
   width: max-content;
   padding: 10px 12px;
-  background-color: var(--black-3);
+  background-color: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   overflow: hidden;
   list-style: none;
 }
@@ -113,8 +113,8 @@
 }
 
 .machinery .translation > header li.ai-refine .dropdown-menu li:hover {
-  background: var(--dark-grey-2);
-  color: var(--white-1);
+  background: var(--highlight-background);
+  color: var(--translation-color);
 }
 
 .machinery
@@ -131,7 +131,7 @@
 
 .machinery .translation > header .quality::after {
   content: '•';
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   padding-left: 3px;
 }
 

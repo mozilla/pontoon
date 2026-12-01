@@ -36,8 +36,8 @@ var Pontoon = (function (my) {
         });
 
         // Set up default Chart.js configuration
-        Chart.defaults.color = style.getPropertyValue('--light-grey-7');
-        Chart.defaults.borderColor = style.getPropertyValue('--dark-grey-1');
+        Chart.defaults.color = style.getPropertyValue('--text-secondary-color');
+        Chart.defaults.borderColor = style.getPropertyValue('--chart-border');
         Chart.defaults.font.family = 'Open Sans';
         Chart.defaults.font.weight = '100';
         Chart.defaults.plugins.legend.display = false;
@@ -86,7 +86,7 @@ var Pontoon = (function (my) {
 
               const disabled = item.hidden ? 'disabled' : '';
               const color =
-                item.strokeStyle == style.getPropertyValue('--dark-grey-1')
+                item.strokeStyle == style.getPropertyValue('--chart-border')
                   ? item.fillStyle
                   : item.strokeStyle;
 

@@ -6,7 +6,7 @@
   background: transparent;
   border: 1.5px solid var(--accent-border);
   border-radius: 2px;
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 14px;
   font-weight: 300;
   height: 40px;

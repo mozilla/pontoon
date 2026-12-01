@@ -1,5 +1,5 @@
 .entity {
-  color: var(--white-1);
+  color: var(--translation-color);
   cursor: pointer;
   line-height: 2rem;
   padding: 10px 25px 10px 43px;
@@ -15,7 +15,7 @@
 .entity.selected,
 .entity.sibling:hover,
 .entity:hover {
-  background-color: var(--dark-grey-1);
+  background-color: var(--background-hover-1);
 }
 
 .entity > div {
@@ -55,7 +55,7 @@
 
 .entity .indicator {
   display: none;
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
   position: absolute;
   top: 26px;
   right: 10px;
@@ -104,11 +104,11 @@
 }
 
 .entity.sibling {
-  background-color: var(--grey-3);
+  background-color: var(--translation-background-2);
 }
 
 .entity .sibling-entities-icon {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   left: 17px;
   top: 39px;
   position: absolute;

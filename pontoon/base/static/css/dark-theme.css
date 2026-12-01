@@ -7,6 +7,12 @@
   --fill-text-color: #272a2f;
   --moz-logo: url(../img/moz-logo-light.svg);
 
+  /* Text */
+  --text-color: #ffffff;
+  --text-soft-color: #cccccc;
+  --text-secondary-color: #aaaaaa;
+  --text-tertiary-color: #999999;
+
   /* User banner and details */
   --user-admin: #ff3366;
   --user-pm: #ffa10f;
@@ -19,14 +25,19 @@
   --badge-translation-champion: #7bc876;
   --badge-community-builder: #ff3366;
   --confetti-dark: #000000dd;
+  --confetti-contrast: #ffffff;
 
   /* Primary (darker) background */
   --background-1: #272a2f;
   --background-hover-1: #333941;
   --button-background-1: #333941;
+  --button-border: #3f4752;
   --popup-background-1: #333941;
-  --card-background: #333941;
+  --panel-background: #333941;
+  --panel-hover-background: #272a2f;
   --input-background-1: #333941;
+  --input-background-2: #272a2f;
+  --input-background-3: #3f4752;
   --input-color-1: #aaaaaa;
   --input-color-2: #ffffff;
   --sync-error-message-color: #ffffff;
@@ -37,6 +48,8 @@
 
   /* Secondary (lighter) background */
   --background-highlight-2: #3f4752;
+  --highlight-background: #3f4752;
+  --messaging-highlight-background: #5e6475;
   --button-background-2: #3f4752;
   --button-background-highlight-2: #272a2f;
   --popup-background-2: #272a2f;
@@ -48,18 +61,23 @@
 
   /* Popups */
   --popup-shadow: #000000dd;
+  --popup-border: #333941;
   --popup-secondary-color: #aaaaaa;
   --popup-link-color: #ff3366;
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #3f4752;
   --inactive-icon-color-2: #4d5967;
+  --inactive-control-color: #4d5967;
   --muted-icon-color: #4d5967;
+  --warning-icon-color: #4d5967;
   --priority-star-hover-color: #333941;
   --check-box-off-color: #ff3366;
   --disabled-button-color: #666666;
   --messaging-empty-icon-color: #3f4752;
+  --notification-empty-icon-color: #333941;
   --skeleton-loader-background: #aaaaaa;
+  --wave-loader-background: #3f4752;
 
   /* Overlays (tooltips, banners, sticky toolbars and the lightbox) */
   --overlay-background: #000000dd;
@@ -71,6 +89,7 @@
   --hero-background-image: url(../img/background.svg);
   --hero-button-background: #ffffff;
   --hero-button-color: #000000;
+  --hero-nav-dot-background: #999999;
 
   /* Translation status */
   --status-translated: #7bc876;
@@ -102,12 +121,17 @@
   --notification-link-color: #ff3366;
   --notification-unread-background: #333941;
   --addon-promotion-background: #ff3366;
+  --addon-promotion-border: #333941;
 
   /* Translation workspace */
   --translation-background: #3f4752;
+  --translation-background-2: #4d5967;
   --translation-border: #5e6475;
+  --translation-border-2: #4d5967;
   --translation-color: #ffffff;
+  --translation-soft-color: #cccccc;
   --translation-secondary-color: #aaaaaa;
+  --translation-tertiary-color: #999999;
   --translation-main-button-error-background: #5f7285;
   --translation-subtitle-color: #888888;
   --editor-background: #333941;
@@ -132,6 +156,9 @@
   --diff-ins-color: #9cd699;
   --match-color: #ffa10f;
   --match-background: #5a4d33;
+  --placeable-background: #4d5967;
+  --placeable-border: #5e6475;
+  --placeable-color: #cccccc;
   --tags-brace-color: #c79bff;
   --tags-bracket-color: #5fc7a8;
   --tags-keyword-color: #c79bff;
@@ -143,6 +170,11 @@
 
   /* Chart colors */
   --chart-primary: #7bc876;
+  --chart-average: #ffffff;
+  --chart-new-items: #272a2f;
+  --chart-border: #333941;
+  --chart-hover-border: #ffffff;
+  --chart-tooltip-border: #ffffff;
   --green-blue: #4fc4f666;
   --grey-9: #5f7285;
   --dark-purple: #f148fb33;
@@ -179,14 +211,4 @@
   --dark-pink: #b173a0;
   --purple: #8074a8;
   --green-brown: #7c7270;
-
-  --white-1: #ffffff;
-  --light-grey-6: #cccccc;
-  --light-grey-7: #aaaaaa;
-  --light-grey-2: #999999;
-  --light-grey-1: #5e6475;
-  --grey-3: #4d5967;
-  --dark-grey-2: #3f4752;
-  --dark-grey-1: #333941;
-  --black-3: #272a2f;
 }

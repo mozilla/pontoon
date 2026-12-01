@@ -5,8 +5,8 @@
 }
 
 .project-menu .menu li a:hover {
-  background: var(--dark-grey-2);
-  color: var(--white-1);
+  background: var(--highlight-background);
+  color: var(--translation-color);
 }
 
 .project-menu .menu li a .project {

@@ -9,7 +9,7 @@
 }
 
 .filters-panel .visibility-switch {
-  color: var(--white-1);
+  color: var(--translation-color);
   cursor: pointer;
   display: inline-block;
   font-weight: 300;
@@ -30,15 +30,15 @@
 }
 
 .filters-panel .visibility-switch:hover .status:before {
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .filters-panel .menu {
-  background: var(--black-3);
+  background: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   bottom: auto;
   box-sizing: border-box;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   display: block;
   left: 5px;
   list-style: none;
@@ -61,15 +61,15 @@
 }
 
 .filters-panel .menu li {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   cursor: pointer;
   font-weight: 300;
   padding: 2px 4px;
 }
 
 .filters-panel .menu li:hover {
-  color: var(--white-1);
-  background-color: var(--dark-grey-2);
+  color: var(--translation-color);
+  background-color: var(--highlight-background);
 }
 
 .filters-panel .menu li .status {
@@ -127,16 +127,16 @@
 }
 
 .filters-panel .menu li .count {
-  background: var(--dark-grey-2);
+  background: var(--count-background);
   border-radius: 3px;
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
   right: 4px;
   top: 4px;
 }
 
 .filters-panel .menu li:hover .count {
   background: var(--count-background-highlight);
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
 }
 
 .filters-panel .menu li .priority {
@@ -180,7 +180,7 @@
 
 .filters-panel .menu li.author img {
   border-radius: 6px;
-  border: 2px solid var(--grey-3);
+  border: 2px solid var(--translation-border-2);
   vertical-align: top;
 }
 
@@ -221,7 +221,7 @@
 }
 
 .filters-panel .menu li.author .status:before {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
 }
 
 .filters-panel .menu li.author.selected .status,
@@ -238,7 +238,7 @@
   position: sticky;
   bottom: 0;
   background: var(--overlay-background);
-  border-top: 1px solid var(--light-grey-1);
+  border-top: 1px solid var(--translation-border);
   box-sizing: border-box;
   line-height: 23px;
   padding: 10px 12px;

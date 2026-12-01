@@ -31,7 +31,7 @@
 }
 
 .user-menu .menu {
-  background-color: var(--black-3);
+  background-color: var(--popup-background-2);
   border: 1px solid var(--main-border-1);
   border-right: none;
   border-top: none;
@@ -46,7 +46,7 @@
 }
 
 .user-menu .menu li {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   cursor: pointer;
   font-size: 14px;
   font-weight: 300;
@@ -59,12 +59,12 @@
 }
 
 .user-menu .menu li.details .name {
-  color: var(--white-1);
+  color: var(--translation-color);
   font-size: 16px;
 }
 
 .user-menu .menu li.details .email {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 12px;
 }
 
@@ -77,7 +77,7 @@
 .user-menu li button {
   background: none;
   border: none;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-weight: 300;
   padding: 0;
   text-align: left;
@@ -90,14 +90,14 @@
 }
 
 .user-menu .menu li:hover {
-  background: var(--dark-grey-2);
+  background: var(--highlight-background);
 }
 
 .user-menu .menu li:hover,
 .user-menu .menu li:hover a,
 .user-menu .menu li:hover button,
 .user-menu .menu li:active a {
-  color: var(--white-1);
+  color: var(--translation-color);
 }
 
 .user-menu .menu .horizontal-separator {
@@ -110,7 +110,7 @@
 /* Theme Toggle */
 
 .appearance {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   padding: 4px 0;
 }
 
@@ -137,13 +137,13 @@
 }
 
 .toggle-button button:hover {
-  color: var(--light-grey-6);
+  color: var(--translation-soft-color);
 }
 
 .toggle-button button.active {
   background: var(--button-background-1);
   border-color: var(--main-border-1);
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-weight: 400;
 }
 

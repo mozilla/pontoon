@@ -109,7 +109,9 @@ var Pontoon = (function (my) {
                 pointHoverBackgroundColor: style.getPropertyValue(
                   '--status-unreviewed',
                 ),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 fill: true,
                 tension: 0.4,
               },
@@ -192,7 +194,9 @@ var Pontoon = (function (my) {
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue('--blue-1'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 order: 2,
                 spanGaps: true,
                 fill: true,
@@ -213,7 +217,9 @@ var Pontoon = (function (my) {
                 pointHoverBackgroundColor: style.getPropertyValue(
                   '--status-unreviewed',
                 ),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 order: 1,
                 spanGaps: true,
                 fill: true,
@@ -308,7 +314,9 @@ var Pontoon = (function (my) {
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue('--hot-pink'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 order: 2,
                 spanGaps: true,
                 fill: true,
@@ -326,7 +334,9 @@ var Pontoon = (function (my) {
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor:
                   style.getPropertyValue('--dark-pink'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 order: 1,
                 spanGaps: true,
                 fill: true,
@@ -430,7 +440,9 @@ var Pontoon = (function (my) {
                 pointHoverBackgroundColor: style.getPropertyValue(
                   '--status-translated',
                 ),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 fill: true,
                 tension: 0.4,
               },
@@ -460,8 +472,9 @@ var Pontoon = (function (my) {
                 label: 'New source strings',
                 data: newSourcesData,
                 yAxisID: 'strings-y-axis',
-                backgroundColor: style.getPropertyValue('--black-3'),
-                hoverBackgroundColor: style.getPropertyValue('--black-3'),
+                backgroundColor: style.getPropertyValue('--chart-new-items'),
+                hoverBackgroundColor:
+                  style.getPropertyValue('--chart-new-items'),
                 stack: 'source-strings',
                 order: 3,
                 hidden: true,
@@ -494,7 +507,7 @@ var Pontoon = (function (my) {
                 title: {
                   display: true,
                   text: 'COMPLETION',
-                  color: style.getPropertyValue('--white-1'),
+                  color: style.getPropertyValue('--text-color'),
                   fontStyle: 100,
                 },
                 grid: {
@@ -515,7 +528,7 @@ var Pontoon = (function (my) {
                 title: {
                   display: true,
                   text: 'STRINGS',
-                  color: style.getPropertyValue('--white-1'),
+                  color: style.getPropertyValue('--text-color'),
                   fontStyle: 100,
                 },
                 grid: {
@@ -635,7 +648,9 @@ var Pontoon = (function (my) {
                 pointHoverBackgroundColor: style.getPropertyValue(
                   '--status-unreviewed',
                 ),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 fill: true,
                 tension: 0.4,
               },
@@ -674,8 +689,9 @@ var Pontoon = (function (my) {
                 label: 'New suggestions',
                 data: chart.data('new-suggestions'),
                 yAxisID: 'strings-y-axis',
-                backgroundColor: style.getPropertyValue('--black-3'),
-                hoverBackgroundColor: style.getPropertyValue('--black-3'),
+                backgroundColor: style.getPropertyValue('--chart-new-items'),
+                hoverBackgroundColor:
+                  style.getPropertyValue('--chart-new-items'),
                 stack: 'new-suggestions',
                 order: 4,
                 hidden: true,
@@ -779,7 +795,7 @@ var Pontoon = (function (my) {
                 title: {
                   display: true,
                   text: 'STRINGS',
-                  color: style.getPropertyValue('--white-1'),
+                  color: style.getPropertyValue('--text-color'),
                   fontStyle: 100,
                 },
                 grid: {
@@ -838,7 +854,9 @@ var Pontoon = (function (my) {
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue('--lilac'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 spanGaps: true,
                 fill: true,
                 tension: 0.4,
@@ -856,7 +874,9 @@ var Pontoon = (function (my) {
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue('--purple'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 spanGaps: true,
                 fill: true,
                 tension: 0.4,
@@ -886,8 +906,9 @@ var Pontoon = (function (my) {
                 label: 'New pretranslations',
                 data: newData,
                 yAxisID: 'strings-y-axis',
-                backgroundColor: style.getPropertyValue('--black-3'),
-                hoverBackgroundColor: style.getPropertyValue('--black-3'),
+                backgroundColor: style.getPropertyValue('--chart-new-items'),
+                hoverBackgroundColor:
+                  style.getPropertyValue('--chart-new-items'),
                 stack: 'new-pretranslations',
                 order: 3,
                 hidden: true,
@@ -967,7 +988,7 @@ var Pontoon = (function (my) {
                 title: {
                   display: true,
                   text: 'APPROVAL RATE',
-                  color: style.getPropertyValue('--white-1'),
+                  color: style.getPropertyValue('--text-color'),
                   fontStyle: 100,
                 },
                 grid: {
@@ -988,7 +1009,7 @@ var Pontoon = (function (my) {
                 title: {
                   display: true,
                   text: 'STRINGS',
-                  color: style.getPropertyValue('--white-1'),
+                  color: style.getPropertyValue('--text-color'),
                   fontStyle: 100,
                 },
                 grid: {
@@ -1036,7 +1057,9 @@ var Pontoon = (function (my) {
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor:
                   style.getPropertyValue('--chart-primary'),
-                pointHoverBorderColor: style.getPropertyValue('--white-1'),
+                pointHoverBorderColor: style.getPropertyValue(
+                  '--chart-hover-border',
+                ),
                 fill: true,
                 tension: 0.4,
               },

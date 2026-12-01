@@ -1,6 +1,6 @@
 .badge-tooltip {
-  background: var(--black-3);
-  border: 1px solid var(--dark-grey-1);
+  background: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
   border-radius: 10px;
   box-shadow: 0 0 20px -2px var(--popup-shadow);
   box-sizing: border-box;
@@ -57,7 +57,7 @@
     background: var(--button-background-1);
     border: none;
     border-radius: 3px;
-    color: var(--light-grey-7);
+    color: var(--translation-secondary-color);
     font-size: 15px;
     font-weight: 400;
     margin-top: 10px;
@@ -66,6 +66,6 @@
   }
 
   .continue:hover {
-    color: var(--white-1);
+    color: var(--translation-color);
   }
 }

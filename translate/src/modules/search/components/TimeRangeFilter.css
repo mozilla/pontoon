@@ -1,7 +1,7 @@
 .filters-panel .menu li.for-time-range button {
   background: transparent;
   border: none;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   float: right;
   font-weight: 300;
   margin: -3px 4px 0 0;
@@ -33,7 +33,7 @@
 }
 
 .filters-panel .menu li.time-range label {
-  color: var(--white-1);
+  color: var(--translation-color);
   float: left;
   font-size: 13px;
 }
@@ -51,7 +51,7 @@
   background: transparent;
   border: 1px solid transparent;
   box-sizing: border-box;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   cursor: pointer;
   display: inline-block;
   font-size: 13px;
@@ -64,7 +64,7 @@
 }
 
 .filters-panel .menu li.time-range.editing input {
-  background: var(--dark-grey-1);
+  background: var(--input-background-1);
   border-color: var(--main-border-1);
   border-radius: 3px;
   cursor: auto;

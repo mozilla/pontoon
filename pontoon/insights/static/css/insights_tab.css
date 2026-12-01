@@ -30,7 +30,7 @@
 #insights .controls .period-selector li .selector.active,
 #insights .controls .period-selector li .selector:hover {
   background: var(--accent-background);
-  color: var(--black-3);
+  color: var(--fill-text-color);
 }
 
 /* Active users */
@@ -65,7 +65,7 @@
 }
 
 #insights .active-users-chart .active {
-  border-bottom: 2px solid var(--light-grey-2);
+  border-bottom: 2px solid var(--text-tertiary-color);
   display: inline-block;
   font-size: 40px;
   font-weight: bold;
@@ -73,7 +73,7 @@
 }
 
 #insights .active-users-chart .total {
-  color: var(--light-grey-2);
+  color: var(--text-tertiary-color);
   font-size: 16px;
   left: 0;
   right: 0;
@@ -122,7 +122,7 @@
 }
 
 #insights h3 .tooltip li.new-source-strings::marker {
-  color: var(--black-3);
+  color: var(--chart-new-items);
 }
 
 #insights h3 .tooltip li.completion::marker {
@@ -144,7 +144,7 @@
 }
 
 #insights h3 .tooltip li.new-suggestions::marker {
-  color: var(--black-3);
+  color: var(--chart-new-items);
 }
 
 #insights h3 .tooltip li.unreviewed::marker {
@@ -170,7 +170,7 @@
 }
 
 #insights .pretranslation-quality h3 .tooltip li.new-pretranslations::marker {
-  color: var(--black-3);
+  color: var(--chart-new-items);
 }
 
 /* Community Health info tooltip */

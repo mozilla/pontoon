@@ -5,8 +5,8 @@
 }
 
 .resource-menu .menu li a:hover {
-  background: var(--dark-grey-2);
-  color: var(--white-1);
+  background: var(--highlight-background);
+  color: var(--translation-color);
 }
 
 .resource-menu .menu li a .path {

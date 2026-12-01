@@ -15,9 +15,9 @@
 
 .fluent-rich-string label {
   background: transparent;
-  border: 1px solid var(--light-grey-1);
+  border: 1px solid var(--translation-border);
   box-sizing: border-box;
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   display: block;
   font-weight: normal;
   margin: 2px 5px 2px 0;

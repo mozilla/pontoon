@@ -1,6 +1,6 @@
 .new-contributor-tooltip {
-  background: var(--black-3);
-  border: 1px solid var(--dark-grey-1);
+  background: var(--popup-background-2);
+  border: 1px solid var(--popup-border);
   border-radius: 10px;
   box-shadow: 0 0 20px -2px var(--popup-shadow);
   box-sizing: border-box;
@@ -14,7 +14,7 @@
 }
 
 .new-contributor-tooltip p {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 14px;
   font-weight: 300;
   line-height: 20px;

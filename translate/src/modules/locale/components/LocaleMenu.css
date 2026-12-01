@@ -11,7 +11,7 @@
   left: 0;
   width: 100%;
   z-index: 100;
-  background-color: var(--dark-grey-1);
+  background-color: var(--popup-background-1);
   padding: 12px 12px 0px;
   box-sizing: border-box;
 }
@@ -22,14 +22,14 @@
   align-items: center;
   gap: 2px;
   border: 1px solid var(--main-border-1);
-  background-color: var(--dark-grey-2);
+  background-color: var(--input-background-3);
   border-radius: 3px;
   margin-bottom: 10px;
   padding-bottom: 0;
 }
 
 .locale-menu-search .icon {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   font-size: 1.2em;
   box-sizing: border-box;
   flex-shrink: 0;
@@ -42,7 +42,7 @@
 }
 
 .locale-menu-trigger .locale-name {
-  color: var(--light-grey-7);
+  color: var(--translation-secondary-color);
   text-transform: uppercase;
   overflow: hidden;
   text-overflow: ellipsis;
