@@ -38,11 +38,13 @@ def sync_resources_from_repo(
     checkouts: Checkouts,
     paths: L10nConfigPaths | L10nDiscoverPaths,
     now: datetime,
-) -> tuple[int, set[str], set[str]]:
-    """(added_entities_count, changed_source_paths, removed_source_paths"""
+) -> tuple[int, set[str], set[str], bool]:
+    """
+    `(added_entities_count, changed_source_paths, removed_source_paths, translated_resources_changed)`
+    """
     checkout = checkouts.source
     if not checkout.changed and not checkout.removed and not checkout.renamed:
-        return 0, set(), set()
+        return 0, set(), set(), False
     log.info(f"[{project.slug}] Syncing entities from repo...")
     renamed_db_paths = {
         get_db_path(paths, join(checkout.path, old_path)): get_db_path(
@@ -101,12 +103,13 @@ def sync_resources_from_repo(
         new_res_added_ent_count, added_paths = add_resources(
             project, updates, changed_paths, now
         )
-        update_translated_resources(project, locale_map, paths)
+        tr_changed = update_translated_resources(project, locale_map, paths)
 
     return (
         old_res_added_ent_count + new_res_added_ent_count,
         renamed_paths | changed_paths | added_paths,
         removed_paths,
+        tr_changed,
     )
 
 
@@ -461,7 +464,8 @@ def update_translated_resources(
     project: Project,
     locale_map: dict[str, Locale],
     paths: L10nConfigPaths | L10nDiscoverPaths,
-) -> None:
+) -> bool:
+    """Returns `True` if any translated resources were added or removed."""
     prev_tr_keys: set[tuple[int, int]] = {
         (tr["resource_id"], tr["locale_id"])
         for tr in TranslatedResource.objects.filter(resource__project=project)
@@ -498,6 +502,7 @@ def update_translated_resources(
         del_count = del_dict.get("base.translatedresource", 0)
         str_tr = "translated resource" if del_count == 1 else "translated resources"
         log.info(f"[{project.slug}] Removed {del_count} {str_tr}")
+    return bool(add_tr or prev_tr_keys)
 
 
 def is_translated_resource(

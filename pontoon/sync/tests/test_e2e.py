@@ -1094,6 +1094,66 @@ def test_config_changes(caplog):
         assert "Not removing 2 of 2 source files" in caplog.text
 
 
+@pytest.mark.django_db
+def test_config_adds_path_locales():
+    mock_vcs = MockVersionControl(changed=["l10n.toml"])
+    with mock_setup(mock_vcs) as (repo, locale_de):
+        locale_fr = LocaleFactory.create(code="fr-Test", name="Test French")
+        locale_es = LocaleFactory.create(code="es-Test", name="Test Spanish")
+
+        # Database setup
+        project = ProjectFactory.create(
+            name="test-config-path-locales",
+            configuration_file="l10n.toml",
+            locales=[locale_de, locale_fr, locale_es],
+            repositories=[repo],
+            system_project=False,
+        )
+
+        # Filesystem setup
+        config_de = dedent("""\
+            [[paths]]
+                reference = "en/a.ftl"
+                l10n = "{locale}/a.ftl"
+                locales = ["de-Test"]
+            """)
+        config_all = config_de.replace(
+            '["de-Test"]', '["de-Test", "es-Test", "fr-Test"]'
+        )
+        makedirs(repo.checkout_path)
+        build_file_tree(
+            repo.checkout_path,
+            {
+                "en": {"a.ftl": "a = A\n"},
+                "de-Test": {"a.ftl": "a = A de\n"},
+                "fr-Test": {"a.ftl": "a = A fr\n"},
+                "l10n.toml": config_de,
+            },
+        )
+
+        def sync_with_config(config: str) -> dict[str, tuple[int, int]]:
+            config_path = join(repo.checkout_path, "l10n.toml")
+            with open(config_path) as file:
+                mock_vcs.files_at_last_sync["l10n.toml"] = file.read()
+            with open(config_path, "w") as file:
+                file.write(config)
+            sync_project_task(project.pk)
+            return {
+                tr.locale.code: (tr.total_strings, tr.approved_strings)
+                for tr in TranslatedResource.objects.filter(resource__project=project)
+            }
+
+        assert sync_with_config(config_de) == {"de-Test": (1, 1)}
+
+        # Adding locales to an existing path in the configuration only adds
+        # translated resources, which still need their stats calculated.
+        assert sync_with_config(config_all) == {
+            "de-Test": (1, 1),
+            "es-Test": (1, 0),
+            "fr-Test": (1, 1),
+        }
+
+
 @pytest.mark.parametrize("removal", ["config", "repo", "strings"])
 @pytest.mark.django_db
 def test_restore_entities(removal):
