@@ -734,6 +734,24 @@ describe('<EditorProvider>', () => {
     });
   });
 
+  it('keeps the result unchanged when re-selecting a history entry in Fluent source view', () => {
+    let editor, result, actions;
+    const Spy = () => {
+      editor = useContext(EditorData);
+      result = useContext(EditorResult);
+      actions = useContext(EditorActions);
+      return null;
+    };
+    mountSpy(Spy, 'fluent', `key = VALUE\n`);
+
+    act(() => actions.setEditorFromHistory('key = VALUE\n'));
+    act(() => actions.toggleSourceView());
+    act(() => actions.setEditorFromHistory('key = VALUE\n'));
+
+    expect(editor).toMatchObject({ sourceView: true });
+    expect(result).toEqual({ format: 'fluent', id: 'key', value: ['VALUE'] });
+  });
+
   it('distributes a composed helper entry across all fields', () => {
     let editor, result, actions;
     const Spy = () => {
