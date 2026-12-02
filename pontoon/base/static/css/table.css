@@ -288,7 +288,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .chart-wrapper .unreviewed-status.pending {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 .table .progress .chart-wrapper .translated {
@@ -362,7 +362,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.translated .title {
-  color: var(--status-translated);
+  color: var(--status-translated-color);
 }
 
 .table .progress .legend li.pretranslated .title {
@@ -370,11 +370,11 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.warnings .title {
-  color: var(--status-warning);
+  color: var(--status-warning-color);
 }
 
 .table .progress .legend li.errors .title {
-  color: var(--status-error);
+  color: var(--status-error-color);
 }
 
 .table .progress .legend li.missing .title {
@@ -382,7 +382,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.unreviewed .title {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 .table .progress .legend li.all .title {

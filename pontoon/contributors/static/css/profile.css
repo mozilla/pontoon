@@ -275,7 +275,7 @@ h4.superuser {
 }
 
 #stats > div.unreviewed span {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 #stats > div p {

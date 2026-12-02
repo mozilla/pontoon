@@ -102,7 +102,7 @@ th:last-child sup {
 }
 
 .stats .details div.unreviewed {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 .stats .details div p {

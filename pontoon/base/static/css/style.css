@@ -17,28 +17,28 @@
 }
 
 .status.fas:before {
-  color: var(--status-missing);
+  color: var(--status-missing-color);
   content: '';
 }
 
 .translated .status.fas:before {
-  color: var(--status-translated);
+  color: var(--status-translated-color);
 }
 
 .pretranslated .status.fas:before {
-  color: var(--status-pretranslated);
+  color: var(--status-pretranslated-color);
 }
 
 .warnings .status.fas:before {
-  color: var(--status-warning);
+  color: var(--status-warning-color);
 }
 
 .errors .status.fas:before {
-  color: var(--status-error);
+  color: var(--status-error-color);
 }
 
 .unreviewed .status.fas:before {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
   content: '';
 }
 
