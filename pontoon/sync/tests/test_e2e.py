@@ -1144,6 +1144,11 @@ def test_config_adds_path_locales():
             }
 
         assert sync_with_config(config_de) == {"de-Test": (1, 1)}
+        # Files for locales not configured for a path are still read when changed,
+        # so fr-Test's translation is imported here (the initial sync reads all files).
+        assert Translation.objects.filter(
+            entity__resource__project=project, locale=locale_fr, approved=True
+        ).exists()
 
         # Adding locales to an existing path in the configuration only adds
         # translated resources, which still need their stats calculated.
