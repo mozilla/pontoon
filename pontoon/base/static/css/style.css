@@ -534,7 +534,7 @@ time {
 
 body > header > .notification {
   background: var(--overlay-background);
-  color: var(--success-color);
+  color: var(--overlay-success-color);
   cursor: pointer;
   font-style: italic;
   left: 0;
@@ -553,7 +553,7 @@ body > header > .notification li {
 }
 
 body > header > .notification li.error {
-  color: var(--danger-color);
+  color: var(--overlay-danger-color);
 }
 
 img.rounded {

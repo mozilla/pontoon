@@ -82,6 +82,9 @@
   /* Overlays (banners, sticky toolbars and the lightbox) */
   --overlay-background: #000000dd;
   --overlay-secondary-color: #aaaaaa;
+  --overlay-accent-color: #7bc876;
+  --overlay-success-color: #7bc876;
+  --overlay-danger-color: #ff3366;
 
   /* Tooltips */
   --tooltip-background: #000000dd;

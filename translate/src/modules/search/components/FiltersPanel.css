@@ -268,5 +268,5 @@
 .filters-panel .toolbar .clear-selection:hover,
 .filters-panel .toolbar .apply-selected:hover,
 .filters-panel .toolbar .apply-selected .applied-count {
-  color: var(--accent-color);
+  color: var(--overlay-accent-color);
 }

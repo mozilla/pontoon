@@ -17,11 +17,11 @@
 
 .notification-panel .info,
 .notification-panel .success {
-  color: var(--success-color);
+  color: var(--overlay-success-color);
 }
 
 .notification-panel .error {
-  color: var(--danger-color);
+  color: var(--overlay-danger-color);
 }
 
 /* Showing and hiding animations. */
