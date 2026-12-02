@@ -117,7 +117,7 @@
 #team-form .field input {
   color: var(--text-color);
   background: var(--input-background-1);
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   border-radius: 3px;
   float: none;
   width: 480px;

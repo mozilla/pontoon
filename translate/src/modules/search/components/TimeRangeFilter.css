@@ -65,7 +65,7 @@
 
 .filters-panel .menu li.time-range.editing input {
   background: var(--input-background-1);
-  border-color: var(--main-border-1);
+  border-color: var(--control-border);
   border-radius: 3px;
   cursor: auto;
 }

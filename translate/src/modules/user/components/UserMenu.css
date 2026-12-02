@@ -123,7 +123,7 @@
 
 .toggle-button button {
   background: transparent;
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   border-radius: 3px;
   color: var(--toggle-color-1);
   font-size: 14px;
@@ -142,7 +142,7 @@
 
 .toggle-button button.active {
   background: var(--button-background-1);
-  border-color: var(--main-border-1);
+  border-color: var(--control-border);
   color: var(--translation-secondary-color);
   font-weight: 400;
 }

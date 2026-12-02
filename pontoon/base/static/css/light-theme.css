@@ -11,6 +11,7 @@ html {
 
   /* Main */
   --main-border-1: #d8d8d8;
+  --control-border: #d8d8d8;
   --fill-text-color: #2a2a2a;
   --moz-logo: url(../img/moz-logo.svg);
 

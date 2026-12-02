@@ -259,7 +259,7 @@ form a:visited {
 }
 
 #main .appearance .toggle-button button:last-child {
-  border-left: 1px solid var(--main-border-1);
+  border-left: 1px solid var(--control-border);
 }
 
 #main .appearance .toggle-button button .icon {

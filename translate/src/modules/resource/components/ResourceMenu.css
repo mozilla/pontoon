@@ -62,7 +62,7 @@
   color: var(--input-color-1);
   padding: 4px 3px 3px 25px;
   background: var(--input-background-1);
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   border-radius: 3px;
   font-weight: 300;
   height: 28px;
