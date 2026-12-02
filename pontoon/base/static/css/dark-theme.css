@@ -79,11 +79,15 @@
   --skeleton-loader-background: #aaaaaa;
   --wave-loader-background: #3f4752;
 
-  /* Overlays (tooltips, banners, sticky toolbars and the lightbox) */
+  /* Overlays (banners, sticky toolbars and the lightbox) */
   --overlay-background: #000000dd;
-  --overlay-color: #ffffff;
   --overlay-secondary-color: #aaaaaa;
-  --overlay-border: #4d5967;
+
+  /* Tooltips */
+  --tooltip-background: #000000dd;
+  --tooltip-color: #ffffff;
+  --tooltip-secondary-color: #aaaaaa;
+  --tooltip-border: #4d5967;
 
   /* Hero sections */
   --hero-background-image: url(../img/background.svg);
