@@ -207,7 +207,7 @@ table.table.project-list.hidden {
 }
 
 .table .latest-activity .tooltip .quote {
-  color: var(--accent-color);
+  color: var(--tooltip-accent-color);
   font-size: 30px;
 }
 
@@ -246,7 +246,7 @@ table.table.project-list.hidden {
 }
 
 .table .latest-activity .tooltip footer .translation-action a {
-  color: var(--accent-color);
+  color: var(--tooltip-accent-color);
 }
 
 .table .latest-activity .tooltip footer img {
