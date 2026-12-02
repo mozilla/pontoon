@@ -39,7 +39,7 @@ def test_no_changes():
         Mock(Checkouts, source=Mock(Checkout, changed=[], removed=[], renamed=[])),
         Mock(L10nDiscoverPaths),
         now,
-    ) == (0, set(), set())
+    ) == (0, set(), set(), False)
 
 
 @pytest.mark.django_db
@@ -97,7 +97,7 @@ def test_resource_obsoletion():
         # Test sync_resources_from_repo
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (0, set(), {"c.ftl"})
+        ) == (0, set(), {"c.ftl"}, False)
         assert {res.path: res.obsolete for res in project.resources.all()} == {
             "a.ftl": False,
             "b.po": False,
@@ -187,7 +187,7 @@ def test_resource_deobsoletion():
         # Test
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (3, {"c.ftl"}, set())
+        ) == (3, {"c.ftl"}, set(), True)
 
         res_c = project.resources.get(path="c.ftl")
 
@@ -285,7 +285,7 @@ def test_entity_deobsoletion():
         # Test
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (4, {"a.ftl", "c.ftl"}, set())
+        ) == (4, {"a.ftl", "c.ftl"}, set(), True)
 
         assert sorted(
             (ent.resource.path, ent.key[0], ent.obsolete)
@@ -351,7 +351,7 @@ def test_rename_resource():
         # Test
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (0, {"d.ftl"}, set())
+        ) == (0, {"d.ftl"}, set(), True)
         assert {res.path for res in project.resources.all()} == {
             "a.ftl",
             "b.po",
@@ -410,6 +410,7 @@ def test_rename_resource_with_config():
             0,
             {"src/a.ftl", "src/b.ftl"},
             {"en/c.ftl"},
+            False,
         )
         assert {res.path: res.obsolete for res in project.resources.all()} == {
             "src/a.ftl": False,
@@ -462,7 +463,7 @@ def test_add_resource():
         # Test
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (3, {"c.ftl"}, set())
+        ) == (3, {"c.ftl"}, set(), True)
         res_c = project.resources.get(path="c.ftl")
         TranslatedResource.objects.get(resource=res_c)
         section = Section.objects.get(resource=res_c)
@@ -521,7 +522,7 @@ def test_add_resource_with_comments():
         # Test
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (2, {"c.ftl"}, set())
+        ) == (2, {"c.ftl"}, set(), True)
         res_c = project.resources.get(path="c.ftl")
         assert res_c.comment == "Resource-level comment for this file."
         assert res_c.meta == [
@@ -597,7 +598,7 @@ def test_update_resource():
         # Test sync
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (1, {"c.ftl"}, set())
+        ) == (1, {"c.ftl"}, set(), False)
         section = Section.objects.get(resource=res["c"])
         assert {
             (
@@ -685,7 +686,7 @@ def test_change_entities():
         # Test sync
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (2, {"res.ftl"}, set())
+        ) == (2, {"res.ftl"}, set(), False)
         assert {
             tuple(ent.key): (ent.order, ent.value, ent.section, ent.comment)
             for ent in Entity.objects.filter(resource=res)
@@ -761,7 +762,7 @@ def test_fluent_group_comment_change():
         # Test sync
         assert sync_resources_from_repo(
             project, locale_map, Checkouts(mock_checkout, mock_checkout), paths, now
-        ) == (1, {"file.ftl"}, set())
+        ) == (1, {"file.ftl"}, set(), True)
         sections = Section.objects.filter(resource=res)
         assert len(sections) == 1
         assert sections[0].comment == "New comment"

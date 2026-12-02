@@ -75,8 +75,8 @@ def sync_project(
         locale_map = {lc.code: lc for lc in project.locales.order_by("code")}
     paths.locales = list(locale_map.keys())
 
-    added_entities_count, changed_paths, removed_paths = sync_resources_from_repo(
-        project, locale_map, checkouts, paths, now
+    added_entities_count, changed_paths, removed_paths, tr_changed = (
+        sync_resources_from_repo(project, locale_map, checkouts, paths, now)
     )
 
     db_changes = ChangedEntityLocale.objects.filter(
@@ -89,6 +89,7 @@ def sync_project(
         added_entities_count
         or changed_paths
         or removed_paths
+        or tr_changed
         or del_trans_count
         or updated_trans_count
     )
