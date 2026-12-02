@@ -63,27 +63,27 @@
 }
 
 .search-box .translated .status:before {
-  color: var(--status-translated);
+  color: var(--status-translated-color);
 }
 
 .search-box .pretranslated .status:before {
-  color: var(--status-pretranslated);
+  color: var(--status-pretranslated-color);
 }
 
 .search-box .warnings .status:before {
-  color: var(--status-warning);
+  color: var(--status-warning-color);
 }
 
 .search-box .errors .status:before {
-  color: var(--status-error);
+  color: var(--status-error-color);
 }
 
 .search-box .missing .status:before {
-  color: var(--status-missing);
+  color: var(--status-missing-color);
 }
 
 .search-box .unreviewed .status:before {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
   content: '';
   font-size: 18px;
 }

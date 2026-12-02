@@ -4,6 +4,7 @@
 
   /* Main */
   --main-border-1: #4d5967;
+  --control-border: #4d5967;
   --fill-text-color: #272a2f;
   --moz-logo: url(../img/moz-logo-light.svg);
 
@@ -79,11 +80,19 @@
   --skeleton-loader-background: #aaaaaa;
   --wave-loader-background: #3f4752;
 
-  /* Overlays (tooltips, banners, sticky toolbars and the lightbox) */
+  /* Overlays (banners, sticky toolbars and the lightbox) */
   --overlay-background: #000000dd;
-  --overlay-color: #ffffff;
   --overlay-secondary-color: #aaaaaa;
-  --overlay-border: #4d5967;
+  --overlay-accent-color: #7bc876;
+  --overlay-success-color: #7bc876;
+  --overlay-danger-color: #ff3366;
+
+  /* Tooltips */
+  --tooltip-background: #000000dd;
+  --tooltip-color: #ffffff;
+  --tooltip-secondary-color: #aaaaaa;
+  --tooltip-accent-color: #7bc876;
+  --tooltip-border: #4d5967;
 
   /* Hero sections */
   --hero-background-image: url(../img/background.svg);
@@ -93,14 +102,20 @@
 
   /* Translation status */
   --status-translated: #7bc876;
+  --status-translated-color: #7bc876;
   --status-translated-alt: #7bc876;
   --status-pretranslated: #c0ff00;
+  --status-pretranslated-color: #c0ff00;
   --status-pretranslated-alt: #c0ff00;
   --status-warning: #ffa10f;
+  --status-warning-color: #ffa10f;
   --status-error: #ff3366;
+  --status-error-color: #ff3366;
   --status-missing: #5f7285;
+  --status-missing-color: #5f7285;
   --status-missing-alt: #5f7285;
   --status-unreviewed: #4fc4f6;
+  --status-unreviewed-color: #4fc4f6;
   --status-fuzzy: #fed271;
 
   /* Accent (Pontoon green) */
@@ -181,7 +196,6 @@
   --pink-3: #ffacfc;
   --dark-purple-2: #ffacfc33;
   --dark-magenta: #b3005e66;
-  --dark-green: #3b3d3b;
   --forest-green-1: #41554c;
   --green: #4f7256;
   --dark-green: #7bc87633;
@@ -189,7 +203,6 @@
   --blue-1: #3e7089;
   --light-pink: #ffbed1;
   --hot-pink: #ff5f9e;
-  --dark-pink: #b3005e;
   --lilac: #c6c1f0;
   --grey-5: #385465;
 

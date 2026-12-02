@@ -75,7 +75,7 @@
 }
 
 .entity .status:before {
-  color: var(--status-missing);
+  color: var(--status-missing-color);
   content: '';
 }
 
@@ -88,19 +88,19 @@
 }
 
 .entity.approved .status:before {
-  color: var(--status-translated);
+  color: var(--status-translated-color);
 }
 
 .entity.pretranslated .status:before {
-  color: var(--status-pretranslated);
+  color: var(--status-pretranslated-color);
 }
 
 .entity.errors .status:before {
-  color: var(--status-error);
+  color: var(--status-error-color);
 }
 
 .entity.warnings .status:before {
-  color: var(--status-warning);
+  color: var(--status-warning-color);
 }
 
 .entity.sibling {

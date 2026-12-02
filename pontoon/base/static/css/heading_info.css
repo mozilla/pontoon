@@ -189,5 +189,5 @@ ul {
 }
 
 #heading .non-plottable .unreviewed.pending .status.fas:before {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }

@@ -21,7 +21,7 @@
   flex-direction: row;
   align-items: center;
   gap: 2px;
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   background-color: var(--input-background-3);
   border-radius: 3px;
   margin-bottom: 10px;

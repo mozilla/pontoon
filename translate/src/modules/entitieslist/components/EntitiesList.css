@@ -81,5 +81,5 @@
 .entities .toolbar .clear-selected:hover,
 .entities .toolbar .edit-selected:hover,
 .entities .toolbar .edit-selected .selected-count {
-  color: var(--accent-color);
+  color: var(--overlay-accent-color);
 }

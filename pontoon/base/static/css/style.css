@@ -17,28 +17,28 @@
 }
 
 .status.fas:before {
-  color: var(--status-missing);
+  color: var(--status-missing-color);
   content: '';
 }
 
 .translated .status.fas:before {
-  color: var(--status-translated);
+  color: var(--status-translated-color);
 }
 
 .pretranslated .status.fas:before {
-  color: var(--status-pretranslated);
+  color: var(--status-pretranslated-color);
 }
 
 .warnings .status.fas:before {
-  color: var(--status-warning);
+  color: var(--status-warning-color);
 }
 
 .errors .status.fas:before {
-  color: var(--status-error);
+  color: var(--status-error-color);
 }
 
 .unreviewed .status.fas:before {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
   content: '';
 }
 
@@ -143,7 +143,7 @@ input[type='email'],
 input[type='date'],
 textarea {
   background: var(--input-background-1);
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   border-radius: 3px;
   color: var(--input-color-1);
   padding: 4px 3px 3px;
@@ -498,7 +498,7 @@ time {
 }
 
 .search-wrapper {
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   margin-bottom: 10px;
   position: relative;
   border-radius: 3px;
@@ -534,7 +534,7 @@ time {
 
 body > header > .notification {
   background: var(--overlay-background);
-  color: var(--success-color);
+  color: var(--overlay-success-color);
   cursor: pointer;
   font-style: italic;
   left: 0;
@@ -553,7 +553,7 @@ body > header > .notification li {
 }
 
 body > header > .notification li.error {
-  color: var(--danger-color);
+  color: var(--overlay-danger-color);
 }
 
 img.rounded {
@@ -1029,7 +1029,7 @@ header .right .select .menu {
 }
 
 #profile .menu li.appearance button:last-child {
-  border-left: 1px solid var(--main-border-1);
+  border-left: 1px solid var(--control-border);
 }
 
 #profile .menu li.appearance button .icon {
@@ -1333,7 +1333,7 @@ body > form,
 
 .controls > .search-wrapper input {
   background: var(--input-background-1);
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   color: var(--input-color-2);
   font-size: 13px;
   height: 28px;
@@ -1378,7 +1378,7 @@ body > form,
 
 .toggle-button button {
   background: transparent;
-  border: 1px solid var(--main-border-1);
+  border: 1px solid var(--control-border);
   border-radius: 3px;
   box-sizing: border-box;
   color: var(--toggle-color-1);
@@ -1406,7 +1406,7 @@ body > form,
 
 .toggle-button button.active {
   background: var(--button-background-1);
-  border-color: var(--main-border-1);
+  border-color: var(--control-border);
   color: var(--text-secondary-color);
   font-weight: 400;
 }

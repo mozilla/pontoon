@@ -121,7 +121,7 @@
 }
 
 .history .translation.pretranslated .content > header button.approve:before {
-  color: var(--status-pretranslated);
+  color: var(--status-pretranslated-color);
 }
 
 .history .translation.fuzzy .content > header button.approve:before {
@@ -142,7 +142,7 @@
 }
 
 .history .translation .content > header button.unapprove:before {
-  color: var(--status-translated);
+  color: var(--status-translated-color);
 }
 
 .history .translation:not(.can-approve) .content > header button.approve:before,
