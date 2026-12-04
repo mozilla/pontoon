@@ -217,9 +217,9 @@ html {
   --dark-green: #7bc87633;
   --magenta: #843650;
   --blue-1: #3e7089;
-  --chart-rejected-pretranslations: #ffbed1;
-  --chart-pretranslation-review-time: #ff5f9e;
-  --chart-approval-rate: #c6c1f0;
+  --chart-rejected-pretranslations: #ff5788;
+  --chart-pretranslation-review-time: #ff5497;
+  --chart-approval-rate: #938ae3;
   --grey-5: #385465;
 
   /* Contribution graph (empty → most active) */
@@ -234,15 +234,15 @@ html {
   --dark-pink: #b173a0;
   --purple: #8074a8;
   --chart-series-1: #8074a8;
-  --chart-series-2: #c6c1f0;
+  --chart-series-2: #8c82e1;
   --chart-series-3: #c46487;
-  --chart-series-4: #ffbed1;
+  --chart-series-4: #ff5788;
   --chart-series-5: #9c9290;
-  --chart-series-6: #c5bfbe;
-  --chart-series-7: #9b93c9;
-  --chart-series-8: #ddb5d5;
+  --chart-series-6: #8d817f;
+  --chart-series-7: #968ec7;
+  --chart-series-8: #9a478a;
   --chart-series-9: #7c7270;
-  --chart-series-10: #f498b6;
+  --chart-series-10: #eb4279;
   --chart-series-11: #b173a0;
-  --chart-series-12: #c799bc;
+  --chart-series-12: #a65e95;
 }
