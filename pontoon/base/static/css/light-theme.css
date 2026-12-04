@@ -144,13 +144,13 @@ html {
   --warning-color: #a06305;
   --warning-background: #ffa10f;
   --danger-color: #df0951;
-  --danger-background: #ff3366;
+  --danger-background: #ff507b;
 
   /* Notifications */
-  --notification-badge-background: #ff3366;
+  --notification-badge-background: #ff507b;
   --notification-link-color: #df0951;
   --notification-unread-background: #ffffff;
-  --addon-promotion-background: #ff3366;
+  --addon-promotion-background: #ff507b;
   --addon-promotion-border: #ffffff;
 
   /* Translation workspace */
