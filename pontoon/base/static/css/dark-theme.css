@@ -33,6 +33,8 @@
   --background-hover-1: #333941;
   --button-background-1: #333941;
   --button-border: #3f4752;
+  --button-hover-border: #5e6475;
+  --button-row-hover-border: #4d5967;
   --popup-background-1: #333941;
   --panel-background: #333941;
   --panel-hover-background: #272a2f;
@@ -149,6 +151,7 @@
   --translation-background-2: #4d5967;
   --translation-border: #5e6475;
   --translation-border-2: #4d5967;
+  --translation-control-border: #5e6475;
   --translation-color: #ffffff;
   --translation-soft-color: #cccccc;
   --translation-secondary-color: #aaaaaa;

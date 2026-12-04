@@ -113,7 +113,7 @@
 .batch-actions .actions-panel input {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--translation-border);
+  border-bottom: 1px solid var(--translation-control-border);
   color: var(--translation-color);
   float: none;
   margin-bottom: 10px;

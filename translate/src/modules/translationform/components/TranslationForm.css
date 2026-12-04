@@ -62,7 +62,7 @@
 }
 
 .translationform .accesskeys .key {
-  border: 1px solid var(--translation-border);
+  border: 1px solid var(--translation-control-border);
   background: var(--translation-background-2);
   color: var(--translation-color);
   cursor: pointer;

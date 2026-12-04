@@ -11,7 +11,7 @@ html {
 
   /* Main */
   --main-border-1: #d8d8d8;
-  --control-border: #d8d8d8;
+  --control-border: #8c8c8c;
   --fill-text-color: #2a2a2a;
   --moz-logo: url(../img/moz-logo.svg);
 
@@ -39,7 +39,9 @@ html {
   --background-1: #f6f6f6;
   --background-hover-1: #ffffff;
   --button-background-1: #ffffff;
-  --button-border: #e8e8e8;
+  --button-border: #8c8c8c;
+  --button-hover-border: #686868;
+  --button-row-hover-border: #8c8c8c;
   --popup-background-1: #ffffff;
   --panel-background: #ffffff;
   --panel-hover-background: #f6f6f6;
@@ -156,6 +158,7 @@ html {
   --translation-background-2: #e8e8e8;
   --translation-border: #bbbbbb;
   --translation-border-2: #e8e8e8;
+  --translation-control-border: #8c8c8c;
   --translation-color: #2a2a2a;
   --translation-soft-color: #555555;
   --translation-secondary-color: #686868;

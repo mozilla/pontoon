@@ -12,5 +12,5 @@
 }
 
 .context-issue-button:hover {
-  border-color: var(--translation-border);
+  border-color: var(--button-hover-border);
 }

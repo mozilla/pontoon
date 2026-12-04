@@ -72,11 +72,11 @@
 }
 
 .history .translation:hover .content > header .toggle {
-  border-color: var(--translation-border-2);
+  border-color: var(--button-row-hover-border);
 }
 
 .history .translation .content > header .toggle:hover {
-  border-color: var(--translation-border);
+  border-color: var(--button-hover-border);
 }
 
 .history .translation .content > header .toggle.active .stress {
