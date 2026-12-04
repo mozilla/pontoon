@@ -470,7 +470,7 @@ time {
 }
 
 .menu:not(.permanent) li.hover {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
 }
 
 .menu li.hover a {

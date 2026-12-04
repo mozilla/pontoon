@@ -60,7 +60,7 @@
 }
 
 .user-notifications-menu .menu li:hover {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
 }
 
 .user-notifications-menu .menu li.no {

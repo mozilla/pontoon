@@ -400,7 +400,7 @@ h4.superuser {
 
 #contributions .year-selector .year:hover,
 #contributions .year-selector .year.active {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
   color: var(--text-color);
 }
 
