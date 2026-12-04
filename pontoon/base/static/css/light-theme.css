@@ -71,7 +71,7 @@ html {
 
   /* Popups */
   --popup-shadow: #000000dd;
-  --popup-border: #ffffff;
+  --popup-border: #d8d8d8;
   --popup-secondary-color: #686868;
   --popup-link-color: #df0951;
 
@@ -202,7 +202,7 @@ html {
   /* Chart colors */
   --chart-primary: #7bc876;
   --chart-average: #2a2a2a;
-  --chart-new-items: #f6f6f6;
+  --chart-new-items: #d0d0d0;
   --chart-border: #ffffff;
   --chart-hover-border: #2a2a2a;
   --chart-tooltip-border: #2a2a2a;
