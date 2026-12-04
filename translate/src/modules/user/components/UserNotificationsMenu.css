@@ -21,7 +21,7 @@
   background: var(--notification-badge-background);
   border: 3px solid var(--background-1);
   border-radius: 12px;
-  color: var(--translation-color);
+  color: var(--fill-text-color);
   font-size: 12px;
   font-style: normal;
   font-weight: 400;

@@ -79,6 +79,7 @@ form a:visited {
   padding: 6px 12px;
   text-transform: uppercase;
   width: 295px;
+  color: var(--fill-text-color);
 }
 
 #display-name {
@@ -367,6 +368,7 @@ form a:visited {
 
           .delete-btn:hover {
             background: var(--danger-background);
+            color: var(--fill-text-color);
           }
         }
       }
