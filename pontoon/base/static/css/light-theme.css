@@ -18,8 +18,8 @@ html {
   /* Text */
   --text-color: #2a2a2a;
   --text-soft-color: #555555;
-  --text-secondary-color: #707070;
-  --text-tertiary-color: #777777;
+  --text-secondary-color: #686868;
+  --text-tertiary-color: #686868;
 
   /* User banner and details */
   --user-admin: #df0951;
@@ -70,7 +70,7 @@ html {
   /* Popups */
   --popup-shadow: #000000dd;
   --popup-border: #ffffff;
-  --popup-secondary-color: #aaaaaa;
+  --popup-secondary-color: #686868;
   --popup-link-color: #df0951;
 
   /* Icons, inactive controls and placeholders */
@@ -155,8 +155,8 @@ html {
   --translation-border-2: #e8e8e8;
   --translation-color: #2a2a2a;
   --translation-soft-color: #555555;
-  --translation-secondary-color: #707070;
-  --translation-tertiary-color: #777777;
+  --translation-secondary-color: #686868;
+  --translation-tertiary-color: #686868;
   --translation-main-button-error-background: #bec7d1;
   --translation-subtitle-color: #555555;
   --editor-background: #ffffff;
