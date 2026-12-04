@@ -22,11 +22,11 @@ html {
   --text-tertiary-color: #777777;
 
   /* User banner and details */
-  --user-admin: #ff3366;
-  --user-pm: #ffa10f;
-  --user-manager: #4fc4f6;
+  --user-admin: #df0951;
+  --user-pm: #a06305;
+  --user-manager: #017aa2;
   --user-translator: #7bc876;
-  --user-new: #fed271;
+  --user-new: #8f6b02;
 
   /* Badges */
   --badge-review-master: #4fc4f6;
@@ -71,7 +71,7 @@ html {
   --popup-shadow: #000000dd;
   --popup-border: #ffffff;
   --popup-secondary-color: #aaaaaa;
-  --popup-link-color: #ff3366;
+  --popup-link-color: #df0951;
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #d0d0d0;
@@ -136,14 +136,14 @@ html {
 
   /* Success, warning and danger */
   --success-color: #7bc876;
-  --warning-color: #ffa10f;
+  --warning-color: #a06305;
   --warning-background: #ffa10f;
-  --danger-color: #ff3366;
+  --danger-color: #df0951;
   --danger-background: #ff3366;
 
   /* Notifications */
   --notification-badge-background: #ff3366;
-  --notification-link-color: #ff3366;
+  --notification-link-color: #df0951;
   --notification-unread-background: #ffffff;
   --addon-promotion-background: #ff3366;
   --addon-promotion-border: #ffffff;
@@ -179,7 +179,7 @@ html {
   --diff-del-color: #c61b3e;
   --diff-ins-background: #e5feeb;
   --diff-ins-color: #2c7022;
-  --match-color: #c98712;
+  --match-color: #99660e;
   --match-background: #fff4e2;
   --placeable-background: #e8e8e8;
   --placeable-border: #bbbbbb;
@@ -189,7 +189,7 @@ html {
   --tags-keyword-color: #6a1bcc;
   --tags-literal-color: #2c7560;
   --tags-name-color: #6a1bcc;
-  --tags-quote-color: #b66800;
+  --tags-quote-color: #9d5900;
   --tags-tag-name-color: #2c7560;
   --tags-string-color: #2a2a2a;
 
