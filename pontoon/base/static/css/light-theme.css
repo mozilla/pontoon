@@ -49,7 +49,7 @@ html {
   --input-color-1: #2a2a2a;
   --input-color-2: #000000;
   --sync-error-message-color: #000000;
-  --toggle-color-1: #999999;
+  --toggle-color-1: #686868;
   --toggle-color-2: #d0d0d0;
   --icon-background-1: #d0d0d0;
   --avatar-border: #bbbbbb;
@@ -75,8 +75,11 @@ html {
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #d0d0d0;
+  --unchecked-icon-color: #686868;
   --inactive-icon-color-2: #d0d0d0;
-  --inactive-control-color: #e8e8e8;
+  --inactive-control-color: #686868;
+  --inactive-control-hover-color: #555555;
+  --inactive-control-background: #d0d0d0;
   --muted-icon-color: #bbbbbb;
   --warning-icon-color: #e8e8e8;
   --priority-star-hover-color: #ffffff;

@@ -68,8 +68,11 @@
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #3f4752;
+  --unchecked-icon-color: #3f4752;
   --inactive-icon-color-2: #4d5967;
   --inactive-control-color: #4d5967;
+  --inactive-control-hover-color: #999999;
+  --inactive-control-background: #272a2f;
   --muted-icon-color: #4d5967;
   --warning-icon-color: #4d5967;
   --priority-star-hover-color: #333941;

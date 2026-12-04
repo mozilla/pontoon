@@ -101,5 +101,5 @@
 }
 
 #insights .legend li.disabled .label:hover {
-  color: var(--text-tertiary-color);
+  color: var(--inactive-control-hover-color);
 }

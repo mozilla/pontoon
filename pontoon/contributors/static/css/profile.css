@@ -212,7 +212,7 @@ h4.superuser {
 }
 
 #insights .chart-group-navigation ul li .icon {
-  background-color: var(--background-1);
+  background-color: var(--inactive-control-background);
   border-radius: 50%;
   display: inline-block;
   margin-right: 8px;

@@ -163,7 +163,7 @@
 
 .item-list td.check,
 .item-list td.radio {
-  color: var(--inactive-icon-color);
+  color: var(--unchecked-icon-color);
   float: right;
   font-size: 16px;
   height: 47px;
