@@ -210,9 +210,9 @@
   --dark-green: #7bc87633;
   --magenta: #843650;
   --blue-1: #3e7089;
-  --light-pink: #ffbed1;
-  --hot-pink: #ff5f9e;
-  --lilac: #c6c1f0;
+  --chart-rejected-pretranslations: #ffbed1;
+  --chart-pretranslation-review-time: #ff5f9e;
+  --chart-approval-rate: #c6c1f0;
   --grey-5: #385465;
 
   /* Contribution graph (empty → most active) */
@@ -223,14 +223,19 @@
   --contribution-graph-4: #7bc876;
 
   /* Insights Pretranslation Quality Chart */
-  --brown-grey: #9c9290;
-  --brown-grey-2: #c5bfbe;
-  --lilac-purple: #9b93c9;
   --pink-2: #c46487;
-  --light-pink-2: #ddb5d5;
-  --light-pink-3: #f498b6;
-  --light-pink-4: #c799bc;
   --dark-pink: #b173a0;
   --purple: #8074a8;
-  --green-brown: #7c7270;
+  --chart-series-1: #8074a8;
+  --chart-series-2: #c6c1f0;
+  --chart-series-3: #c46487;
+  --chart-series-4: #ffbed1;
+  --chart-series-5: #9c9290;
+  --chart-series-6: #c5bfbe;
+  --chart-series-7: #9b93c9;
+  --chart-series-8: #ddb5d5;
+  --chart-series-9: #7c7270;
+  --chart-series-10: #f498b6;
+  --chart-series-11: #b173a0;
+  --chart-series-12: #c799bc;
 }
