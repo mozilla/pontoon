@@ -70,6 +70,11 @@
   cursor: auto;
 }
 
+.filters-panel .menu li.time-range.editing input:focus {
+  border-color: var(--control-focus-border);
+  box-shadow: inset 0 0 0 1px var(--control-focus-border);
+}
+
 .filters-panel .menu li.time-range input[disabled] {
   pointer-events: none;
 }

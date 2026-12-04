@@ -56,6 +56,7 @@
 /* Remove highlight in Chrome */
 .machinery > .search-wrapper input[type='search']:focus {
   outline: none;
+  box-shadow: inset 0 0 0 2px var(--control-focus-border);
 }
 
 /* Remove cancel button in Chrome */

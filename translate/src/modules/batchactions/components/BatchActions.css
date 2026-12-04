@@ -184,6 +184,8 @@
 /* Remove highlight in Chrome */
 .batch-actions .actions-panel input:focus {
   outline: none;
+  border-bottom-color: var(--control-focus-border);
+  box-shadow: inset 0 -1px 0 var(--control-focus-border);
 }
 
 /* Remove cancel button in Chrome */

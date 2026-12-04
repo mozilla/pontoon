@@ -128,6 +128,11 @@
   box-sizing: border-box;
 }
 
+#team-form .field input:focus {
+  border-color: var(--control-focus-border);
+  box-shadow: inset 0 0 0 1px var(--control-focus-border);
+}
+
 #team-form .field label {
   display: block;
   padding-bottom: 3px;
