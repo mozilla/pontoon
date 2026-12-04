@@ -80,13 +80,13 @@ html {
   --inactive-control-color: #686868;
   --inactive-control-hover-color: #555555;
   --inactive-control-background: #d0d0d0;
-  --muted-icon-color: #bbbbbb;
-  --warning-icon-color: #e8e8e8;
+  --muted-icon-color: #8c8c8c;
+  --warning-icon-color: #8c8c8c;
   --priority-star-hover-color: #ffffff;
   --check-box-off-color: #ff3366;
   --disabled-button-color: #999999;
-  --messaging-empty-icon-color: #ededed;
-  --notification-empty-icon-color: #ffffff;
+  --messaging-empty-icon-color: #d0d0d0;
+  --notification-empty-icon-color: #d0d0d0;
   --skeleton-loader-background: #707070;
   --wave-loader-background: #e8e8e8;
 
