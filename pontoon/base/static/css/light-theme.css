@@ -112,18 +112,21 @@ html {
   --status-translated-color: #7bc876;
   --status-translated-alt: #49a643;
   --status-pretranslated: #c0ff00;
-  --status-pretranslated-color: #c0ff00;
-  --status-pretranslated-alt: #80a900;
+  --status-pretranslated-color: #749b07;
+  --status-pretranslated-alt: #5b7b01;
   --status-warning: #ffa10f;
-  --status-warning-color: #ffa10f;
+  --status-warning-color: #c87e10;
+  --status-warning-alt: #a06305;
   --status-error: #ff3366;
   --status-error-color: #ff3366;
+  --status-error-alt: #df0951;
   --status-missing: #bec7d1;
-  --status-missing-color: #bec7d1;
+  --status-missing-color: #7e91a3;
   --status-missing-alt: #5f7285;
   --status-unreviewed: #4fc4f6;
-  --status-unreviewed-color: #4fc4f6;
-  --status-fuzzy: #fed271;
+  --status-unreviewed-color: #1299c8;
+  --status-unreviewed-alt: #017aa2;
+  --status-fuzzy: #b48808;
 
   /* Accent (Pontoon green) */
   --accent-color: #7bc876;
