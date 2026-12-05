@@ -90,7 +90,7 @@
 /* Time to review suggestions and Age of unreviewed info tooltip */
 
 #insights h3 .tooltip li.current-month::marker {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 #insights h3 .tooltip li.twelve-month-average::marker {
@@ -100,7 +100,7 @@
 /* Time to review pretranslations */
 
 #insights .time-to-review-pretranslations h3 .tooltip li.current-month::marker {
-  color: var(--hot-pink);
+  color: var(--chart-pretranslation-review-time);
 }
 
 #insights
@@ -148,13 +148,13 @@
 }
 
 #insights h3 .tooltip li.unreviewed::marker {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 /* Pretranslation quality info tooltip */
 
 #insights .pretranslation-quality h3 .tooltip li.approval-rate::marker {
-  color: var(--lilac);
+  color: var(--chart-approval-rate);
 }
 
 #insights .pretranslation-quality h3 .tooltip li.chrf-score::marker {
@@ -166,7 +166,7 @@
 }
 
 #insights .pretranslation-quality h3 .tooltip li.rejected::marker {
-  color: var(--light-pink);
+  color: var(--chart-rejected-pretranslations);
 }
 
 #insights .pretranslation-quality h3 .tooltip li.new-pretranslations::marker {

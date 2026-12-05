@@ -113,7 +113,7 @@
 .batch-actions .actions-panel input {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--translation-border);
+  border-bottom: 1px solid var(--translation-control-border);
   color: var(--translation-color);
   float: none;
   margin-bottom: 10px;
@@ -184,14 +184,11 @@
 /* Remove highlight in Chrome */
 .batch-actions .actions-panel input:focus {
   outline: none;
+  border-bottom-color: var(--control-focus-border);
+  box-shadow: inset 0 -1px 0 var(--control-focus-border);
 }
 
 /* Remove cancel button in Chrome */
 .batch-actions .actions-panel input::-webkit-search-cancel-button {
   display: none;
-}
-
-/* Style placeholder color in Chrome */
-.batch-actions .actions-panel input::-webkit-input-placeholder {
-  color: var(--translation-secondary-color);
 }

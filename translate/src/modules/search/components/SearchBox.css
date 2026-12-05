@@ -7,6 +7,7 @@
   background: var(--input-background-1);
   border: none;
   border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--translation-input-border);
   box-sizing: border-box;
   color: var(--translation-color);
   font-size: 14px;
@@ -19,16 +20,12 @@
 /* Remove highlight in Chrome */
 .search-box input[type='search']:focus {
   outline: none;
+  box-shadow: inset 0 0 0 2px var(--control-focus-border);
 }
 
 /* Remove cancel button in Chrome */
 .search-box input[type='search']::-webkit-search-cancel-button {
   display: none;
-}
-
-/* Style placeholder color in Chrome */
-.search-box input[type='search']::-webkit-input-placeholder {
-  color: var(--translation-secondary-color);
 }
 
 .search-box > label {

@@ -5,6 +5,7 @@
   /* Main */
   --main-border-1: #4d5967;
   --control-border: #4d5967;
+  --control-focus-border: #7bc876;
   --fill-text-color: #272a2f;
   --moz-logo: url(../img/moz-logo-light.svg);
 
@@ -33,6 +34,8 @@
   --background-hover-1: #333941;
   --button-background-1: #333941;
   --button-border: #3f4752;
+  --button-hover-border: #5e6475;
+  --button-row-hover-border: #4d5967;
   --popup-background-1: #333941;
   --panel-background: #333941;
   --panel-hover-background: #272a2f;
@@ -48,7 +51,6 @@
   --avatar-border: #4d5967;
 
   /* Secondary (lighter) background */
-  --background-highlight-2: #3f4752;
   --highlight-background: #3f4752;
   --messaging-highlight-background: #5e6475;
   --button-background-2: #3f4752;
@@ -68,8 +70,11 @@
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #3f4752;
+  --unchecked-icon-color: #3f4752;
   --inactive-icon-color-2: #4d5967;
   --inactive-control-color: #4d5967;
+  --inactive-control-hover-color: #999999;
+  --inactive-control-background: #272a2f;
   --muted-icon-color: #4d5967;
   --warning-icon-color: #4d5967;
   --priority-star-hover-color: #333941;
@@ -93,6 +98,8 @@
   --tooltip-secondary-color: #aaaaaa;
   --tooltip-accent-color: #7bc876;
   --tooltip-border: #4d5967;
+  --tooltip-outline: transparent;
+  --tooltip-shadow: transparent;
 
   /* Hero sections */
   --hero-background-image: url(../img/background.svg);
@@ -109,13 +116,16 @@
   --status-pretranslated-alt: #c0ff00;
   --status-warning: #ffa10f;
   --status-warning-color: #ffa10f;
+  --status-warning-alt: #ffa10f;
   --status-error: #ff3366;
   --status-error-color: #ff3366;
+  --status-error-alt: #ff3366;
   --status-missing: #5f7285;
   --status-missing-color: #5f7285;
   --status-missing-alt: #5f7285;
   --status-unreviewed: #4fc4f6;
   --status-unreviewed-color: #4fc4f6;
+  --status-unreviewed-alt: #4fc4f6;
   --status-fuzzy: #fed271;
 
   /* Accent (Pontoon green) */
@@ -129,13 +139,13 @@
   --warning-color: #ffa10f;
   --warning-background: #ffa10f;
   --danger-color: #ff3366;
-  --danger-background: #ff3366;
+  --danger-background: #ff507b;
 
   /* Notifications */
-  --notification-badge-background: #ff3366;
+  --notification-badge-background: #ff507b;
   --notification-link-color: #ff3366;
   --notification-unread-background: #333941;
-  --addon-promotion-background: #ff3366;
+  --addon-promotion-background: #ff507b;
   --addon-promotion-border: #333941;
 
   /* Translation workspace */
@@ -143,6 +153,8 @@
   --translation-background-2: #4d5967;
   --translation-border: #5e6475;
   --translation-border-2: #4d5967;
+  --translation-control-border: #5e6475;
+  --translation-input-border: transparent;
   --translation-color: #ffffff;
   --translation-soft-color: #cccccc;
   --translation-secondary-color: #aaaaaa;
@@ -201,9 +213,9 @@
   --dark-green: #7bc87633;
   --magenta: #843650;
   --blue-1: #3e7089;
-  --light-pink: #ffbed1;
-  --hot-pink: #ff5f9e;
-  --lilac: #c6c1f0;
+  --chart-rejected-pretranslations: #ffbed1;
+  --chart-pretranslation-review-time: #ff5f9e;
+  --chart-approval-rate: #c6c1f0;
   --grey-5: #385465;
 
   /* Contribution graph (empty → most active) */
@@ -214,14 +226,19 @@
   --contribution-graph-4: #7bc876;
 
   /* Insights Pretranslation Quality Chart */
-  --brown-grey: #9c9290;
-  --brown-grey-2: #c5bfbe;
-  --lilac-purple: #9b93c9;
   --pink-2: #c46487;
-  --light-pink-2: #ddb5d5;
-  --light-pink-3: #f498b6;
-  --light-pink-4: #c799bc;
   --dark-pink: #b173a0;
   --purple: #8074a8;
-  --green-brown: #7c7270;
+  --chart-series-1: #8074a8;
+  --chart-series-2: #c6c1f0;
+  --chart-series-3: #c46487;
+  --chart-series-4: #ffbed1;
+  --chart-series-5: #9c9290;
+  --chart-series-6: #c5bfbe;
+  --chart-series-7: #9b93c9;
+  --chart-series-8: #ddb5d5;
+  --chart-series-9: #7c7270;
+  --chart-series-10: #f498b6;
+  --chart-series-11: #b173a0;
+  --chart-series-12: #c799bc;
 }

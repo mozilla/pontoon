@@ -54,6 +54,9 @@
   border-radius: 3px;
   right: 0;
   max-width: 570px;
+  box-shadow:
+    0 0 0 1px var(--tooltip-outline),
+    0 0 20px -2px var(--tooltip-shadow);
 }
 
 #insights h3 .tooltip ul {
@@ -101,5 +104,5 @@
 }
 
 #insights .legend li.disabled .label:hover {
-  color: var(--text-tertiary-color);
+  color: var(--inactive-control-hover-color);
 }

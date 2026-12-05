@@ -79,6 +79,7 @@ form a:visited {
   padding: 6px 12px;
   text-transform: uppercase;
   width: 295px;
+  color: var(--fill-text-color);
 }
 
 #display-name {
@@ -367,6 +368,7 @@ form a:visited {
 
           .delete-btn:hover {
             background: var(--danger-background);
+            color: var(--fill-text-color);
           }
         }
       }
@@ -413,9 +415,9 @@ form a:visited {
           font-size: 18px;
           border-radius: 0 3px 3px 0;
           border-left: none;
-          border-right: 1px solid #4d5967;
-          border-bottom: 1px solid #4d5967;
-          border-top: 1px solid #4d5967;
+          border-right: 1px solid var(--control-border);
+          border-bottom: 1px solid var(--control-border);
+          border-top: 1px solid var(--control-border);
         }
       }
 

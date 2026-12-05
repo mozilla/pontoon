@@ -192,6 +192,9 @@ table.table.project-list.hidden {
   text-align: left;
   width: 320px;
   z-index: 20;
+  box-shadow:
+    0 0 0 1px var(--tooltip-outline),
+    0 0 20px -2px var(--tooltip-shadow);
 }
 
 .table .latest-activity .tooltip:after {
@@ -370,11 +373,11 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.warnings .title {
-  color: var(--status-warning-color);
+  color: var(--status-warning-alt);
 }
 
 .table .progress .legend li.errors .title {
-  color: var(--status-error-color);
+  color: var(--status-error-alt);
 }
 
 .table .progress .legend li.missing .title {
@@ -382,7 +385,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.unreviewed .title {
-  color: var(--status-unreviewed-color);
+  color: var(--status-unreviewed-alt);
 }
 
 .table .progress .legend li.all .title {

@@ -12,7 +12,7 @@
 }
 
 .menu.left-column li.selected {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
   border-radius: 6px;
 }
 
@@ -55,7 +55,7 @@
 }
 
 .menu.right-column li.hover {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
 }
 
 .menu.right-column li.no .title {

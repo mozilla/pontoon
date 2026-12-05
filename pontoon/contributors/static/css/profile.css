@@ -212,7 +212,7 @@ h4.superuser {
 }
 
 #insights .chart-group-navigation ul li .icon {
-  background-color: var(--background-1);
+  background-color: var(--inactive-control-background);
   border-radius: 50%;
   display: inline-block;
   margin-right: 8px;
@@ -275,7 +275,7 @@ h4.superuser {
 }
 
 #stats > div.unreviewed span {
-  color: var(--status-unreviewed-color);
+  color: var(--status-unreviewed-alt);
 }
 
 #stats > div p {
@@ -400,7 +400,7 @@ h4.superuser {
 
 #contributions .year-selector .year:hover,
 #contributions .year-selector .year.active {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
   color: var(--text-color);
 }
 
@@ -422,6 +422,9 @@ svg.js-calendar-graph-svg {
   z-index: 99999;
   text-align: center;
   border-radius: 3px;
+  box-shadow:
+    0 0 0 1px var(--tooltip-outline),
+    0 0 20px -2px var(--tooltip-shadow);
 }
 
 .svg-tip:after {

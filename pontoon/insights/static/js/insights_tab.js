@@ -98,16 +98,18 @@ var Pontoon = (function (my) {
                 label: 'Age of unreviewed suggestions',
                 data: chart.data('lifespans'),
                 backgroundColor: gradient,
-                borderColor: [style.getPropertyValue('--status-unreviewed')],
+                borderColor: [
+                  style.getPropertyValue('--status-unreviewed-color'),
+                ],
                 borderWidth: 2,
                 pointBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed',
+                  '--status-unreviewed-color',
                 ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed',
+                  '--status-unreviewed-color',
                 ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
@@ -120,7 +122,9 @@ var Pontoon = (function (my) {
           options: {
             plugins: {
               tooltip: {
-                borderColor: style.getPropertyValue('--status-unreviewed'),
+                borderColor: style.getPropertyValue(
+                  '--status-unreviewed-color',
+                ),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {
@@ -206,16 +210,18 @@ var Pontoon = (function (my) {
                 type: 'line',
                 label: '12-month average',
                 data: chart.data('time-to-review-suggestions-12-month-avg'),
-                borderColor: [style.getPropertyValue('--status-unreviewed')],
+                borderColor: [
+                  style.getPropertyValue('--status-unreviewed-color'),
+                ],
                 borderWidth: 1,
                 pointBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed',
+                  '--status-unreviewed-color',
                 ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed',
+                  '--status-unreviewed-color',
                 ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
@@ -232,7 +238,9 @@ var Pontoon = (function (my) {
               tooltip: {
                 mode: 'index',
                 intersect: false,
-                borderColor: style.getPropertyValue('--status-unreviewed'),
+                borderColor: style.getPropertyValue(
+                  '--status-unreviewed-color',
+                ),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {
@@ -307,13 +315,19 @@ var Pontoon = (function (my) {
                 label: 'Current month',
                 data: chart.data('time-to-review-pretranslations'),
                 backgroundColor: gradient,
-                borderColor: [style.getPropertyValue('--hot-pink')],
+                borderColor: [
+                  style.getPropertyValue('--chart-pretranslation-review-time'),
+                ],
                 borderWidth: 2,
-                pointBackgroundColor: style.getPropertyValue('--hot-pink'),
+                pointBackgroundColor: style.getPropertyValue(
+                  '--chart-pretranslation-review-time',
+                ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
-                pointHoverBackgroundColor: style.getPropertyValue('--hot-pink'),
+                pointHoverBackgroundColor: style.getPropertyValue(
+                  '--chart-pretranslation-review-time',
+                ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
                 ),
@@ -637,16 +651,18 @@ var Pontoon = (function (my) {
                 data: unreviewedData,
                 yAxisID: 'strings-y-axis',
                 backgroundColor: gradient,
-                borderColor: [style.getPropertyValue('--status-unreviewed')],
+                borderColor: [
+                  style.getPropertyValue('--status-unreviewed-color'),
+                ],
                 borderWidth: 2,
                 pointBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed',
+                  '--status-unreviewed-color',
                 ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed',
+                  '--status-unreviewed-color',
                 ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
@@ -710,7 +726,9 @@ var Pontoon = (function (my) {
               tooltip: {
                 mode: 'index',
                 intersect: false,
-                borderColor: style.getPropertyValue('--status-unreviewed'),
+                borderColor: style.getPropertyValue(
+                  '--status-unreviewed-color',
+                ),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {
@@ -847,13 +865,17 @@ var Pontoon = (function (my) {
                 data: chart.data('approval-rate'),
                 yAxisID: 'approval-rate-y-axis',
                 backgroundColor: gradient_approval,
-                borderColor: [style.getPropertyValue('--lilac')],
+                borderColor: [style.getPropertyValue('--chart-approval-rate')],
                 borderWidth: 2,
-                pointBackgroundColor: style.getPropertyValue('--lilac'),
+                pointBackgroundColor: style.getPropertyValue(
+                  '--chart-approval-rate',
+                ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
-                pointHoverBackgroundColor: style.getPropertyValue('--lilac'),
+                pointHoverBackgroundColor: style.getPropertyValue(
+                  '--chart-approval-rate',
+                ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
                 ),
@@ -896,8 +918,12 @@ var Pontoon = (function (my) {
                 label: 'Rejected',
                 data: rejectedData,
                 yAxisID: 'strings-y-axis',
-                backgroundColor: style.getPropertyValue('--light-pink'),
-                hoverBackgroundColor: style.getPropertyValue('--light-pink'),
+                backgroundColor: style.getPropertyValue(
+                  '--chart-rejected-pretranslations',
+                ),
+                hoverBackgroundColor: style.getPropertyValue(
+                  '--chart-rejected-pretranslations',
+                ),
                 stack: 'reviewed-pretranslations',
                 order: 1,
               },

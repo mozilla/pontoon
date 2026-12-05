@@ -224,6 +224,7 @@
 
   .button:hover {
     background: var(--accent-background);
+    color: var(--fill-text-color);
   }
 }
 

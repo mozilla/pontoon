@@ -38,6 +38,15 @@ var Pontoon = (function (my) {
         // Set up default Chart.js configuration
         Chart.defaults.color = style.getPropertyValue('--text-secondary-color');
         Chart.defaults.borderColor = style.getPropertyValue('--chart-border');
+        Chart.defaults.plugins.tooltip.backgroundColor = style.getPropertyValue(
+          '--tooltip-background',
+        );
+        Chart.defaults.plugins.tooltip.titleColor =
+          style.getPropertyValue('--tooltip-color');
+        Chart.defaults.plugins.tooltip.bodyColor =
+          style.getPropertyValue('--tooltip-color');
+        Chart.defaults.plugins.tooltip.footerColor =
+          style.getPropertyValue('--tooltip-color');
         Chart.defaults.font.family = 'Open Sans';
         Chart.defaults.font.weight = '100';
         Chart.defaults.plugins.legend.display = false;
