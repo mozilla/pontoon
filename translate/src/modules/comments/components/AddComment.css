@@ -19,6 +19,10 @@
   word-break: break-word;
 }
 
+.comments-list .add-comment .comment-editor:focus {
+  box-shadow: inset 0 0 0 2px var(--control-focus-border);
+}
+
 /* Override Slate, to account for the padding in .comment-editor */
 .comments-list .add-comment .comment-editor span[data-slate-placeholder] {
   max-width: calc(100% - 14px) !important;
