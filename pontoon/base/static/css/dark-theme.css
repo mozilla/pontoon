@@ -98,6 +98,8 @@
   --tooltip-secondary-color: #aaaaaa;
   --tooltip-accent-color: #7bc876;
   --tooltip-border: #4d5967;
+  --tooltip-outline: transparent;
+  --tooltip-shadow: transparent;
 
   /* Hero sections */
   --hero-background-image: url(../img/background.svg);

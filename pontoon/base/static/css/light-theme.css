@@ -100,11 +100,13 @@ html {
   --overlay-danger-color: #ff3366;
 
   /* Tooltips */
-  --tooltip-background: #000000dd;
-  --tooltip-color: #ffffff;
-  --tooltip-secondary-color: #aaaaaa;
+  --tooltip-background: #ffffff;
+  --tooltip-color: #2a2a2a;
+  --tooltip-secondary-color: #686868;
   --tooltip-accent-color: #7bc876;
-  --tooltip-border: #4d5967;
+  --tooltip-border: #bbbbbb;
+  --tooltip-outline: #d8d8d8;
+  --tooltip-shadow: #000000dd;
 
   /* Hero sections */
   --hero-background-image: url(../img/background-light.svg);
