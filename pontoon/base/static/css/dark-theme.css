@@ -139,13 +139,13 @@
   --warning-color: #ffa10f;
   --warning-background: #ffa10f;
   --danger-color: #ff3366;
-  --danger-background: #ff3366;
+  --danger-background: #ff507b;
 
   /* Notifications */
-  --notification-badge-background: #ff3366;
+  --notification-badge-background: #ff507b;
   --notification-link-color: #ff3366;
   --notification-unread-background: #333941;
-  --addon-promotion-background: #ff3366;
+  --addon-promotion-background: #ff507b;
   --addon-promotion-border: #333941;
 
   /* Translation workspace */
