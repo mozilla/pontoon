@@ -90,7 +90,7 @@
 /* Time to review suggestions and Age of unreviewed info tooltip */
 
 #insights h3 .tooltip li.current-month::marker {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 #insights h3 .tooltip li.twelve-month-average::marker {
@@ -148,7 +148,7 @@
 }
 
 #insights h3 .tooltip li.unreviewed::marker {
-  color: var(--status-unreviewed);
+  color: var(--status-unreviewed-color);
 }
 
 /* Pretranslation quality info tooltip */
