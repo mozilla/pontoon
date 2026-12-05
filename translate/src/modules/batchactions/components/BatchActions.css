@@ -192,8 +192,3 @@
 .batch-actions .actions-panel input::-webkit-search-cancel-button {
   display: none;
 }
-
-/* Style placeholder color in Chrome */
-.batch-actions .actions-panel input::-webkit-input-placeholder {
-  color: var(--translation-secondary-color);
-}

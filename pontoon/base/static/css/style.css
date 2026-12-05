@@ -165,6 +165,12 @@ textarea:invalid {
   box-shadow: none; /* Override Boilerplate Default */
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary-color);
+  opacity: 1; /* Firefox dims placeholders by default */
+}
+
 /* After :invalid, which resets box-shadow */
 input:focus,
 textarea:focus {

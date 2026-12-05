@@ -28,11 +28,6 @@
   display: none;
 }
 
-/* Style placeholder color in Chrome */
-.search-box input[type='search']::-webkit-input-placeholder {
-  color: var(--translation-secondary-color);
-}
-
 .search-box > label {
   color: var(--translation-secondary-color);
   cursor: text;

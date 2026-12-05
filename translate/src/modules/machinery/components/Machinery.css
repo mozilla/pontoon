@@ -66,8 +66,3 @@
   input[type='search']::-webkit-search-cancel-button {
   display: none;
 }
-
-/* Style placeholder color in Chrome */
-.machinery > .search-wrapper input[type='search']::-webkit-input-placeholder {
-  color: var(--translation-secondary-color);
-}
