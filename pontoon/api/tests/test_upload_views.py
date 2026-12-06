@@ -20,7 +20,13 @@ from pontoon.base import badge_utils
 from pontoon.base.models import ChangedEntityLocale, Project, Translation
 from pontoon.sync import upload as sync_upload
 from pontoon.sync.upload import UploadConflictError
-from pontoon.test.factories import EntityFactory, TranslationFactory
+from pontoon.test.factories import (
+    EntityFactory,
+    LocaleCodeHistoryFactory,
+    ProjectFactory,
+    ProjectSlugHistoryFactory,
+    TranslationFactory,
+)
 
 
 TRANSLATIONS = "/api/v2/upload/translations/"
@@ -371,6 +377,47 @@ def test_upload_private_project_not_visible(
     )
 
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_upload_renamed_project_and_locale(
+    upload_translator, project_locale_a, upload_po_translation, resource_path
+):
+    ProjectSlugHistoryFactory(project=project_locale_a.project, old_slug="old-slug")
+    LocaleCodeHistoryFactory(locale=project_locale_a.locale, old_code="old-code")
+
+    response = _post(
+        _pat_client(upload_translator.user),
+        TRANSLATIONS,
+        project="old-slug",
+        locale="old-code",
+        resource=resource_path,
+        uploadfile=_po_file(),
+    )
+
+    assert response.status_code == 200
+    assert response.json()["updated"] == 1
+
+
+@pytest.mark.django_db
+def test_upload_reused_slug(
+    upload_translator, project_locale_a, upload_po_translation, resource_path
+):
+    """A slug in use by a hidden project doesn't match a project formerly using it."""
+    ProjectSlugHistoryFactory(project=project_locale_a.project, old_slug="reused-slug")
+    ProjectFactory(slug="reused-slug", visibility=Project.Visibility.PRIVATE)
+
+    response = _post(
+        _pat_client(upload_translator.user),
+        TRANSLATIONS,
+        project="reused-slug",
+        locale=project_locale_a.locale.code,
+        resource=resource_path,
+        uploadfile=_po_file(),
+    )
+
+    assert response.status_code == 404
+    assert not Translation.objects.filter(string="new translation").exists()
 
 
 @pytest.mark.django_db

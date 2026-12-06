@@ -2,6 +2,7 @@ from django_filters import CharFilter, FilterSet
 
 from django.db.models import Q
 
+from pontoon.api.utils import locales_by_code
 from pontoon.base.models import (
     Project,
     TranslationMemoryEntry,
@@ -23,7 +24,7 @@ class TermFilter(FilterSet):
         return queryset.filter(text__icontains=value)
 
     def filter_locale(self, queryset, name, value):
-        return queryset.filter(translations__locale__code=value)
+        return queryset.filter(translations__locale__in=locales_by_code(value))
 
 
 class TranslationMemoryFilter(FilterSet):
@@ -40,7 +41,7 @@ class TranslationMemoryFilter(FilterSet):
         )
 
     def filter_locale(self, queryset, name, value):
-        return queryset.filter(locale__code=value)
+        return queryset.filter(locale__in=locales_by_code(value))
 
     @property
     def qs(self):
