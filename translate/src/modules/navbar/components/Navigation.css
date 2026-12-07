@@ -23,7 +23,7 @@
 }
 
 .navigation > ul > li > a:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .navigation img {

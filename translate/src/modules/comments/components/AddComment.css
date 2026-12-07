@@ -29,7 +29,7 @@
 }
 
 .comments-list .add-comment .comment-editor .mention-element {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .comments-mention-list {

@@ -272,7 +272,7 @@ form a:visited {
 }
 
 #main .field .verify {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-style: italic;
 }
 

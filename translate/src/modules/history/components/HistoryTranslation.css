@@ -68,7 +68,7 @@
 }
 
 .history .translation .content > header .toggle.on {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .history .translation:hover .content > header .toggle {
@@ -203,7 +203,7 @@
   position: absolute;
   top: 0;
   left: -2px;
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 14px;
 }
 

@@ -13,7 +13,7 @@
 }
 
 .filters-panel .menu li.for-time-range button:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .filters-panel .menu li.for-time-range button .fas {

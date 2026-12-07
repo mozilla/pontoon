@@ -100,7 +100,7 @@ h2 {
 }
 
 h3 {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 26px;
   font-weight: 300;
   font-style: italic;
@@ -125,13 +125,13 @@ a:visited {
 
 a:hover,
 a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   text-decoration: none;
 }
 
 sup a:link,
 sup a:visited {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 input[type='text'],
@@ -436,7 +436,7 @@ time {
 }
 
 .select .menu ul li .latest a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   display: inline-block;
 }
 
@@ -1073,7 +1073,7 @@ nav .links li {
 
 .links li a:hover,
 .links li a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .submenu.tabs {
@@ -1092,7 +1092,7 @@ nav .links li {
 .submenu .links li.active a,
 .submenu .links a:hover,
 .submenu .links a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .submenu.tabs .links {
@@ -1160,7 +1160,7 @@ noscript p {
 }
 
 #error #box a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 108px;
 }
 
@@ -1172,7 +1172,7 @@ noscript p {
 
 #subtitle,
 #subtitle a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 32px;
   font-style: italic;
   text-transform: none;
@@ -1187,7 +1187,7 @@ noscript p {
 }
 
 #action #link {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 body > form,

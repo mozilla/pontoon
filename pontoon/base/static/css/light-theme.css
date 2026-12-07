@@ -26,7 +26,7 @@ html {
   --user-admin: #df0951;
   --user-pm: #a06305;
   --user-manager: #017aa2;
-  --user-translator: #7bc876;
+  --user-translator: #09840d;
   --user-new: #8f6b02;
 
   /* Badges */
@@ -103,7 +103,7 @@ html {
   --tooltip-background: #ffffff;
   --tooltip-color: #2a2a2a;
   --tooltip-secondary-color: #686868;
-  --tooltip-accent-color: #7bc876;
+  --tooltip-accent-color: #09840d;
   --tooltip-border: #bbbbbb;
   --tooltip-outline: #d8d8d8;
   --tooltip-shadow: #000000dd;
@@ -117,7 +117,7 @@ html {
   /* Translation status */
   --status-translated: #7bc876;
   --status-translated-color: #7bc876;
-  --status-translated-alt: #49a643;
+  --status-translated-alt: #09840d;
   --status-pretranslated: #749b07;
   --status-pretranslated-color: #749b07;
   --status-pretranslated-alt: #5b7b01;
@@ -137,12 +137,12 @@ html {
 
   /* Accent (Pontoon green) */
   --accent-color: #7bc876;
-  --accent-color-alt: #49a643;
+  --accent-color-alt: #09840d;
   --accent-background: #7bc876;
   --accent-border: #7bc876;
 
   /* Success, warning and danger */
-  --success-color: #7bc876;
+  --success-color: #09840d;
   --warning-color: #a06305;
   --warning-background: #ffa10f;
   --danger-color: #df0951;

@@ -100,7 +100,7 @@
 }
 
 .project-menu .menu .current a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .project-menu .menu .header {

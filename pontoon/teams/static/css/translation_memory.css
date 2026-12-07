@@ -146,10 +146,10 @@
           }
 
           a:hover {
-            color: var(--accent-color);
+            color: var(--accent-color-alt);
 
             .empty {
-              color: var(--accent-color);
+              color: var(--accent-color-alt);
             }
           }
         }

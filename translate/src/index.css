@@ -40,7 +40,7 @@ a:visited {
 
 a:hover,
 a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   text-decoration: none;
 }
 

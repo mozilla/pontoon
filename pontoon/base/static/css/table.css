@@ -128,7 +128,7 @@ table.table.project-list.hidden {
 }
 
 .table a:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 /* Selector must also match heading-info */
@@ -365,7 +365,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.translated .title {
-  color: var(--status-translated-color);
+  color: var(--status-translated-alt);
 }
 
 .table .progress .legend li.pretranslated .title {

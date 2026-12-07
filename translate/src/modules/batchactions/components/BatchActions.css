@@ -24,7 +24,7 @@
 }
 
 .batch-actions .topbar button:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .batch-actions .topbar button.select-all {

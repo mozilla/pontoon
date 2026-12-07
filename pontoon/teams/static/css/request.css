@@ -81,7 +81,7 @@
 }
 
 #request-item-note p a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .request-item {

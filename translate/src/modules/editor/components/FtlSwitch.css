@@ -13,7 +13,7 @@
 
 .editor .ftl.active,
 .editor .ftl:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .editor .ftl.error {

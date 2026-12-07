@@ -95,5 +95,5 @@
 }
 
 #string-not-found .detail .value .accent {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
