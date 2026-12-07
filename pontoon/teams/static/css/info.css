@@ -18,7 +18,6 @@
 
 #info-wrapper .read-write-info textarea:focus {
   border-color: var(--control-focus-border);
-  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 #info-wrapper .read-write-info .toolbar .subtitle {

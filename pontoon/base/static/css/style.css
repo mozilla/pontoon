@@ -158,6 +158,7 @@ textarea {
 input:focus,
 textarea:focus {
   outline: none; /* Remove WebKit Glow */
+  border-color: var(--control-focus-border);
 }
 
 input:invalid,
@@ -169,13 +170,6 @@ input::placeholder,
 textarea::placeholder {
   color: var(--text-secondary-color);
   opacity: 1; /* Firefox dims placeholders by default */
-}
-
-/* After :invalid, which resets box-shadow */
-input:focus,
-textarea:focus {
-  border-color: var(--control-focus-border);
-  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 label {
@@ -519,7 +513,6 @@ time {
 
 .search-wrapper:focus-within {
   border-color: var(--control-focus-border);
-  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 .search-wrapper .icon {
@@ -1363,7 +1356,6 @@ body > form,
 
 .controls > .search-wrapper input:focus {
   border-color: var(--control-focus-border);
-  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 .priority .fa-star {
