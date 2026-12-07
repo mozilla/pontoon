@@ -12,7 +12,7 @@ html {
   /* Main */
   --main-border-1: #d8d8d8;
   --control-border: #8c8c8c;
-  --control-focus-border: #7bc876;
+  --control-focus-border: #09840d;
   --fill-text-color: #2a2a2a;
   --moz-logo: url(../img/moz-logo.svg);
 
@@ -118,22 +118,22 @@ html {
   --status-translated: #7bc876;
   --status-translated-color: #7bc876;
   --status-translated-alt: #09840d;
-  --status-pretranslated: #749b07;
-  --status-pretranslated-color: #749b07;
+  --status-pretranslated: #c0ff00;
+  --status-pretranslated-color: #c0ff00;
   --status-pretranslated-alt: #5b7b01;
-  --status-warning: #c87e10;
-  --status-warning-color: #c87e10;
+  --status-warning: #ffa10f;
+  --status-warning-color: #ffa10f;
   --status-warning-alt: #a06305;
   --status-error: #ff3366;
   --status-error-color: #ff3366;
   --status-error-alt: #df0951;
-  --status-missing: #7e91a3;
-  --status-missing-color: #7e91a3;
+  --status-missing: #bec7d1;
+  --status-missing-color: #bec7d1;
   --status-missing-alt: #5f7285;
   --status-unreviewed: #4fc4f6;
-  --status-unreviewed-color: #1299c8;
+  --status-unreviewed-color: #4fc4f6;
   --status-unreviewed-alt: #017aa2;
-  --status-fuzzy: #b48808;
+  --status-fuzzy: #fed271;
 
   /* Accent (Pontoon green) */
   --accent-color: #7bc876;

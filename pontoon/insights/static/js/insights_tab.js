@@ -98,18 +98,16 @@ var Pontoon = (function (my) {
                 label: 'Age of unreviewed suggestions',
                 data: chart.data('lifespans'),
                 backgroundColor: gradient,
-                borderColor: [
-                  style.getPropertyValue('--status-unreviewed-color'),
-                ],
+                borderColor: [style.getPropertyValue('--status-unreviewed')],
                 borderWidth: 2,
                 pointBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
+                  '--status-unreviewed',
                 ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
+                  '--status-unreviewed',
                 ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
@@ -122,9 +120,7 @@ var Pontoon = (function (my) {
           options: {
             plugins: {
               tooltip: {
-                borderColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
-                ),
+                borderColor: style.getPropertyValue('--status-unreviewed'),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {
@@ -210,18 +206,16 @@ var Pontoon = (function (my) {
                 type: 'line',
                 label: '12-month average',
                 data: chart.data('time-to-review-suggestions-12-month-avg'),
-                borderColor: [
-                  style.getPropertyValue('--status-unreviewed-color'),
-                ],
+                borderColor: [style.getPropertyValue('--status-unreviewed')],
                 borderWidth: 1,
                 pointBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
+                  '--status-unreviewed',
                 ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
+                  '--status-unreviewed',
                 ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
@@ -238,9 +232,7 @@ var Pontoon = (function (my) {
               tooltip: {
                 mode: 'index',
                 intersect: false,
-                borderColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
-                ),
+                borderColor: style.getPropertyValue('--status-unreviewed'),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {
@@ -651,18 +643,16 @@ var Pontoon = (function (my) {
                 data: unreviewedData,
                 yAxisID: 'strings-y-axis',
                 backgroundColor: gradient,
-                borderColor: [
-                  style.getPropertyValue('--status-unreviewed-color'),
-                ],
+                borderColor: [style.getPropertyValue('--status-unreviewed')],
                 borderWidth: 2,
                 pointBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
+                  '--status-unreviewed',
                 ),
                 pointHitRadius: 10,
                 pointRadius: 3.25,
                 pointHoverRadius: 6,
                 pointHoverBackgroundColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
+                  '--status-unreviewed',
                 ),
                 pointHoverBorderColor: style.getPropertyValue(
                   '--chart-hover-border',
@@ -726,9 +716,7 @@ var Pontoon = (function (my) {
               tooltip: {
                 mode: 'index',
                 intersect: false,
-                borderColor: style.getPropertyValue(
-                  '--status-unreviewed-color',
-                ),
+                borderColor: style.getPropertyValue('--status-unreviewed'),
                 borderWidth: 1,
                 caretPadding: 5,
                 padding: {

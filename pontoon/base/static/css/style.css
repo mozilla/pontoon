@@ -17,24 +17,24 @@
 }
 
 .status.fas:before {
-  color: var(--status-missing-color);
+  color: var(--status-missing);
   content: '';
 }
 
 .translated .status.fas:before {
-  color: var(--status-translated-color);
+  color: var(--status-translated);
 }
 
 .pretranslated .status.fas:before {
-  color: var(--status-pretranslated-color);
+  color: var(--status-pretranslated);
 }
 
 .warnings .status.fas:before {
-  color: var(--status-warning-color);
+  color: var(--status-warning);
 }
 
 .errors .status.fas:before {
-  color: var(--status-error-color);
+  color: var(--status-error);
 }
 
 .unreviewed .status.fas:before {
