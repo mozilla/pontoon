@@ -41,6 +41,7 @@ type FiltersPanelProps = {
   filters: FilterState;
   project: string;
   resource: string;
+  hasAppliedFilters: boolean;
   selectedFiltersCount: number;
   tagsData: Tag[];
   timeRange: TimeRangeType | null;
@@ -244,6 +245,7 @@ const FilterToolbar = ({
 export function FiltersPanelDialog({
   authorsData,
   filters: { authors, extras, statuses, tags },
+  hasAppliedFilters,
   project,
   resource,
   selectedFiltersCount,
@@ -340,7 +342,7 @@ export function FiltersPanelDialog({
         ) : null}
       </ul>
 
-      {selectedFiltersCount > 0 ? (
+      {selectedFiltersCount > 0 || hasAppliedFilters ? (
         <FilterToolbar
           count={selectedFiltersCount}
           onApply={onApplyFilters}
@@ -437,6 +439,14 @@ export function FiltersPanel({
     return { filterIcon, selectedCount };
   }, [filters, parameters.list, tagsData, authorsData]);
 
+  const hasAppliedFilters = Boolean(
+    parameters.author ||
+    parameters.extra ||
+    (parameters.status && parameters.status !== 'all') ||
+    parameters.tag ||
+    parameters.time,
+  );
+
   return (
     <div className='filters-panel'>
       <Localized
@@ -455,6 +465,7 @@ export function FiltersPanel({
         <FiltersPanelDialog
           authorsData={authorsData}
           filters={filters}
+          hasAppliedFilters={hasAppliedFilters}
           project={parameters.project}
           resource={parameters.resource}
           selectedFiltersCount={selectedCount}
