@@ -2,6 +2,8 @@ from datetime import UTC
 
 import pytest
 
+from django.utils import timezone
+
 from pontoon.base.get_entities import get_entities_for_project_locale
 from pontoon.base.models import (
     Entity,
@@ -609,6 +611,68 @@ def test_mgr_entity_filter_missing_without_unreviewed(admin, resource_a, locale_
             extra="missing-without-unreviewed",
         )
     ) == {entities[0], entities[4]}
+
+
+@pytest.mark.django_db
+def test_mgr_entity_filter_self_reviewed(admin, resource_a, locale_a, user_a, user_b):
+    entities = [
+        EntityFactory.create(
+            resource=resource_a,
+            string=f"testentity{i}",
+        )
+        for i in range(0, 5)
+    ]
+    now = timezone.now()
+
+    # Approved by its own author: a self-review.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[0],
+        user=user_a,
+        approved=True,
+        approved_user=user_a,
+        approved_date=now,
+    )
+    # Rejected by its own author: also a self-review.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[1],
+        user=user_a,
+        rejected=True,
+        rejected_user=user_a,
+    )
+    # Approved by someone else: a peer review.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[2],
+        user=user_a,
+        approved=True,
+        approved_user=user_b,
+        approved_date=now,
+    )
+    # Rejected by someone else: a peer review.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[3],
+        user=user_a,
+        rejected=True,
+        rejected_user=user_b,
+    )
+    # Not reviewed at all.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[4],
+        user=user_a,
+    )
+
+    assert set(
+        get_entities_for_project_locale(
+            admin,
+            resource_a.project,
+            locale_a,
+            extra="self-reviewed",
+        )
+    ) == {entities[0], entities[1]}
 
 
 @pytest.mark.django_db

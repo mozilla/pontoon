@@ -111,6 +111,7 @@ In addition to statuses, additional filters can be used to further refine the li
 * **Fuzzy**: string is marked as [fuzzy](glossary.md#fuzzy) in the localized file.
 * **Rejected**: string has rejected translations.
 * **Missing without Unreviewed**: string has `Missing` translation status and does not have `Unreviewed` translations.
+* **Self-reviewed**: string has a translation that was approved or rejected by its own author.
 
 Filters can be accessed by clicking the icon on the left of the search field.
 

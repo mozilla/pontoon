@@ -300,6 +300,11 @@ def _extra_filter(locale: Locale, extra: str) -> Q:
                 )
             case "fuzzy":
                 q = Q(fuzzy=True, warnings__isnull=True, errors__isnull=True)
+            case "self-reviewed":
+                # A self-review is an approved or rejected translation whose
+                # reviewer is also its author. Rejecting a suggestion of
+                # someone else, or approving it, is a peer review.
+                q = Q(approved_user=F("user")) | Q(rejected_user=F("user"))
             case "missing-without-unreviewed":
                 q = Q(approved=True) | Q(pretranslated=True) | Q(rejected=False)
                 query |= ~_query(None, locale, q)

@@ -119,6 +119,10 @@
   content: '';
 }
 
+.search-box .self-reviewed .status:before {
+  content: '\f4fc';
+}
+
 .search-box .missing-without-unreviewed .status:before {
   content: '\f0eb';
   font-size: 18px;
