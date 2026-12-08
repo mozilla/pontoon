@@ -422,9 +422,7 @@ svg.js-calendar-graph-svg {
   z-index: 99999;
   text-align: center;
   border-radius: 3px;
-  box-shadow:
-    0 0 0 1px var(--tooltip-outline),
-    0 0 20px -2px var(--tooltip-shadow);
+  box-shadow: 0 0 0 1px var(--tooltip-outline);
 }
 
 .svg-tip:after {
@@ -437,7 +435,7 @@ svg.js-calendar-graph-svg {
   margin: 0 0 0 -5px;
   content: ' ';
   border: 5px solid transparent;
-  border-top-color: var(--tooltip-background);
+  border-top-color: var(--tooltip-arrow-background);
 }
 
 /* Contribution Timeline */

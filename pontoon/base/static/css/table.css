@@ -192,16 +192,15 @@ table.table.project-list.hidden {
   text-align: left;
   width: 320px;
   z-index: 20;
-  box-shadow:
-    0 0 0 1px var(--tooltip-outline),
-    0 0 20px -2px var(--tooltip-shadow);
+  box-shadow: 0 0 0 1px var(--tooltip-outline);
 }
 
 .table .latest-activity .tooltip:after {
   content: '';
   position: absolute;
   border: 10px solid;
-  border-color: var(--tooltip-background) transparent transparent transparent;
+  border-color: var(--tooltip-arrow-background) transparent transparent
+    transparent;
   bottom: -20px;
   left: 160px; /* Must be (tooltip width + tooltip padding + bottom) / 2 */
   clip: rect(0 20px 10px 0);
