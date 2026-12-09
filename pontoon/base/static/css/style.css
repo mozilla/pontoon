@@ -155,6 +155,12 @@ textarea {
   float: none;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary-color);
+  opacity: 1; /* Firefox dims placeholders by default */
+}
+
 input:focus,
 textarea:focus {
   outline: none; /* Remove WebKit Glow */
@@ -164,12 +170,6 @@ textarea:focus {
 input:invalid,
 textarea:invalid {
   box-shadow: none; /* Override Boilerplate Default */
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: var(--text-secondary-color);
-  opacity: 1; /* Firefox dims placeholders by default */
 }
 
 label {

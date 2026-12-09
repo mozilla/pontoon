@@ -111,13 +111,14 @@
 }
 
 .batch-actions .actions-panel input {
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid var(--translation-control-border);
+  background: var(--input-background-1);
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
+  box-sizing: border-box;
   color: var(--translation-color);
   float: none;
   margin-bottom: 10px;
-  padding: 15px 0 5px;
+  padding: 10px;
 }
 
 .batch-actions .copy-from-locale #copy-locale-form {
@@ -173,7 +174,8 @@
 }
 
 .batch-actions .actions-panel .locale-menu-search input {
-  border-bottom: none;
+  background: transparent;
+  border: none;
   padding: 4px 3px 3px;
   margin: 0;
   font-weight: 300;
@@ -184,7 +186,7 @@
 /* Remove highlight in Chrome */
 .batch-actions .actions-panel input:focus {
   outline: none;
-  border-bottom-color: var(--control-focus-border);
+  border-color: var(--control-focus-border);
 }
 
 /* Remove cancel button in Chrome */
