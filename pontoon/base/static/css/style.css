@@ -160,11 +160,6 @@ textarea:focus {
   outline: none; /* Remove WebKit Glow */
 }
 
-input:invalid,
-textarea:invalid {
-  box-shadow: none; /* Override Boilerplate Default */
-}
-
 label {
   font-weight: 300;
 }

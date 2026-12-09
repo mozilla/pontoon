@@ -291,11 +291,6 @@ label, input[type=button], input[type=submit], button { cursor: pointer; }
 
 button, input, select, textarea { margin: 0; }
 
-input:invalid, textarea:invalid {
-  border-radius: 1px;
-  box-shadow: 0 0 5px red;
-}
-
 /*
  * Pontoon brand: hot-pink selection (overrides Section 1's light-blue default).
  */
