@@ -22,6 +22,7 @@
   font-weight: normal;
   margin: 2px 5px 2px 0;
   padding: 0 4px;
+  text-align: right;
 }
 
 .fluent-rich-string label > :not(:last-child)::after {
