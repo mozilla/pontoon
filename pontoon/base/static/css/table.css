@@ -209,7 +209,7 @@ table.table.project-list.hidden {
 }
 
 .table .latest-activity .tooltip .quote {
-  color: var(--tooltip-accent-color);
+  color: var(--accent-color);
   font-size: 30px;
 }
 
