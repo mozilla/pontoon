@@ -195,17 +195,23 @@ table.table.project-list.hidden {
   box-shadow: 0 0 0 1px var(--tooltip-outline);
 }
 
+.table .latest-activity .tooltip:before,
 .table .latest-activity .tooltip:after {
   content: '';
   position: absolute;
   border: 10px solid;
-  border-color: var(--tooltip-arrow-background) transparent transparent
-    transparent;
+  border-color: var(--tooltip-background) transparent transparent transparent;
   bottom: -20px;
   left: 160px; /* Must be (tooltip width + tooltip padding + bottom) / 2 */
-  clip: rect(0 20px 10px 0);
   -webkit-clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
   clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+}
+
+.table .latest-activity .tooltip:before {
+  border-width: 11px; /* Must be 1px bigger than arrow */
+  border-top-color: var(--tooltip-outline);
+  bottom: -22px;
+  margin-left: -1px;
 }
 
 .table .latest-activity .tooltip .quote {
