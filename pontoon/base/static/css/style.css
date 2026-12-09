@@ -17,24 +17,24 @@
 }
 
 .status.fas:before {
-  color: var(--status-missing-color);
+  color: var(--status-missing);
   content: '';
 }
 
 .translated .status.fas:before {
-  color: var(--status-translated-color);
+  color: var(--status-translated);
 }
 
 .pretranslated .status.fas:before {
-  color: var(--status-pretranslated-color);
+  color: var(--status-pretranslated);
 }
 
 .warnings .status.fas:before {
-  color: var(--status-warning-color);
+  color: var(--status-warning);
 }
 
 .errors .status.fas:before {
-  color: var(--status-error-color);
+  color: var(--status-error);
 }
 
 .unreviewed .status.fas:before {
@@ -100,7 +100,7 @@ h2 {
 }
 
 h3 {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 26px;
   font-weight: 300;
   font-style: italic;
@@ -125,13 +125,13 @@ a:visited {
 
 a:hover,
 a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   text-decoration: none;
 }
 
 sup a:link,
 sup a:visited {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 input[type='text'],
@@ -155,9 +155,16 @@ textarea {
   float: none;
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-secondary-color);
+  opacity: 1; /* Firefox dims placeholders by default */
+}
+
 input:focus,
 textarea:focus {
   outline: none; /* Remove WebKit Glow */
+  border-color: var(--control-focus-border);
 }
 
 label {
@@ -424,7 +431,7 @@ time {
 }
 
 .select .menu ul li .latest a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   display: inline-block;
 }
 
@@ -458,7 +465,7 @@ time {
 }
 
 .menu:not(.permanent) li.hover {
-  background: var(--background-highlight-2);
+  background: var(--highlight-background);
 }
 
 .menu li.hover a {
@@ -497,6 +504,10 @@ time {
   margin-bottom: 10px;
   position: relative;
   border-radius: 3px;
+}
+
+.search-wrapper:focus-within {
+  border-color: var(--control-focus-border);
 }
 
 .search-wrapper .icon {
@@ -585,6 +596,7 @@ img.rounded {
   transition: top 0.3s;
   width: 100%;
   z-index: 20;
+  color: var(--fill-text-color);
 }
 
 body.addon-promotion-active #addon-promotion {
@@ -600,7 +612,7 @@ body.addon-promotion-active #addon-promotion {
 #addon-promotion .dismiss {
   background: transparent;
   border: none;
-  color: var(--text-color);
+  color: var(--fill-text-color);
   font-size: 28px;
   padding: 0;
 }
@@ -679,6 +691,7 @@ header nav .right .sign-in-header button {
 
 header nav .right .sign-in-header button:hover {
   background-color: var(--accent-background);
+  color: var(--fill-text-color);
 }
 
 header .select .menu {
@@ -711,7 +724,7 @@ header .right .select .menu {
   background: var(--notification-badge-background);
   border: 3px solid var(--background-1);
   border-radius: 12px;
-  color: var(--text-color);
+  color: var(--fill-text-color);
   display: none;
   font-size: 12px;
   font-style: normal;
@@ -1055,7 +1068,7 @@ nav .links li {
 
 .links li a:hover,
 .links li a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .submenu.tabs {
@@ -1074,7 +1087,7 @@ nav .links li {
 .submenu .links li.active a,
 .submenu .links a:hover,
 .submenu .links a:active {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .submenu.tabs .links {
@@ -1142,7 +1155,7 @@ noscript p {
 }
 
 #error #box a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 108px;
 }
 
@@ -1154,7 +1167,7 @@ noscript p {
 
 #subtitle,
 #subtitle a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 32px;
   font-style: italic;
   text-transform: none;
@@ -1169,7 +1182,7 @@ noscript p {
 }
 
 #action #link {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 body > form,
@@ -1334,6 +1347,10 @@ body > form,
   height: 28px;
   width: 100%;
   z-index: 10;
+}
+
+.controls > .search-wrapper input:focus {
+  border-color: var(--control-focus-border);
 }
 
 .priority .fa-star {

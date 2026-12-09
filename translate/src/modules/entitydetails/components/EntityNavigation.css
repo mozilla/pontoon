@@ -28,7 +28,7 @@
 }
 
 .entity-navigation button:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .entity-navigation button:disabled {

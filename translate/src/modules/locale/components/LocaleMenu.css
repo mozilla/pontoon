@@ -28,6 +28,10 @@
   padding-bottom: 0;
 }
 
+.locale-menu-search:focus-within {
+  border-color: var(--control-focus-border);
+}
+
 .locale-menu-search .icon {
   color: var(--translation-secondary-color);
   font-size: 1.2em;
@@ -51,7 +55,7 @@
 }
 
 .locale-menu-trigger .locale-code {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   flex-shrink: 0;
 }
 

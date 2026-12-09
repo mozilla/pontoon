@@ -178,12 +178,12 @@
 }
 
 .entity-info-container a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   text-decoration: none;
 }
 
 .entity-info-container a:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .utility-container {
@@ -224,6 +224,7 @@
 
   .button:hover {
     background: var(--accent-background);
+    color: var(--fill-text-color);
   }
 }
 
@@ -333,6 +334,6 @@
   }
 
   a {
-    color: var(--accent-color);
+    color: var(--accent-color-alt);
   }
 }

@@ -68,15 +68,15 @@
 }
 
 .history .translation .content > header .toggle.on {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .history .translation:hover .content > header .toggle {
-  border-color: var(--translation-border-2);
+  border-color: var(--button-row-hover-border);
 }
 
 .history .translation .content > header .toggle:hover {
-  border-color: var(--translation-border);
+  border-color: var(--button-hover-border);
 }
 
 .history .translation .content > header .toggle.active .stress {
@@ -203,7 +203,7 @@
   position: absolute;
   top: 0;
   left: -2px;
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 14px;
 }
 

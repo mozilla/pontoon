@@ -3,7 +3,7 @@
 }
 
 .comments-list .comment a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-weight: 400;
 }
 
@@ -94,11 +94,11 @@
 }
 
 .comments-list .comment .info .pin-button:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .comments-list .comment .comment-pin {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-size: 9px;
   position: absolute;
   right: 4px;

@@ -26,7 +26,7 @@
 
 .fluent-rich-string label > :not(:last-child)::after {
   content: '·';
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   padding: 0 3px;
 }
 

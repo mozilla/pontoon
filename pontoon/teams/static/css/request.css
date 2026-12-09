@@ -81,7 +81,7 @@
 }
 
 #request-item-note p a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .request-item {
@@ -128,6 +128,10 @@
   box-sizing: border-box;
 }
 
+#team-form .field input:focus {
+  border-color: var(--control-focus-border);
+}
+
 #team-form .field label {
   display: block;
   padding-bottom: 3px;
@@ -163,7 +167,7 @@
 
 .item-list td.check,
 .item-list td.radio {
-  color: var(--inactive-icon-color);
+  color: var(--unchecked-icon-color);
   float: right;
   font-size: 16px;
   height: 47px;
@@ -192,6 +196,10 @@
 
 .item-list td.check.enabled:before {
   content: '';
+}
+
+.item-list td.check:not(:hover, .enabled):before {
+  font-weight: 400;
 }
 
 .item-list td.radio:before {

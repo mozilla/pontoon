@@ -29,7 +29,7 @@
 }
 
 .editor-menu .actions button:not(.has-error):hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .editor-menu .actions button .fas {
@@ -73,7 +73,7 @@
 .editor-menu .banner button {
   background: none;
   border: none;
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-style: inherit;
   padding: 0;
 }

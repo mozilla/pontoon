@@ -17,4 +17,5 @@
 
 .user-signin button:hover {
   background-color: var(--accent-background);
+  color: var(--fill-text-color);
 }

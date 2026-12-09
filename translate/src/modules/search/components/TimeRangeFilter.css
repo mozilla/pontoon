@@ -13,7 +13,7 @@
 }
 
 .filters-panel .menu li.for-time-range button:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .filters-panel .menu li.for-time-range button .fas {
@@ -68,6 +68,10 @@
   border-color: var(--control-border);
   border-radius: 3px;
   cursor: auto;
+}
+
+.filters-panel .menu li.time-range.editing input:focus {
+  border-color: var(--control-focus-border);
 }
 
 .filters-panel .menu li.time-range input[disabled] {

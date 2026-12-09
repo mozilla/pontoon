@@ -20,7 +20,7 @@
 }
 
 .metadata div a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   text-decoration: none;
 }
 
@@ -43,7 +43,7 @@
 .metadata button {
   background: none;
   border: none;
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
   font-style: italic;
   padding: 0 0 0 2px;
 }
@@ -71,5 +71,5 @@
 }
 
 .metadata .context a:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }

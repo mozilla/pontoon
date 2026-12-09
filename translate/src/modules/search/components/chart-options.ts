@@ -101,7 +101,7 @@ export function getChartOptions(
           hover: {
             fill: 'none',
             style: {
-              color: style.getPropertyValue('--accent-color'),
+              color: style.getPropertyValue('--accent-color-alt'),
             },
           },
           select: {

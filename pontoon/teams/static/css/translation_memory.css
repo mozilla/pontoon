@@ -146,10 +146,10 @@
           }
 
           a:hover {
-            color: var(--accent-color);
+            color: var(--accent-color-alt);
 
             .empty {
-              color: var(--accent-color);
+              color: var(--accent-color-alt);
             }
           }
         }
@@ -180,6 +180,7 @@
 
           .button.edit:hover {
             background: var(--accent-background);
+            color: var(--fill-text-color);
           }
 
           .button.save {
@@ -188,6 +189,7 @@
 
           .button.save:hover {
             background: var(--accent-background);
+            color: var(--fill-text-color);
           }
 
           .button.delete {
@@ -196,6 +198,7 @@
 
           .button.delete:hover {
             background: var(--danger-background);
+            color: var(--fill-text-color);
           }
 
           .button.are-you-sure {

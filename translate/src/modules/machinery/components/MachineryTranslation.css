@@ -76,7 +76,7 @@
 .machinery .translation > header li.ai-refine .selected-option {
   margin-left: 3px;
   margin-right: 3px;
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .machinery .translation > header li.ai-refine .dropdown-toggle {

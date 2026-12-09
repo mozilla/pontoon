@@ -133,18 +133,18 @@ var Pontoon = (function (my) {
         const isScore = key === 'chs';
 
         const colors = [
-          style.getPropertyValue('--purple'),
-          style.getPropertyValue('--lilac'),
-          style.getPropertyValue('--pink-2'),
-          style.getPropertyValue('--light-pink'),
-          style.getPropertyValue('--brown-grey'),
-          style.getPropertyValue('--brown-grey-2'),
-          style.getPropertyValue('--lilac-purple'),
-          style.getPropertyValue('--light-pink-2'),
-          style.getPropertyValue('--green-brown'),
-          style.getPropertyValue('--light-pink-3'),
-          style.getPropertyValue('--dark-pink'),
-          style.getPropertyValue('--light-pink-4'),
+          style.getPropertyValue('--chart-series-1'),
+          style.getPropertyValue('--chart-series-2'),
+          style.getPropertyValue('--chart-series-3'),
+          style.getPropertyValue('--chart-series-4'),
+          style.getPropertyValue('--chart-series-5'),
+          style.getPropertyValue('--chart-series-6'),
+          style.getPropertyValue('--chart-series-7'),
+          style.getPropertyValue('--chart-series-8'),
+          style.getPropertyValue('--chart-series-9'),
+          style.getPropertyValue('--chart-series-10'),
+          style.getPropertyValue('--chart-series-11'),
+          style.getPropertyValue('--chart-series-12'),
         ];
 
         const datasets = chart.data('dataset').map(function (item, index) {

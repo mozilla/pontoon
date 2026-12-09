@@ -32,7 +32,7 @@
 }
 
 .buglist tbody .id a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .buglist th {
@@ -164,6 +164,7 @@
 
 #permissions-form h3 .remove-project:hover {
   background: var(--danger-background);
+  color: var(--fill-text-color);
 }
 
 #permissions-form h3 .remove-project .fas {

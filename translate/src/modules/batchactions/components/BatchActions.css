@@ -24,7 +24,7 @@
 }
 
 .batch-actions .topbar button:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .batch-actions .topbar button.select-all {
@@ -186,14 +186,10 @@
 /* Remove highlight in Chrome */
 .batch-actions .actions-panel input:focus {
   outline: none;
+  border-color: var(--control-focus-border);
 }
 
 /* Remove cancel button in Chrome */
 .batch-actions .actions-panel input::-webkit-search-cancel-button {
   display: none;
-}
-
-/* Style placeholder color in Chrome */
-.batch-actions .actions-panel input::-webkit-input-placeholder {
-  color: var(--translation-secondary-color);
 }

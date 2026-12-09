@@ -74,6 +74,7 @@
 /* Remove highlight in Chrome */
 .resource-menu .menu .search-wrapper input[type='search']:focus {
   outline: none;
+  border-color: var(--control-focus-border);
 }
 
 .resource-menu

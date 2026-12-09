@@ -53,6 +53,7 @@
 
 .translationform .accesskey-input:focus {
   outline: none;
+  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 .translationform .accesskeys {
@@ -62,7 +63,7 @@
 }
 
 .translationform .accesskeys .key {
-  border: 1px solid var(--translation-border);
+  border: 1px solid var(--translation-control-border);
   background: var(--translation-background-2);
   color: var(--translation-color);
   cursor: pointer;

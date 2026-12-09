@@ -74,6 +74,7 @@
 /* Remove highlight in Chrome */
 .project-menu .menu .search-wrapper input[type='search']:focus {
   outline: none;
+  border-color: var(--control-focus-border);
 }
 
 .project-menu
@@ -99,7 +100,7 @@
 }
 
 .project-menu .menu .current a {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 .project-menu .menu .header {

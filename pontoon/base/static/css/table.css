@@ -128,7 +128,7 @@ table.table.project-list.hidden {
 }
 
 .table a:hover {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
 
 /* Selector must also match heading-info */
@@ -192,8 +192,10 @@ table.table.project-list.hidden {
   text-align: left;
   width: 320px;
   z-index: 20;
+  box-shadow: 0 0 0 1px var(--tooltip-outline);
 }
 
+.table .latest-activity .tooltip:before,
 .table .latest-activity .tooltip:after {
   content: '';
   position: absolute;
@@ -201,13 +203,19 @@ table.table.project-list.hidden {
   border-color: var(--tooltip-background) transparent transparent transparent;
   bottom: -20px;
   left: 160px; /* Must be (tooltip width + tooltip padding + bottom) / 2 */
-  clip: rect(0 20px 10px 0);
   -webkit-clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
   clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
 }
 
+.table .latest-activity .tooltip:before {
+  border-width: 11px; /* Must be 1px bigger than arrow */
+  border-top-color: var(--tooltip-outline);
+  bottom: -22px;
+  margin-left: -1px;
+}
+
 .table .latest-activity .tooltip .quote {
-  color: var(--tooltip-accent-color);
+  color: var(--accent-color);
   font-size: 30px;
 }
 
@@ -362,7 +370,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.translated .title {
-  color: var(--status-translated-color);
+  color: var(--status-translated-alt);
 }
 
 .table .progress .legend li.pretranslated .title {
@@ -370,11 +378,11 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.warnings .title {
-  color: var(--status-warning-color);
+  color: var(--status-warning-alt);
 }
 
 .table .progress .legend li.errors .title {
-  color: var(--status-error-color);
+  color: var(--status-error-alt);
 }
 
 .table .progress .legend li.missing .title {
@@ -382,7 +390,7 @@ table.table.project-list.hidden {
 }
 
 .table .progress .legend li.unreviewed .title {
-  color: var(--status-unreviewed-color);
+  color: var(--status-unreviewed-alt);
 }
 
 .table .progress .legend li.all .title {

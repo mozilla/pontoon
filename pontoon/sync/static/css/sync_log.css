@@ -124,5 +124,5 @@
 }
 
 .pagination .page .current {
-  color: var(--accent-color);
+  color: var(--accent-color-alt);
 }
