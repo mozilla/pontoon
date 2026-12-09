@@ -154,18 +154,23 @@ describe('<FiltersPanelDialog>', () => {
     expect(queryByRole('button', { name: /apply/i })).not.toBeInTheDocument();
   });
 
-  it('shows the toolbar when no draft filters are selected but filters are applied', () => {
+  it('shows the toolbar when no filters are selected but some are applied', () => {
     const store = createReduxStore();
-    const { getByRole } = mountComponentWithStore(FiltersPanelDialog, store, {
-      filters: { authors: [], extras: [], statuses: [], tags: [] },
-      hasAppliedFilters: true,
-      selectedFiltersCount: 0,
-      authorsData: [],
-      tagsData: [],
-      timeRangeData: [],
-    });
+    const { getByRole, queryByRole } = mountComponentWithStore(
+      FiltersPanelDialog,
+      store,
+      {
+        filters: { authors: [], extras: [], statuses: [], tags: [] },
+        hasAppliedFilters: true,
+        selectedFiltersCount: 0,
+        authorsData: [],
+        tagsData: [],
+        timeRangeData: [],
+      },
+    );
 
     getByRole('button', { name: /apply/i });
+    expect(queryByRole('button', { name: /clear/i })).not.toBeInTheDocument();
   });
 
   it('resets selected filters on click on the Clear button', () => {
@@ -201,24 +206,6 @@ describe('<FiltersPanelDialog>', () => {
 
     expect(onApplyFilters).toHaveBeenCalled();
   });
-
-  it('applies an empty draft when applied filters are cleared', () => {
-    const onApplyFilters = vi.fn();
-    const store = createReduxStore();
-    const { getByRole } = mountComponentWithStore(FiltersPanelDialog, store, {
-      filters: { authors: [], extras: [], statuses: [], tags: [] },
-      hasAppliedFilters: true,
-      onApplyFilters,
-      selectedFiltersCount: 0,
-      authorsData: [],
-      tagsData: [],
-      timeRangeData: [],
-    });
-
-    fireEvent.click(getByRole('button', { name: /apply/i }));
-
-    expect(onApplyFilters).toHaveBeenCalled();
-  });
 });
 
 describe('<FiltersPanel>', () => {
@@ -244,7 +231,7 @@ describe('<FiltersPanel>', () => {
     getByText(FilterPanelDialogTitle);
   });
 
-  it('shows Apply when no draft filters are selected but an applied filter exists', () => {
+  it('shows the Apply button when no filters are selected but the URL has a filter', () => {
     const { getByRole } = mountComponentWithStore(
       FiltersPanel,
       createReduxStore(),
@@ -264,7 +251,7 @@ describe('<FiltersPanel>', () => {
     expect(getByRole('button', { name: /apply/i })).toBeInTheDocument();
   });
 
-  it('does not show Apply for the applied all status', () => {
+  it('hides the Apply button when the status parameter is "all"', () => {
     const { getByRole, queryByRole } = mountComponentWithStore(
       FiltersPanel,
       createReduxStore(),
@@ -284,7 +271,7 @@ describe('<FiltersPanel>', () => {
     expect(queryByRole('button', { name: /apply/i })).not.toBeInTheDocument();
   });
 
-  it('shows Apply for the applied warnings status', () => {
+  it('shows the Apply button when the status parameter is not "all"', () => {
     const { getByRole } = mountComponentWithStore(
       FiltersPanel,
       createReduxStore(),

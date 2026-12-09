@@ -207,21 +207,23 @@ const FilterToolbar = ({
   onReset: () => void;
 }) => (
   <div className='toolbar clearfix'>
-    <Localized
-      id='search-FiltersPanel--clear-selection'
-      attrs={{ title: true }}
-      elems={{
-        glyph: <i className='fas fa-times fa-lg' />,
-      }}
-    >
-      <button
-        title='Uncheck selected filters'
-        onClick={onReset}
-        className='clear-selection'
+    {count > 0 && (
+      <Localized
+        id='search-FiltersPanel--clear-selection'
+        attrs={{ title: true }}
+        elems={{
+          glyph: <i className='fas fa-times fa-lg' />,
+        }}
       >
-        {'<glyph></glyph> CLEAR'}
-      </button>
-    </Localized>
+        <button
+          title='Uncheck selected filters'
+          onClick={onReset}
+          className='clear-selection'
+        >
+          {'<glyph></glyph> CLEAR'}
+        </button>
+      </Localized>
+    )}
     <Localized
       id='search-FiltersPanel--apply-filters'
       attrs={{ title: true }}
@@ -439,6 +441,7 @@ export function FiltersPanel({
     return { filterIcon, selectedCount };
   }, [filters, parameters.list, tagsData, authorsData]);
 
+  // Keep these URL filters aligned with updateFiltersFromURL in SearchBox.
   const hasAppliedFilters = Boolean(
     parameters.author ||
     parameters.extra ||
