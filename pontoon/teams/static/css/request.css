@@ -198,6 +198,10 @@
   content: '';
 }
 
+.light-theme .item-list td.check:not(:hover, .enabled):before {
+  font-weight: 400;
+}
+
 .item-list td.radio:before {
   display: block;
   margin-top: 16px;
