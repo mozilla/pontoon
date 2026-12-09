@@ -33,8 +33,10 @@ from pontoon.settings.base import (
 from pontoon.terminology.models import Term, TermTranslation
 from pontoon.test.factories import (
     EntityFactory,
+    LocaleCodeHistoryFactory,
     LocaleFactory,
     ProjectFactory,
+    ProjectSlugHistoryFactory,
     ResourceFactory,
     TranslatedResourceFactory,
     TranslationCommentFactory,
@@ -63,6 +65,34 @@ def test_user_actions_project_not_visible(member):
     assert response.data == {
         "detail": "You do not have permission to access data for this project."
     }
+
+
+@pytest.mark.django_db
+def test_user_actions_renamed_slug_redirects(member):
+    project = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+
+    response = member.client.get(
+        "/api/v2/user-actions/2025-01-01/project/old-slug/",
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 302
+    assert response["Location"] == "/api/v2/user-actions/2025-01-01/project/new-slug/"
+
+
+@pytest.mark.django_db
+def test_user_actions_renamed_private_project_not_redirected(member):
+    project = ProjectFactory(slug="new-slug", visibility="private")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+
+    response = member.client.get(
+        "/api/v2/user-actions/2025-01-01/project/old-slug/",
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 404
+    assert "Location" not in response
 
 
 @pytest.mark.django_db
@@ -507,6 +537,60 @@ def test_user_translations_project_and_locale_filters(
 
 
 @pytest.mark.django_db
+def test_user_translations_renamed_project_and_locale(
+    member, user_b, user_translations_url
+):
+    project = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+    locale = LocaleFactory(code="new-code")
+    LocaleCodeHistoryFactory(locale=locale, old_code="old-code")
+    entity = EntityFactory(resource=ResourceFactory(project=project))
+    translation = TranslationFactory(user=user_b, entity=entity, locale=locale)
+    TranslationFactory(user=user_b)
+
+    response = member.client.get(
+        user_translations_url,
+        {"project": "old-slug", "locale": "old-code"},
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 200
+    assert [t["translation_pk"] for t in response.data["results"]] == [translation.pk]
+
+
+@pytest.mark.django_db
+def test_user_translations_reused_slug(member, user_b, user_translations_url):
+    """A slug in use by a hidden project doesn't match a project formerly using it."""
+    renamed = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=renamed, old_slug="reused-slug")
+    ProjectFactory(slug="reused-slug", visibility="private")
+    entity = EntityFactory(resource=ResourceFactory(project=renamed))
+    TranslationFactory(user=user_b, entity=entity)
+
+    response = member.client.get(
+        user_translations_url,
+        {"project": "reused-slug"},
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_user_translations_renamed_private_project(
+    member, user_b, user_translations_url
+):
+    project = ProjectFactory(slug="new-slug", visibility="private")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+
+    response = member.client.get(
+        user_translations_url, {"project": "old-slug"}, HTTP_ACCEPT="application/json"
+    )
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
 @pytest.mark.parametrize(
     "params", [{"project": "unknown-project"}, {"locale": "unknown-locale"}]
 )
@@ -767,10 +851,12 @@ def test_locale_renamed_code_redirects():
     locale.code = "af-renamed"
     locale.save()
 
-    response = APIClient().get("/api/v2/locales/af/", HTTP_ACCEPT="application/json")
+    response = APIClient().get(
+        "/api/v2/locales/af/?fields=code", HTTP_ACCEPT="application/json"
+    )
 
     assert response.status_code == 302
-    assert response["Location"] == "/api/v2/locales/af-renamed/"
+    assert response["Location"] == "/api/v2/locales/af-renamed/?fields=code"
 
 
 @pytest.mark.django_db
@@ -1100,6 +1186,27 @@ def test_project_locale_renamed_redirects():
 
     assert response.status_code == 302
     assert response["Location"] == "/api/v2/af-renamed/terminology-renamed/"
+
+
+@pytest.mark.django_db
+def test_project_locale_private_project(client_superuser):
+    project = ProjectFactory(slug="private-project", visibility="private")
+    locale = LocaleFactory(code="new-code")
+    LocaleCodeHistoryFactory(locale=locale, old_code="old-code")
+    ProjectLocale.objects.create(project=project, locale=locale)
+    TranslatedResourceFactory(resource=ResourceFactory(project=project), locale=locale)
+
+    for code in ("new-code", "old-code"):
+        response = APIClient().get(
+            f"/api/v2/{code}/private-project/", HTTP_ACCEPT="application/json"
+        )
+        assert response.status_code == 404
+        assert "Location" not in response
+
+    response = client_superuser.get(
+        "/api/v2/new-code/private-project/", HTTP_ACCEPT="application/json"
+    )
+    assert response.status_code == 200
 
 
 @pytest.mark.django_db
@@ -1506,6 +1613,72 @@ def test_entity_alternate(django_assert_num_queries):
 
 
 @pytest.mark.django_db
+def test_entity_alternate_renamed_slug_redirects():
+    project = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+    resource = ResourceFactory(project=project, path="dir/resource.po")
+    EntityFactory(resource=resource, key=["entityKey"])
+
+    response = APIClient().get(
+        "/api/v2/entities/old-slug/dir/resource.po/entityKey/?fields=id",
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 302
+    assert (
+        response["Location"]
+        == "/api/v2/entities/new-slug/dir/resource.po/entityKey/?fields=id"
+    )
+
+
+@pytest.mark.django_db
+def test_entity_alternate_renamed_slug_missing_entity_not_redirected():
+    project = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+    resource = ResourceFactory(project=project, path="resource.po")
+    EntityFactory(resource=resource, key=["entityKey"])
+
+    response = APIClient().get(
+        "/api/v2/entities/old-slug/resource.po/missingKey/",
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 404
+    assert "Location" not in response
+
+
+@pytest.mark.django_db
+def test_entity_alternate_reused_slug_not_redirected():
+    """A slug in use by a project takes precedence over the slug history."""
+    renamed = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=renamed, old_slug="reused-slug")
+    ProjectFactory(slug="reused-slug")
+
+    response = APIClient().get(
+        "/api/v2/entities/reused-slug/resource.po/entityKey/",
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_entity_alternate_renamed_private_project_not_redirected():
+    project = ProjectFactory(slug="new-slug", visibility="private")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+    resource = ResourceFactory(project=project, path="resource.po")
+    EntityFactory(resource=resource, key=["entityKey"])
+
+    response = APIClient().get(
+        "/api/v2/entities/old-slug/resource.po/entityKey/",
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 404
+    assert "Location" not in response
+
+
+@pytest.mark.django_db
 def test_entities(django_assert_num_queries):
     project_a = ProjectFactory(
         slug="project_a",
@@ -1656,6 +1829,47 @@ def test_project_renamed_slug_redirects():
 
 
 @pytest.mark.django_db
+def test_entity_search_renamed_project_and_locale():
+    project = ProjectFactory(slug="new-slug")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+    locale = LocaleFactory(code="new-code")
+    LocaleCodeHistoryFactory(locale=locale, old_code="old-code")
+    ProjectLocale.objects.create(project=project, locale=locale)
+    resource = ResourceFactory(project=project)
+    entity = EntityFactory(resource=resource, string="squibble")
+    TranslationFactory(entity=entity, locale=locale, string="squib", approved=True)
+
+    response = APIClient().get(
+        "/api/v2/search/translations/",
+        {"text": "squib", "locale": "old-code", "project": "old-slug"},
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 200
+    assert [e["id"] for e in response.data["results"]] == [entity.pk]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("slug", ["new-slug", "old-slug"])
+def test_entity_search_private_project(slug):
+    project = ProjectFactory(slug="new-slug", visibility="private")
+    ProjectSlugHistoryFactory(project=project, old_slug="old-slug")
+    locale = LocaleFactory(code="kg")
+    ProjectLocale.objects.create(project=project, locale=locale)
+    resource = ResourceFactory(project=project)
+    entity = EntityFactory(resource=resource, string="squibble")
+    TranslationFactory(entity=entity, locale=locale, string="squib", approved=True)
+
+    response = APIClient().get(
+        "/api/v2/search/translations/",
+        {"text": "squib", "locale": "kg", "project": slug},
+        HTTP_ACCEPT="application/json",
+    )
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
 def test_terminology_search(django_assert_num_queries):
     locale_a = LocaleFactory(
         code="kg",
@@ -1723,6 +1937,52 @@ def test_terminology_search(django_assert_num_queries):
             },
         ],
     }
+
+
+@pytest.mark.django_db
+def test_terminology_search_renamed_locale():
+    locale = LocaleFactory(code="new-code")
+    LocaleCodeHistoryFactory(locale=locale, old_code="old-code")
+    term = Term.objects.create(text="open", part_of_speech="verb", definition="x")
+    TermTranslation.objects.create(term=term, locale=locale, text="odpreti")
+
+    response = APIClient().get("/api/v2/search/terminology/?text=open&locale=old-code")
+
+    assert response.status_code == 200
+    assert [t["translation_text"] for t in response.data["results"]] == ["odpreti"]
+
+
+@pytest.mark.django_db
+def test_terminology_search_reused_locale_code():
+    """A code in use by a locale doesn't match a locale formerly using it."""
+    renamed = LocaleFactory(code="new-code")
+    LocaleCodeHistoryFactory(locale=renamed, old_code="reused-code")
+    LocaleFactory(code="reused-code")
+    term = Term.objects.create(text="open", part_of_speech="verb", definition="x")
+    TermTranslation.objects.create(term=term, locale=renamed, text="odpreti")
+
+    response = APIClient().get(
+        "/api/v2/search/terminology/?text=open&locale=reused-code"
+    )
+
+    assert response.status_code == 200
+    assert response.data["count"] == 0
+
+
+@pytest.mark.django_db
+def test_tm_search_renamed_locale():
+    locale = LocaleFactory(code="new-code")
+    LocaleCodeHistoryFactory(locale=locale, old_code="old-code")
+    project = ProjectFactory()
+    entity = EntityFactory(resource=ResourceFactory(project=project))
+    TranslationMemoryEntry.objects.create(
+        source="Hello", target="Hola", locale=locale, project=project, entity=entity
+    )
+
+    response = APIClient().get("/api/v2/search/tm/?text=Hello&locale=old-code")
+
+    assert response.status_code == 200
+    assert [t["target"] for t in response.data["results"]] == ["Hola"]
 
 
 @pytest.fixture
@@ -1802,6 +2062,24 @@ def test_terminology_matches(terminology_matches_setup, django_assert_num_querie
             },
         ],
     }
+
+
+@pytest.mark.django_db
+def test_terminology_matches_renamed_locale(terminology_matches_setup):
+    LocaleCodeHistoryFactory(
+        locale=terminology_matches_setup.locale, old_code="old-code"
+    )
+
+    response = APIClient().get(
+        "/api/v2/terminology/matches/",
+        {"locale": "old-code", "text": "Open a new tab."},
+    )
+
+    assert response.status_code == 200
+    assert [t["translation_text"] for t in response.data["results"]] == [
+        "odpri",
+        "zavihek",
+    ]
 
 
 @pytest.mark.django_db
@@ -2629,6 +2907,22 @@ def test_pretranslation_tm(member):
     # test no resource format
     response = APIClient().post(
         "/api/v2/pretranslate/?locale=kg",
+        data="Hello",
+        content_type="text/plain",
+        HTTP_ACCEPT="application/json",
+        headers={"Authorization": f"Bearer {token_id}_{token_unhashed}"},
+    )
+
+    assert response.status_code == 200
+    assert response.data == {
+        "text": "Hola",
+        "author": "tm",
+    }
+
+    # test former locale code
+    LocaleCodeHistoryFactory(locale=locale_a, old_code="old-code")
+    response = APIClient().post(
+        "/api/v2/pretranslate/?locale=old-code",
         data="Hello",
         content_type="text/plain",
         HTTP_ACCEPT="application/json",

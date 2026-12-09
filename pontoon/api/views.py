@@ -22,7 +22,7 @@ from django.db.models import (
 )
 from django.db.models.functions import Greatest
 from django.http import Http404
-from django.shortcuts import get_object_or_404, redirect
+from django.shortcuts import get_object_or_404
 from django.utils.timezone import localdate, make_aware
 
 from pontoon.actionlog.models import ActionLog
@@ -32,6 +32,14 @@ from pontoon.api.authentication import (
 )
 from pontoon.api.filters import TermFilter, TranslationMemoryFilter
 from pontoon.api.throttling import SCOPED_THROTTLE_CLASSES
+from pontoon.api.utils import (
+    former_locale,
+    former_project,
+    get_locale_or_404,
+    get_project_or_404,
+    locales_by_code,
+    redirect_with_query,
+)
 from pontoon.base import forms
 from pontoon.base.badge_utils import badge_levels, new_badge_levels
 from pontoon.base.get_entities import get_entities_for_project_locale
@@ -39,10 +47,8 @@ from pontoon.base.models import (
     Comment,
     Entity,
     Locale,
-    LocaleCodeHistory,
     Project,
     ProjectLocale,
-    ProjectSlugHistory,
     Resource,
     TranslatedResource,
     Translation,
@@ -109,7 +115,15 @@ class UserActionsView(APIView):
 
         end_date = start_date + timedelta(days=1)
 
-        project = generics.get_object_or_404(Project, slug=slug)
+        try:
+            project = generics.get_object_or_404(Project, slug=slug)
+        except Http404:
+            visible_projects = Project.objects.visible_for(request.user)
+            if (renamed := former_project(visible_projects, slug)) is None:
+                raise
+            return redirect_with_query(
+                request, "user-actions", date=date, slug=renamed.slug
+            )
         if not Project.objects.filter(pk=project.pk).visible_for(request.user).exists():
             raise PermissionDenied(
                 "You do not have permission to access data for this project."
@@ -294,10 +308,10 @@ class UserTranslationListView(generics.ListAPIView):
         )
 
         if slug := self.request.query_params.get("project"):
-            project = get_object_or_404(visible_projects, slug=slug)
+            project = get_project_or_404(visible_projects, slug)
             qs = qs.filter(entity__resource__project=project)
         if code := self.request.query_params.get("locale"):
-            locale = get_object_or_404(Locale, code=code)
+            locale = get_locale_or_404(code)
             qs = qs.filter(locale=locale)
 
         return (
@@ -388,14 +402,9 @@ class LocaleIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
         try:
             return super().retrieve(request, *args, **kwargs)
         except Http404:
-            code_history = (
-                LocaleCodeHistory.objects.filter(old_code=self.kwargs["code"])
-                .order_by("-created_at")
-                .first()
-            )
-            if code_history is None:
+            if (renamed := former_locale(self.kwargs["code"])) is None:
                 raise
-            return redirect("locale-individual", code=code_history.locale.code)
+            return redirect_with_query(request, "locale-individual", code=renamed.code)
 
 
 class ProjectListView(RequestFieldsMixin, generics.ListAPIView):
@@ -491,14 +500,11 @@ class ProjectIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
         try:
             return super().retrieve(request, *args, **kwargs)
         except Http404:
-            slug_history = (
-                ProjectSlugHistory.objects.filter(old_slug=self.kwargs["slug"])
-                .order_by("-created_at")
-                .first()
-            )
-            if slug_history is None:
+            visible_projects = Project.objects.available().visible_for(request.user)
+            renamed = former_project(visible_projects, self.kwargs["slug"])
+            if renamed is None:
                 raise
-            return redirect("project-individual", slug=slug_history.project.slug)
+            return redirect_with_query(request, "project-individual", slug=renamed.slug)
 
 
 class EntityListView(RequestFieldsMixin, generics.ListAPIView):
@@ -557,17 +563,45 @@ class EntityIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
 class EntityIndividualByPathView(EntityIndividualView):
     @extend_schema(operation_id="entities_retrieve_by_path")
     def get(self, request, *args, **kwargs):
-        return super().get(request, *args, **kwargs)
+        try:
+            return super().get(request, *args, **kwargs)
+        except Http404:
+            renamed = former_project(Project.objects.all(), kwargs["project"])
+            if (
+                renamed is None
+                or not self.get_queryset()
+                .filter(
+                    resource__project=renamed,
+                    resource__path=kwargs["resource"],
+                    key__overlap=[kwargs["entity"]],
+                )
+                .exists()
+            ):
+                raise
+            return redirect_with_query(
+                request,
+                "entity-individual-alternate",
+                project=renamed.slug,
+                resource=kwargs["resource"],
+                entity=kwargs["entity"],
+            )
 
 
 class ProjectLocaleIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
     serializer_class = NestedProjectLocaleSerializer
 
+    def visible_project_locales(self):
+        return ProjectLocale.objects.filter(
+            project__in=Project.objects.visible_for(self.request.user)
+        )
+
     def get_queryset(self):
         slug = self.kwargs["slug"]
         code = self.kwargs["code"]
 
-        qs = ProjectLocale.objects.all().filter(project__slug=slug, locale__code=code)
+        qs = self.visible_project_locales().filter(
+            project__slug=slug, locale__code=code
+        )
 
         requested = self.request_fields()
 
@@ -582,8 +616,7 @@ class ProjectLocaleIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
         # Only gather stats when requested
         if not requested or requested & set(TRANSLATION_STATS_FIELDS):
             project = get_object_or_404(
-                Project,
-                slug=slug,
+                Project.objects.visible_for(self.request.user), slug=slug
             )
             qs = qs.stats_data(project)
 
@@ -605,24 +638,24 @@ class ProjectLocaleIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
             code = self.kwargs["code"]
             slug = self.kwargs["slug"]
 
-            code_history = (
-                LocaleCodeHistory.objects.filter(old_code=code)
-                .order_by("-created_at")
-                .first()
-            )
-            slug_history = (
-                ProjectSlugHistory.objects.filter(old_slug=slug)
-                .order_by("-created_at")
-                .first()
-            )
-            if code_history is None and slug_history is None:
+            renamed_locale = former_locale(code)
+            renamed_project = former_project(Project.objects.all(), slug)
+            if renamed_locale is None and renamed_project is None:
                 raise
 
-            if code_history is not None:
-                code = code_history.locale.code
-            if slug_history is not None:
-                slug = slug_history.project.slug
-            return redirect("project-locale-individual", code=code, slug=slug)
+            if renamed_locale is not None:
+                code = renamed_locale.code
+            if renamed_project is not None:
+                slug = renamed_project.slug
+            if (
+                not self.visible_project_locales()
+                .filter(project__slug=slug, locale__code=code)
+                .exists()
+            ):
+                raise
+            return redirect_with_query(
+                request, "project-locale-individual", code=code, slug=slug
+            )
 
 
 class TermSearchListView(RequestFieldsMixin, generics.ListAPIView):
@@ -631,7 +664,7 @@ class TermSearchListView(RequestFieldsMixin, generics.ListAPIView):
     filterset_class = TermFilter
 
     def get_queryset(self):
-        locale = self.request.query_params.get("locale")
+        locale = self.request.query_params.get("locale", "")
 
         qs = Term.objects.order_by("id")
 
@@ -644,7 +677,7 @@ class TermSearchListView(RequestFieldsMixin, generics.ListAPIView):
                     Prefetch(
                         "translations",
                         queryset=TermTranslation.objects.filter(
-                            locale__code=locale
+                            locale__in=locales_by_code(locale)
                         ).select_related("locale"),
                         to_attr="filtered_translations",
                     )
@@ -705,7 +738,7 @@ class TermMatchListView(generics.ListAPIView):
         if errors:
             raise ValidationError(errors)
 
-        locale = get_object_or_404(Locale, code=locale_code)
+        locale = get_locale_or_404(locale_code)
 
         return get_terms_for_text(locale, text)
 
@@ -752,14 +785,16 @@ class TranslationSearchListView(RequestFieldsMixin, generics.ListAPIView):
             raise ValidationError(form.errors)
 
         locale_code = form.cleaned_data["locale"]
-        locale = get_object_or_404(Locale, code=locale_code)
+        locale = get_locale_or_404(locale_code)
 
         project_slug = form.cleaned_data["project"]
 
         if project_slug == "all-projects":
             project = Project(slug="all-projects")
         else:
-            project = get_object_or_404(Project, slug=project_slug)
+            project = get_project_or_404(
+                Project.objects.visible_for(self.request.user), project_slug
+            )
 
         restrict_to_keys = (
             "search",
@@ -860,7 +895,7 @@ class PretranslationView(APIView):
         if errors:
             raise ValidationError(errors)
 
-        locale = generics.get_object_or_404(Locale, code=locale)
+        locale = get_locale_or_404(locale)
 
         fmt = resource_format or None
         project = SimpleNamespace(slug="temp-project")
@@ -953,9 +988,9 @@ class UploadView(APIView):
         project_slug = form.cleaned_data["project"]
         res_path = form.cleaned_data["resource"]
 
-        locale = get_object_or_404(Locale, code=code)
-        project = get_object_or_404(
-            Project.objects.visible_for(request.user).available(), slug=project_slug
+        locale = get_locale_or_404(code)
+        project = get_project_or_404(
+            Project.objects.visible_for(request.user).available(), project_slug
         )
         # Resources of DB projects have a blank format, so uploaded files can't be
         # parsed. See https://github.com/mozilla/pontoon/issues/4567
@@ -975,7 +1010,7 @@ class UploadView(APIView):
         if not TranslatedResource.objects.filter(
             resource=resource, locale=locale
         ).exists():
-            raise Http404(f"{res_path} is not available for locale {code}.")
+            raise Http404(f"{res_path} is not available for locale {locale.code}.")
 
         uploadfile = form.cleaned_data["uploadfile"]
         try:
