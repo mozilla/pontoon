@@ -21,11 +21,14 @@ import './TranslationForm.css';
 const Label = ({
   getExample,
   labels,
+  onClick,
 }: {
   getExample: (label: string) => number | undefined;
   labels: Array<{ label: string; plural: boolean }>;
+  onClick: () => void;
 }) => (
-  <label>
+  // CodeMirror fields are not labelable elements, so focus them explicitly
+  <label onClick={onClick}>
     {labels.map(({ label, plural }, index) => {
       const example = plural && getExample(label);
       const key = label + index;
@@ -124,7 +127,11 @@ export function TranslationForm(): React.ReactElement<'div'> | null {
             return (
               <tr key={id}>
                 <td>
-                  <Label getExample={getExample} labels={labels} />
+                  <Label
+                    getExample={getExample}
+                    labels={labels}
+                    onClick={() => handle.current.focus()}
+                  />
                 </td>
                 <td>
                   <EditPattern

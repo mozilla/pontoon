@@ -17,14 +17,17 @@
 }
 
 .translationform label {
-  background: transparent;
-  border: 1px solid var(--translation-border);
-  box-sizing: border-box;
   color: var(--translation-secondary-color);
   display: block;
-  font-weight: normal;
-  margin: 2px 5px 2px 0;
-  padding: 1px 4px;
+  font-size: 14px;
+  font-weight: 300;
+  margin: 2px 10px 2px 0;
+  padding: 3px 0;
+  text-align: right;
+}
+
+.translationform label:hover {
+  color: var(--translation-color);
 }
 
 .translationform label > :not(:last-child)::after {
@@ -39,7 +42,8 @@
 
 .translationform .accesskey-input {
   background: var(--editor-background);
-  border: none;
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
   box-sizing: border-box;
   caret-color: var(--editor-color);
   color: var(--editor-color);
@@ -52,8 +56,8 @@
 }
 
 .translationform .accesskey-input:focus {
+  border-color: var(--control-focus-border);
   outline: none;
-  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 .translationform .accesskeys {
@@ -172,8 +176,14 @@
 }
 
 .translationform .cm-editor {
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
   margin: 2px 0;
   padding: 0;
+}
+
+.translationform .cm-editor.cm-focused {
+  border-color: var(--control-focus-border);
 }
 
 .translationform .cm-scroller {
@@ -182,6 +192,11 @@
 
 .translationform .cm-content {
   padding: 2px 0;
+}
+
+/* Match the text inset of other fields (border + 4px) */
+.translationform .cm-content .cm-line {
+  padding: 0 4px;
 }
 
 .editor input[readonly],

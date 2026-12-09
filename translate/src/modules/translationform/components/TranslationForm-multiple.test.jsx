@@ -230,6 +230,26 @@ describe('<TranslationForm> with multiple fields', () => {
     expect(labels[1]).toHaveTextContent('another-variant');
   });
 
+  it('focuses the field when its label is clicked', () => {
+    const {
+      views,
+      wrapper: { container },
+    } = mountForm(ftl`
+      title =
+          .label = Title
+          .accesskey = T
+      `);
+
+    const [label, accesskey] = container.querySelectorAll('label');
+    const input = container.querySelector('.accesskey-input');
+
+    fireEvent.click(accesskey);
+    expect(document.activeElement).toBe(input);
+
+    fireEvent.click(label);
+    expect(views[0].hasFocus).toBe(true);
+  });
+
   it('renders select expression in attributes properly', () => {
     const {
       views,
