@@ -198,7 +198,7 @@
   content: '';
 }
 
-.light-theme .item-list td.check:not(:hover, .enabled):before {
+.item-list td.check:not(:hover, .enabled):before {
   font-weight: 400;
 }
 
