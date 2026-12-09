@@ -41,6 +41,7 @@ type FiltersPanelProps = {
   filters: FilterState;
   project: string;
   resource: string;
+  hasAppliedFilters: boolean;
   selectedFiltersCount: number;
   tagsData: Tag[];
   timeRange: TimeRangeType | null;
@@ -206,21 +207,23 @@ const FilterToolbar = ({
   onReset: () => void;
 }) => (
   <div className='toolbar clearfix'>
-    <Localized
-      id='search-FiltersPanel--clear-selection'
-      attrs={{ title: true }}
-      elems={{
-        glyph: <i className='fas fa-times fa-lg' />,
-      }}
-    >
-      <button
-        title='Uncheck selected filters'
-        onClick={onReset}
-        className='clear-selection'
+    {count > 0 && (
+      <Localized
+        id='search-FiltersPanel--clear-selection'
+        attrs={{ title: true }}
+        elems={{
+          glyph: <i className='fas fa-times fa-lg' />,
+        }}
       >
-        {'<glyph></glyph> CLEAR'}
-      </button>
-    </Localized>
+        <button
+          title='Uncheck selected filters'
+          onClick={onReset}
+          className='clear-selection'
+        >
+          {'<glyph></glyph> CLEAR'}
+        </button>
+      </Localized>
+    )}
     <Localized
       id='search-FiltersPanel--apply-filters'
       attrs={{ title: true }}
@@ -244,6 +247,7 @@ const FilterToolbar = ({
 export function FiltersPanelDialog({
   authorsData,
   filters: { authors, extras, statuses, tags },
+  hasAppliedFilters,
   project,
   resource,
   selectedFiltersCount,
@@ -340,7 +344,7 @@ export function FiltersPanelDialog({
         ) : null}
       </ul>
 
-      {selectedFiltersCount > 0 ? (
+      {selectedFiltersCount > 0 || hasAppliedFilters ? (
         <FilterToolbar
           count={selectedFiltersCount}
           onApply={onApplyFilters}
@@ -437,6 +441,15 @@ export function FiltersPanel({
     return { filterIcon, selectedCount };
   }, [filters, parameters.list, tagsData, authorsData]);
 
+  // Keep these URL filters aligned with updateFiltersFromURL in SearchBox.
+  const hasAppliedFilters = Boolean(
+    parameters.author ||
+    parameters.extra ||
+    (parameters.status && parameters.status !== 'all') ||
+    parameters.tag ||
+    parameters.time,
+  );
+
   return (
     <div className='filters-panel'>
       <Localized
@@ -455,6 +468,7 @@ export function FiltersPanel({
         <FiltersPanelDialog
           authorsData={authorsData}
           filters={filters}
+          hasAppliedFilters={hasAppliedFilters}
           project={parameters.project}
           resource={parameters.resource}
           selectedFiltersCount={selectedCount}

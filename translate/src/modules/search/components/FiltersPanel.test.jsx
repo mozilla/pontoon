@@ -143,6 +143,7 @@ describe('<FiltersPanelDialog>', () => {
     const store = createReduxStore();
     const { queryByRole } = mountComponentWithStore(FiltersPanelDialog, store, {
       filters: { authors: [], extras: [], statuses: [], tags: [] },
+      hasAppliedFilters: false,
       selectedFiltersCount: 0,
       authorsData: [],
       tagsData: [],
@@ -151,6 +152,25 @@ describe('<FiltersPanelDialog>', () => {
 
     expect(queryByRole('button', { name: /clear/i })).not.toBeInTheDocument();
     expect(queryByRole('button', { name: /apply/i })).not.toBeInTheDocument();
+  });
+
+  it('shows the toolbar when no filters are selected but some are applied', () => {
+    const store = createReduxStore();
+    const { getByRole, queryByRole } = mountComponentWithStore(
+      FiltersPanelDialog,
+      store,
+      {
+        filters: { authors: [], extras: [], statuses: [], tags: [] },
+        hasAppliedFilters: true,
+        selectedFiltersCount: 0,
+        authorsData: [],
+        tagsData: [],
+        timeRangeData: [],
+      },
+    );
+
+    getByRole('button', { name: /apply/i });
+    expect(queryByRole('button', { name: /clear/i })).not.toBeInTheDocument();
   });
 
   it('resets selected filters on click on the Clear button', () => {
@@ -209,6 +229,66 @@ describe('<FiltersPanel>', () => {
     expect(queryByText(FilterPanelDialogTitle)).toBeNull();
     fireEvent.click(getByRole('button'));
     getByText(FilterPanelDialogTitle);
+  });
+
+  it('shows the Apply button when no filters are selected but the URL has a filter', () => {
+    const { getByRole } = mountComponentWithStore(
+      FiltersPanel,
+      createReduxStore(),
+      {
+        filters: { authors: [], extras: [], statuses: [], tags: [] },
+        authorsData: [],
+        tagsData: [],
+        timeRangeData: [],
+        parameters: { extra: 'unchanged' },
+        getAuthorsAndTimeRangeData: vi.fn(),
+        updateFiltersFromURL: vi.fn(),
+      },
+    );
+
+    fireEvent.click(getByRole('button'));
+
+    expect(getByRole('button', { name: /apply/i })).toBeInTheDocument();
+  });
+
+  it('hides the Apply button when the status parameter is "all"', () => {
+    const { getByRole, queryByRole } = mountComponentWithStore(
+      FiltersPanel,
+      createReduxStore(),
+      {
+        filters: { authors: [], extras: [], statuses: [], tags: [] },
+        authorsData: [],
+        tagsData: [],
+        timeRangeData: [],
+        parameters: { status: 'all' },
+        getAuthorsAndTimeRangeData: vi.fn(),
+        updateFiltersFromURL: vi.fn(),
+      },
+    );
+
+    fireEvent.click(getByRole('button'));
+
+    expect(queryByRole('button', { name: /apply/i })).not.toBeInTheDocument();
+  });
+
+  it('shows the Apply button when the status parameter is not "all"', () => {
+    const { getByRole } = mountComponentWithStore(
+      FiltersPanel,
+      createReduxStore(),
+      {
+        filters: { authors: [], extras: [], statuses: [], tags: [] },
+        authorsData: [],
+        tagsData: [],
+        timeRangeData: [],
+        parameters: { status: 'warnings' },
+        getAuthorsAndTimeRangeData: vi.fn(),
+        updateFiltersFromURL: vi.fn(),
+      },
+    );
+
+    fireEvent.click(getByRole('button'));
+
+    expect(getByRole('button', { name: /apply/i })).toBeInTheDocument();
   });
 
   it('has the correct icon based on parameters', () => {
