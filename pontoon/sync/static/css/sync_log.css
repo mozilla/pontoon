@@ -7,6 +7,15 @@
   margin-left: 20px;
 }
 
+/* Match the label-to-chevron spacing of the team page request buttons */
+.controls .view-toggle .fa-chevron-right {
+  margin-left: 2px;
+}
+
+.controls .view-toggle .fa-chevron-left {
+  margin-right: 2px;
+}
+
 .log-list .project {
   text-align: left;
   width: 220px;

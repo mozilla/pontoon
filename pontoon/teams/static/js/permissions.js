@@ -139,11 +139,6 @@ $(function () {
     },
   );
 
-  // Focus project selector search field
-  container.on('click', '#project-selector .selector', function () {
-    $('#project-selector .search-wrapper input').focus();
-  });
-
   // Add project
   container.on('click', '#project-selector .menu li', function () {
     const slug = $(this).data('slug'),
