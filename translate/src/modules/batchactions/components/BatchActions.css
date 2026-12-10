@@ -4,7 +4,7 @@
 }
 
 .batch-actions .topbar {
-  background: var(--translation-background-2);
+  background: var(--translation-bar-background);
   border-bottom: 1px solid var(--main-border-1);
   padding: 12px 10px 13px;
 }
