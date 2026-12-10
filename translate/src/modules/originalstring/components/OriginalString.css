@@ -8,6 +8,11 @@
   white-space: pre-wrap;
 }
 
+/* Unlike Machinery suggestions, clicking source labels does nothing */
+.original-string-panel .fluent-rich-string label {
+  cursor: auto;
+}
+
 .original-string-panel .original .placeable {
   cursor: pointer;
 }

@@ -1,27 +1,39 @@
 .fluent-rich-string {
+  border-collapse: collapse;
   line-height: 22px;
   padding: 10px;
   margin-bottom: 6px;
   width: 100%;
 }
 
-.fluent-rich-string td:first {
-  width: calc(25% - 5px);
+.fluent-rich-string td:last-child {
+  padding-inline-start: 5px;
 }
 
-.fluent-rich-string td:last-child {
-  width: 75%;
+.fluent-rich-string td:first-child {
+  padding-inline-end: 10px;
+  position: relative;
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Centered between the label (10px before) and the value (5px after) */
+.fluent-rich-string td:first-child::after {
+  border-inline-end: 1px solid var(--translation-border);
+  bottom: 0;
+  content: '';
+  inset-inline-end: 2px;
+  position: absolute;
+  top: 0;
 }
 
 .fluent-rich-string label {
-  background: transparent;
-  border: 1px solid var(--translation-border);
-  box-sizing: border-box;
   color: var(--translation-secondary-color);
   display: block;
-  font-weight: normal;
-  margin: 2px 5px 2px 0;
-  padding: 0 4px;
+  font-weight: 300;
+  min-width: 80px;
+  padding: 3px 0;
+  text-align: end;
 }
 
 .fluent-rich-string label > :not(:last-child)::after {

@@ -8,23 +8,25 @@
   width: 100%;
 }
 
-.translationform td:first {
-  width: calc(25% - 5px);
-}
-
-.translationform td:last-child {
-  width: 75%;
+/* Shrink the label column to fit, matching the source string labels */
+.translationform td:first-child {
+  white-space: nowrap;
+  width: 1%;
 }
 
 .translationform label {
-  background: transparent;
-  border: 1px solid var(--translation-border);
-  box-sizing: border-box;
   color: var(--translation-secondary-color);
   display: block;
-  font-weight: normal;
-  margin: 2px 5px 2px 0;
-  padding: 1px 4px;
+  font-size: 14px;
+  font-weight: 300;
+  margin: 2px 10px 2px 0;
+  min-width: 80px;
+  padding: 2px 0;
+  text-align: end;
+}
+
+.translationform label:hover {
+  color: var(--translation-color);
 }
 
 .translationform label > :not(:last-child)::after {
@@ -39,7 +41,8 @@
 
 .translationform .accesskey-input {
   background: var(--editor-background);
-  border: none;
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
   box-sizing: border-box;
   caret-color: var(--editor-color);
   color: var(--editor-color);
@@ -52,8 +55,8 @@
 }
 
 .translationform .accesskey-input:focus {
+  border-color: var(--control-focus-border);
   outline: none;
-  box-shadow: inset 0 0 0 1px var(--control-focus-border);
 }
 
 .translationform .accesskeys {
@@ -79,7 +82,7 @@
 
 .translationform .accesskeys .key.active,
 .translationform .accesskeys .key:hover:not(:disabled) {
-  border-color: var(--accent-border);
+  border-color: var(--control-focus-border);
 }
 
 .translationform .accesskeys .key.active {
@@ -172,16 +175,28 @@
 }
 
 .translationform .cm-editor {
+  border: 1px solid var(--control-border);
+  border-radius: 3px;
   margin: 2px 0;
   padding: 0;
+}
+
+.translationform .cm-editor.cm-focused {
+  border-color: var(--control-focus-border);
 }
 
 .translationform .cm-scroller {
   padding: 0;
 }
 
+/* With the border, keeps fields 26px tall like the access key input and keys */
 .translationform .cm-content {
-  padding: 2px 0;
+  padding: 1px 0;
+}
+
+/* Match the text inset of other fields (border + 4px) */
+.translationform .cm-content .cm-line {
+  padding: 0 4px;
 }
 
 .editor input[readonly],
