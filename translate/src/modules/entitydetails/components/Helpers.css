@@ -25,7 +25,7 @@
 }
 
 .react-tabs__tab {
-  background: var(--translation-background-2);
+  background: var(--translation-bar-background);
   border-bottom: 1px solid var(--main-border-1);
   border-right: 1px solid var(--main-border-1);
   box-sizing: border-box;
