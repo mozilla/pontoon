@@ -33,7 +33,7 @@
   font-weight: 300;
   min-width: 80px;
   padding: 3px 0;
-  text-align: right;
+  text-align: end;
 }
 
 .fluent-rich-string label > :not(:last-child)::after {
