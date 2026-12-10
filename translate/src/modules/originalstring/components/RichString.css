@@ -16,10 +16,11 @@
 .fluent-rich-string label {
   background: transparent;
   border: 1px solid var(--translation-border);
+  border-radius: 3px;
   box-sizing: border-box;
   color: var(--translation-secondary-color);
   display: block;
-  font-weight: normal;
+  font-weight: 300;
   margin: 2px 5px 2px 0;
   padding: 0 4px;
   text-align: right;
