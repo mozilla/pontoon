@@ -114,7 +114,7 @@ export function TranslationForm(): React.ReactElement<'div'> | null {
       />
     </div>
   ) : (
-    <div className='translationform' key={entity.pk}>
+    <div className='translationform' dir={locale.direction} key={entity.pk}>
       <table>
         <tbody>
           {fields.map(({ handle, id, labels, name }, i) => {
