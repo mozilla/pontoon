@@ -6,18 +6,15 @@
   width: 100%;
 }
 
-.fluent-rich-string td:first {
-  width: calc(25% - 5px);
-}
-
 .fluent-rich-string td:last-child {
   padding-inline-start: 5px;
-  width: 75%;
 }
 
 .fluent-rich-string td:first-child {
   padding-inline-end: 10px;
   position: relative;
+  white-space: nowrap;
+  width: 1%;
 }
 
 /* Centered between the label (10px before) and the value (5px after) */
@@ -34,6 +31,7 @@
   color: var(--translation-secondary-color);
   display: block;
   font-weight: 300;
+  min-width: 80px;
   padding: 3px 0;
   text-align: right;
 }

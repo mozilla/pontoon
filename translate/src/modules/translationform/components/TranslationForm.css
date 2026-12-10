@@ -8,12 +8,10 @@
   width: 100%;
 }
 
-.translationform td:first {
-  width: calc(25% - 5px);
-}
-
-.translationform td:last-child {
-  width: 75%;
+/* Shrink the label column to fit, matching the source string labels */
+.translationform td:first-child {
+  white-space: nowrap;
+  width: 1%;
 }
 
 .translationform label {
@@ -22,6 +20,7 @@
   font-size: 14px;
   font-weight: 300;
   margin: 2px 10px 2px 0;
+  min-width: 80px;
   padding: 2px 0;
   text-align: right;
 }
