@@ -15,12 +15,12 @@
 /* Sidebar */
 
 #main .container .left-column .block {
-  padding: 8px 0;
+  padding: 12px 0;
 }
 
 #main .container .left-column hr {
   border-color: var(--main-border-1);
-  margin: 8px 0;
+  margin: 12px 0;
 }
 
 h2 {
@@ -31,22 +31,20 @@ h2 {
   text-transform: none;
 }
 
-.avatar img.rounded {
-  border-color: var(--panel-background);
-}
-
 .avatar .status {
   box-sizing: border-box;
   display: flex;
-  width: 100%;
+  /* Inside the picture's 2px border; the link's descender gap adds 3px below */
+  width: calc(100% - 4px);
   height: 24px;
   align-items: center;
   justify-content: center;
   gap: 4px;
   position: absolute;
-  bottom: 3px;
-  border-bottom-left-radius: 6px;
-  border-bottom-right-radius: 6px;
+  bottom: 5px;
+  left: 2px;
+  border-bottom-left-radius: calc(var(--radius-l) - 2px);
+  border-bottom-right-radius: calc(var(--radius-l) - 2px);
   background: var(--panel-background);
   color: var(--danger-color);
 }
@@ -121,14 +119,13 @@ h2 {
 
 .personal-information .button {
   background: var(--button-background-1);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: border-box;
-  font-size: 16px;
+  font-size: var(--font-size-m);
   font-weight: normal;
-  height: 32px;
-  padding: 8px 12px;
+  height: auto;
+  padding: 7px 12px;
   text-align: center;
-  text-transform: uppercase;
   width: 100%;
 }
 
@@ -158,7 +155,7 @@ h2 {
   left: 2px;
   background: var(--icon-background-1);
   padding: 2px 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 12px;
 }
 
@@ -168,7 +165,7 @@ h4 {
 
 h4.superuser {
   border: 1px solid var(--user-admin);
-  border-radius: 16px;
+  border-radius: var(--radius-pill);
   line-height: 30px;
   text-align: center;
   color: var(--user-admin);
@@ -186,7 +183,7 @@ h4.superuser {
 }
 
 #insights h3 {
-  font-size: 18px;
+  font-size: var(--font-size-xl);
   margin-bottom: 20px;
 }
 
@@ -246,7 +243,7 @@ h4.superuser {
 /* Stats */
 
 #stats {
-  border-radius: 6px;
+  border-radius: var(--radius-l);
   background: var(--panel-background);
   box-sizing: border-box;
   float: right;
@@ -319,22 +316,27 @@ h4.superuser {
 }
 
 #contributions .type-selector .selector {
-  font-size: 16px;
-  padding: 8px 12px;
+  font-size: var(--font-size-m);
+  padding: 7px 12px;
   width: 100%;
   text-align: left;
 }
 
+/* Centered vertically, so it stays in place when it flips */
 #contributions .type-selector .selector .icon {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  font-size: 10px;
   position: absolute;
-  right: 10px;
-  top: 8px;
+  right: 12px;
+  top: 0;
 }
 
 #contributions .type-selector .menu {
-  background: var(--popup-background-1);
   bottom: auto;
   box-sizing: border-box;
+  top: calc(100% + var(--menu-offset));
   width: 100%;
 }
 
@@ -385,7 +387,7 @@ h4.superuser {
 #contributions .year-selector .year {
   background: transparent;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   color: var(--text-secondary-color);
   cursor: pointer;
   display: block;
@@ -421,7 +423,7 @@ svg.js-calendar-graph-svg {
   position: absolute;
   z-index: 99999;
   text-align: center;
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   box-shadow: 0 0 0 1px var(--tooltip-outline);
 }
 
@@ -478,7 +480,7 @@ svg.js-calendar-graph-svg {
 
 #timeline .heading {
   background: var(--panel-background);
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
   color: var(--text-soft-color);
   padding: 20px 20px 0;
   position: relative;
@@ -526,7 +528,7 @@ svg.js-calendar-graph-svg {
 
 #timeline .localizations {
   background: var(--panel-background);
-  border-radius: 0 0 6px 6px;
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
   list-style: none;
   margin: 0;
   padding: 20px 10px;
@@ -570,20 +572,24 @@ svg.js-calendar-graph-svg {
   color: var(--text-tertiary-color);
 }
 
+/* Line up with the timeline bubbles, past the timeline line */
 #show-more {
+  margin-left: 52px;
   background: var(--button-background-1);
-  font-size: 16px;
+  font-size: var(--font-size-m);
   font-weight: normal;
-  height: 32px;
-  text-transform: uppercase;
-  width: 100%;
+  height: auto;
+  padding: 7px 12px;
+  width: calc(100% - 52px);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-secondary-color);
   margin-top: 20px;
 }
 
+.personal-information .button:hover,
 #show-more:hover {
+  background: var(--hover-background);
   color: var(--text-color);
 }
 
@@ -597,7 +603,7 @@ svg.js-calendar-graph-svg {
   align-items: center;
   gap: 8px;
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-secondary-color);
 }
 

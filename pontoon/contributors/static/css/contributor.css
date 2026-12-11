@@ -24,6 +24,11 @@ a.avatar:hover .desc {
   display: block;
 }
 
+/* Match the cards and the menu next to the picture */
+a.avatar img.rounded {
+  border-radius: var(--radius-l);
+}
+
 a.avatar:hover .desc ~ img {
   opacity: 0.3;
 }
