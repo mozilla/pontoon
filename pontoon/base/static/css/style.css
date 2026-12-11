@@ -63,10 +63,6 @@ body {
   color: var(--text-color);
 }
 
-#heading {
-  border-bottom: 1px solid var(--main-border-1);
-}
-
 #heading,
 #middle {
   background: var(--panel-background);
@@ -100,11 +96,10 @@ h2 {
 }
 
 h3 {
-  color: var(--accent-color-alt);
-  font-size: 26px;
-  font-weight: 300;
-  font-style: italic;
-  letter-spacing: -1px;
+  color: var(--text-color);
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  letter-spacing: 0;
 }
 
 h3 .stress {
@@ -112,8 +107,16 @@ h3 .stress {
 }
 
 h3 .small {
-  font-size: 18px;
-  letter-spacing: 0;
+  color: var(--text-secondary-color);
+  font-size: var(--font-size-m);
+  font-weight: normal;
+}
+
+/* Sections of forms and settings pages are cards */
+.card {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  padding: 28px 32px;
 }
 
 a:link,
@@ -144,7 +147,7 @@ input[type='date'],
 textarea {
   background: var(--input-background-1);
   border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--input-color-1);
   padding: 4px 3px 3px;
   width: 205px;
@@ -153,6 +156,21 @@ textarea {
 
 textarea {
   float: none;
+}
+
+/* Single-line fields are as tall as buttons. Firefox won't shrink an input's
+   line-height below normal, so set the height instead. */
+input[type='text'],
+input[type='search'],
+input[type='password'],
+input[type='url'],
+input[type='number'],
+input[type='email'],
+input[type='date'] {
+  box-sizing: border-box;
+  font-size: var(--font-size-m);
+  height: 30px;
+  padding: 0 8px;
 }
 
 input::placeholder,
@@ -227,8 +245,30 @@ td {
   padding: 15px 10px;
 }
 
-table.striped tr:nth-child(even) {
-  background: var(--panel-background);
+/* Lists of records sit in a card, rows get a rounded hover */
+table.striped {
+  background: var(--card-background);
+  border-collapse: separate;
+  border-radius: var(--radius-l);
+  border-spacing: 0;
+  box-sizing: border-box;
+  padding: 8px 18px 18px;
+}
+
+table.striped thead tr {
+  border: none;
+}
+
+table.striped tbody tr:hover td {
+  background: var(--hover-background);
+}
+
+table.striped tbody td:first-child {
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+}
+
+table.striped tbody td:last-child {
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }
 
 tfoot tr {
@@ -251,7 +291,7 @@ time {
 
 .count {
   background: var(--count-background);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   color: var(--text-secondary-color);
   margin-left: 5px;
   padding: 0 5px;
@@ -303,6 +343,113 @@ time {
 
 .select .menu.permanent {
   z-index: 19; /* Must be lower than for the (popup) .menu */
+}
+
+/* Item selectors set their own list heights */
+.select .menu.permanent ul {
+  max-height: none;
+}
+
+/* Lists in item selectors look like dropdown menu items */
+.select .menu.permanent li {
+  border-radius: var(--radius-s);
+  color: var(--text-soft-color);
+  line-height: 17px;
+  padding: var(--menu-item-padding);
+  position: relative;
+}
+
+.select .menu.permanent li.hover {
+  background: var(--hover-background);
+  color: var(--text-color);
+}
+
+/* Popup menus float above the page */
+.select .menu:not(.permanent) {
+  animation: menu-in var(--duration-medium) var(--ease-out);
+  background: var(--menu-background);
+  border-radius: var(--radius-m);
+  box-shadow: var(--menu-outline);
+  font-size: var(--font-size-m);
+  padding: var(--menu-padding);
+  transform-origin: top;
+}
+
+/* A fixed line height keeps rows 33px, so scrolling lists can end on half an
+   item, even with taller scripts */
+.select .menu:not(.permanent) li {
+  border-radius: var(--radius-s);
+  line-height: 17px;
+  padding: var(--menu-item-padding);
+}
+
+.select .menu:not(.permanent) li.hover {
+  background: var(--hover-background);
+}
+
+/* Accent bar in the menu gutter follows the mouse and the arrow keys */
+.select .menu:not(.permanent) li {
+  position: relative;
+}
+
+/* Lists scroll, so stretch them into the gutter to keep the bar visible.
+   Scrolling lists end on half an item, hinting that there's more. */
+.select .menu:not(.permanent) ul {
+  margin: 0 calc(-1 * var(--menu-padding));
+  max-height: 182px; /* 5.5 items */
+  padding: 0 var(--menu-padding);
+}
+
+.select .menu:not(.permanent) li.hover::before {
+  background: var(--accent-color-alt);
+  border-radius: var(--radius-pill);
+  bottom: 6px;
+  content: '';
+  display: block; /* Clearfix items set display: table, which collapses the bar */
+  left: -4px;
+  position: absolute;
+  top: 6px;
+  width: 3px;
+}
+
+.select .menu:not(.permanent) li.horizontal-separator {
+  border-radius: 0;
+  margin: var(--menu-padding) 0;
+  padding: 0;
+}
+
+.select .menu:not(.permanent) .search-wrapper {
+  margin-bottom: var(--menu-padding);
+}
+
+/* Chevrons point up while their menu is open */
+.select .selector .fa-chevron-down,
+.select .selector .fa-chevron-up {
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.select.opened .selector .fa-chevron-down,
+.select.opened .selector .fa-chevron-up {
+  transform: rotate(180deg);
+}
+
+/* Selecting an item replaces the label markup, so the chevron lives in CSS */
+.project-selector .project.select .button::after,
+.locale-selector .locale.select .button::after {
+  align-self: center;
+  color: var(--text-tertiary-color);
+  content: '\f078';
+  display: block;
+  font-family: 'Font Awesome 5 Free';
+  font-size: 10px;
+  font-weight: 900;
+  margin-left: 8px;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.project-selector .project.select.opened .button::after,
+.locale-selector .locale.select.opened .button::after {
+  transform: rotate(180deg);
 }
 
 .select.opened .menu .search-wrapper {
@@ -503,27 +650,32 @@ time {
   border: 1px solid var(--control-border);
   margin-bottom: 10px;
   position: relative;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
 }
 
 .search-wrapper:focus-within {
   border-color: var(--control-focus-border);
 }
 
+/* Vertically centered, whatever the field's height */
 .search-wrapper .icon {
+  align-items: center;
+  bottom: 0;
   color: var(--text-secondary-color);
-  font-size: 1.2em;
+  display: flex;
+  font-size: 14px;
+  left: 8px;
   position: absolute;
-  left: 6px;
-  top: 5px;
+  top: 0;
 }
 
 .search-wrapper input[type='search'] {
   background: transparent;
   border: none;
   float: none;
-  font-weight: 300;
-  padding-left: 25px;
+  font-weight: 400;
+  height: 28px; /* Inside the wrapper's border */
+  padding-left: 28px;
   padding-right: 0;
   width: 200px;
 }
@@ -627,7 +779,7 @@ body.addon-promotion-active #addon-promotion {
 
 #addon-promotion .get {
   background: var(--background-1);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-color);
   font-weight: normal;
   margin-left: auto;
@@ -639,8 +791,8 @@ body.addon-promotion-active #addon-promotion {
 }
 
 body > header {
-  background: var(--background-1);
-  border-bottom: 1px solid var(--main-border-1);
+  background: var(--header-background);
+  box-shadow: inset 0 -1px 0 var(--header-border);
   height: 60px;
   transition: margin-top 0.3s;
 }
@@ -678,7 +830,7 @@ header nav .right .sign-in-header {
 header nav .right .sign-in-header button {
   background: transparent;
   border: 1.5px solid var(--accent-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-color);
   font-size: 14px;
   font-weight: 300;
@@ -696,7 +848,7 @@ header nav .right .sign-in-header button:hover {
 
 header .select .menu {
   bottom: auto;
-  top: 60px;
+  top: calc(56px + var(--menu-offset));
 }
 
 header .right .select .menu {
@@ -723,7 +875,7 @@ header .right .select .menu {
 #notifications .button .badge {
   background: var(--notification-badge-background);
   border: 3px solid var(--background-1);
-  border-radius: 12px;
+  border-radius: var(--radius-pill);
   color: var(--fill-text-color);
   display: none;
   font-size: 12px;
@@ -742,15 +894,11 @@ header .right .select .menu {
   display: block;
 }
 
-#notifications .menu,
-#profile .menu {
-  border: 1px solid var(--main-border-1);
-  border-top: none;
-}
-
+/* Notifications sit as cards on the page background, as on the Notifications page */
 #notifications .menu {
-  padding: 0;
-  width: 350px;
+  background: var(--background-1);
+  overflow: hidden;
+  width: 400px;
 }
 
 .notifications .menu ul,
@@ -760,12 +908,32 @@ header .right .select .menu {
 }
 
 #notifications .menu li.see-all {
+  margin-top: var(--menu-padding);
   padding: 0;
   text-align: center;
 }
 
 #notifications .menu ul.notification-list {
-  max-height: 280px;
+  max-height: 360px;
+}
+
+#notifications .menu li.notification-item {
+  background: var(--card-background);
+  border-radius: var(--radius-m);
+  margin-bottom: var(--menu-padding);
+  transition: background var(--duration-fast);
+}
+
+#notifications .menu li.notification-item:last-child {
+  margin-bottom: 0;
+}
+
+#notifications .menu li.notification-item.hover {
+  background: var(--card-hover-background);
+}
+
+#notifications .menu li.notification-item.hover::before {
+  display: none;
 }
 
 .notifications .menu ul.notification-list li.notification-item {
@@ -774,7 +942,7 @@ header .right .select .menu {
   padding: 0;
 }
 
-.notifications
+.notifications:not(#notifications)
   .menu
   ul.notification-list
   li.notification-item[data-unread='true'] {
@@ -800,6 +968,7 @@ header .right .select .menu {
 }
 
 .notifications .menu li.notification-item .message.report {
+  color: var(--text-color);
   padding: 0;
 }
 
@@ -869,19 +1038,33 @@ header .right .select .menu {
 
 .notifications .menu li.notification-item .message ul {
   list-style: disc;
+  margin: 0;
   padding: 10px 0 10px 20px;
+}
+
+/* Lists in a message are text, not items of the popup menu they're in */
+.notifications .menu li.notification-item .message li {
+  line-height: normal;
+  padding: 2px 4px;
+}
+
+.notifications .menu li.notification-item .message li.hover {
+  background: transparent;
+}
+
+.notifications .menu li.notification-item .message li.hover::before {
+  display: none;
 }
 
 /* End message styling */
 
-.notifications .menu li.notification-item .timeago,
-.notifications .menu li.notification-item .old-notification {
-  color: var(--text-tertiary-color);
-  font-size: 11px;
-  font-weight: normal;
-  margin-top: 8px;
-  text-align: right;
-  text-transform: uppercase;
+/* Shared by notifications and sent messages, colored to stand apart from the text */
+time.timestamp {
+  color: var(--notification-link-color);
+  float: right;
+  font-size: var(--font-size-s);
+  font-weight: 300;
+  margin-left: 16px;
 }
 
 .notifications .menu li.notification-item .deleted {
@@ -889,8 +1072,7 @@ header .right .select .menu {
 }
 
 #notifications .menu li.horizontal-separator {
-  border-color: var(--main-border-1);
-  margin: 0;
+  display: none;
 }
 
 .notification-list li.horizontal-separator {
@@ -927,10 +1109,14 @@ header .right .select .menu {
   padding-top: 4px;
 }
 
-#notifications .menu .see-all > a,
+#notifications .menu .see-all > a {
+  display: block;
+  padding: var(--menu-item-padding);
+}
+
 .notifications .menu li > .item-content {
   display: block;
-  padding: 10px;
+  padding: 12px 16px;
 }
 
 .notifications:not(#notifications) .menu li > .item-content {
@@ -969,12 +1155,15 @@ header .right .select .menu {
 
 #profile .menu {
   line-height: 18px;
-  width: 250px;
+  width: 270px;
 }
 
 #profile .menu li {
-  padding-bottom: 0;
-  padding-top: 0;
+  padding: 5px 10px;
+}
+
+#profile .menu li.horizontal-separator {
+  padding: 0;
 }
 
 #profile .menu li a {
@@ -1011,7 +1200,7 @@ header .right .select .menu {
 
 #profile .menu li.appearance {
   cursor: default;
-  padding: 4px 0;
+  padding: 4px 10px 8px;
 }
 
 #profile .menu li.appearance:hover {
@@ -1019,25 +1208,22 @@ header .right .select .menu {
   color: inherit;
 }
 
+/* Like the group labels in Settings */
 #profile .menu li.appearance .help {
   padding-bottom: 5px;
-  font-size: 12px;
+  font-size: var(--font-size-s);
   text-transform: uppercase;
 }
 
+#profile .menu li.appearance .toggle-button {
+  display: flex;
+  width: 100%;
+}
+
 #profile .menu li.appearance button {
-  font-size: 14px;
-  width: 78px;
-  border-radius: 3px;
-  margin: 0;
-}
-
-#profile .menu li.appearance button:nth-child(2) {
-  margin: 0 8px;
-}
-
-#profile .menu li.appearance button:last-child {
-  border-left: 1px solid var(--control-border);
+  flex: 1;
+  line-height: normal; /* Icon above the label, so not one 30px row */
+  width: auto;
 }
 
 #profile .menu li.appearance button .icon {
@@ -1072,7 +1258,6 @@ nav .links li {
 }
 
 .submenu.tabs {
-  border-bottom: 1px solid var(--main-border-1);
   margin-top: -1px;
 }
 
@@ -1081,7 +1266,6 @@ nav .links li {
   color: var(--text-secondary-color);
   display: inline-block;
   padding: 6px;
-  text-transform: uppercase;
 }
 
 .submenu .links li.active a,
@@ -1098,19 +1282,29 @@ nav .links li {
 }
 
 .submenu.tabs .links li {
-  border-color: transparent;
-  border-style: solid solid none;
-  border-width: 1px 1px 0;
-  margin: 0;
+  margin: 0 4px 0 0;
+  padding-bottom: 8px;
+  position: relative;
 }
 
-.submenu.tabs .links li.active {
-  border-color: var(--main-border-1);
-  background: var(--background-1);
+.submenu.tabs .links li.active::after {
+  background: var(--accent-color-alt);
+  border-radius: var(--radius-pill);
+  bottom: 0;
+  content: '';
+  height: 3px;
+  left: 0;
+  position: absolute;
+  right: 0;
 }
 
 .submenu.tabs .links a {
-  padding: 12px 20px;
+  border-radius: var(--radius-s);
+  font-size: var(--font-size-m);
+  padding: 8px 12px;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
   width: 100%;
 
   -moz-box-sizing: border-box;
@@ -1118,12 +1312,18 @@ nav .links li {
 }
 
 .submenu.tabs .links a:hover {
+  background: var(--hover-background);
   color: var(--text-color);
 }
 
 .submenu.tabs .links li.active a {
   background-color: transparent;
   color: var(--text-color);
+}
+
+/* Keep counts distinguishable from the hover background */
+.submenu.tabs .links a:hover .count {
+  background: var(--count-background-highlight);
 }
 
 .submenu.tabs .links a .fas {
@@ -1167,9 +1367,9 @@ noscript p {
 
 #subtitle,
 #subtitle a {
-  color: var(--accent-color-alt);
-  font-size: 32px;
-  font-style: italic;
+  color: var(--text-secondary-color);
+  font-size: 22px;
+  font-weight: 300;
   text-transform: none;
 }
 
@@ -1219,7 +1419,6 @@ body > form,
   float: left;
   padding: 0;
   text-align: center;
-  text-transform: uppercase;
 }
 
 .tabs nav ul li a {
@@ -1236,39 +1435,127 @@ body > form,
   display: none;
 }
 
+/* A hint below a field, like the help texts in Settings */
+.field-hint {
+  color: var(--text-tertiary-color);
+  font-size: var(--font-size-s);
+  font-style: italic;
+  line-height: 1.5;
+  margin-top: 5px;
+  text-align: left;
+}
+
 .no-results {
   color: var(--text-secondary-color);
   font-style: italic;
   text-align: center;
 }
 
-#standalone-sign-in .clearfix {
-  padding: 15px;
+/* Sign-in and other account pages: a centered card led by the logo */
+#error.entrance-page {
+  background: var(--background-1);
+}
+
+.entrance {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 40px 32px 32px;
+  text-align: center;
+  width: 360px;
+}
+
+.entrance .logo {
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.entrance h1 {
+  color: var(--text-color);
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.entrance > p {
+  color: var(--text-secondary-color);
+  font-size: var(--font-size-m);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.entrance > p a {
+  color: var(--accent-color-alt);
+}
+
+/* The page's one action, like Sign in on the sign-in form */
+.entrance > form button[type='submit'] {
+  background: var(--accent-background);
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--fill-text-color);
+  cursor: pointer;
+  font-size: var(--font-size-m);
+  height: 30px;
+  margin-top: 24px;
+  width: 100%;
+}
+
+#standalone-sign-in {
+  text-align: left;
+}
+
+#standalone-sign-in h1 {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+#standalone-sign-in .field {
+  margin-bottom: 16px;
 }
 
 #standalone-sign-in label {
-  font-size: 24px;
+  color: var(--text-secondary-color);
+  display: block;
+  font-size: var(--font-size-m);
   font-weight: 300;
+  margin-bottom: 6px;
 }
 
+/* Recessed into the card, like fields in the Settings sections */
 #standalone-sign-in input[type='text'],
 #standalone-sign-in input[type='password'] {
+  background: var(--input-background-2);
+  border-color: var(--main-border-1);
   float: none;
-  padding: 10px;
-  margin: 10px;
+  width: 100%;
+}
+
+#standalone-sign-in input:focus {
+  border-color: var(--control-focus-border);
+}
+
+#standalone-sign-in .controls {
+  margin: 24px 0 0;
 }
 
 #standalone-sign-in .controls .button {
-  font-size: 14px;
+  width: 100%;
 }
 
 #standalone-sign-in ul {
   list-style: none;
-  margin: 0;
+  margin: 6px 0 0;
 }
 
 #standalone-sign-in ul.errorlist {
   color: var(--danger-color);
+  font-size: var(--font-size-s);
+}
+
+#standalone-sign-in ul.errorlist.nonfield {
+  margin: 0 0 16px;
 }
 
 .controls {
@@ -1279,13 +1566,16 @@ body > form,
 .controls .button {
   background: var(--button-background-1);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-secondary-color);
+  font-size: var(--font-size-m);
   font-weight: 400;
   height: auto;
-  padding: 6px;
+  padding: 7px 12px;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
   text-align: center;
-  text-transform: uppercase;
 
   -moz-box-sizing: border-box;
   box-sizing: border-box;
@@ -1295,12 +1585,12 @@ body > form,
   width: 240px;
 }
 
-.controls .select.opened .button {
-  border-radius: 0 0 3px 3px;
+.controls button.button:hover,
+.controls a.button:hover {
+  background: var(--hover-background);
+  color: var(--text-color);
 }
 
-.controls button.button:hover,
-.controls a.button:hover,
 .controls li.active a.button,
 .controls .button.active {
   background: var(--accent-background);
@@ -1311,6 +1601,13 @@ body > form,
   width: 100px;
 }
 
+/* Primary buttons stay green on hover, rather than taking the neutral hover above */
+.controls button.button.active:hover,
+.controls a.button.active:hover {
+  background: var(--accent-background);
+  color: var(--fill-text-color);
+}
+
 .controls .button.selector:hover {
   background: var(--button-background-1);
   color: inherit;
@@ -1319,7 +1616,7 @@ body > form,
 .controls > .search-wrapper {
   border: none;
   display: inline-block;
-  height: 28px;
+  height: 30px;
   margin: 0;
   vertical-align: top;
   width: 100%;
@@ -1334,8 +1631,6 @@ body > form,
 }
 
 .controls > .search-wrapper .icon {
-  left: 6px;
-  top: 6px;
   z-index: 20;
 }
 
@@ -1343,8 +1638,7 @@ body > form,
   background: var(--input-background-1);
   border: 1px solid var(--control-border);
   color: var(--input-color-2);
-  font-size: 13px;
-  height: 28px;
+  height: 30px;
   width: 100%;
   z-index: 10;
 }
@@ -1380,45 +1674,90 @@ body > form,
   padding: 12px 0;
 }
 
+/* Team and project info: long-form text, so set for reading */
+.container .info.long-form {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 28px 32px;
+}
+
+.container .info.long-form p {
+  padding: 8px 0;
+}
+
+.container .info.long-form:empty {
+  display: none;
+}
+
+/* Without info, the message takes the card's place */
+.container .no-results.long-form {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  font-size: 16px;
+  padding: 28px 32px;
+}
+
+/* Empty tabs and lists show their message in a card, like the Info tab */
+#main .container > p.no-results {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  font-size: 16px;
+  padding: 28px 32px;
+}
+
 .container .info a {
   color: var(--accent-color-alt);
 }
 
+/* A line under a section title, explaining the section */
+.section-subtitle {
+  color: var(--text-secondary-color);
+  display: block;
+  font-size: var(--font-size-m);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0;
+  line-height: 1.4;
+  margin-top: 6px;
+  text-transform: none;
+}
+
+/* Segmented control: the active option sits raised on a recessed track */
 .toggle-button {
+  background: var(--segment-background);
+  border-radius: var(--radius-s);
+  box-sizing: border-box;
+  display: inline-flex;
   font-size: 0;
+  gap: 2px;
+  padding: 2px;
 }
 
 .toggle-button button {
   background: transparent;
-  border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border: none;
+  border-radius: var(--radius-xs);
   box-sizing: border-box;
   color: var(--toggle-color-1);
   float: none;
-  font-size: 16px;
-  font-weight: 100;
+  font-size: var(--font-size-m);
+  font-weight: 300;
+  line-height: 22px;
   padding: 4px;
-  width: 147.5px;
-}
-
-.toggle-button button:first-child {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.toggle-button button:last-child {
-  border-left: none;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+  width: 144.5px;
 }
 
 .toggle-button button:hover {
-  color: var(--text-soft-color);
+  color: var(--text-color);
 }
 
 .toggle-button button.active {
-  background: var(--button-background-1);
-  border-color: var(--control-border);
-  color: var(--text-secondary-color);
+  background: var(--segment-active-background);
+  color: var(--text-color);
   font-weight: 400;
 }

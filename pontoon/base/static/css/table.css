@@ -17,8 +17,32 @@ table.table.project-list.hidden {
   font-style: italic;
 }
 
-.table tbody tr:hover {
+/* Rows get a rounded hover background */
+.table tbody tr:hover td {
   background: var(--background-hover-1);
+}
+
+/* Draw the header line 6px above the cells' bottom, so the first row's hover
+ * background doesn't touch it. A spacer element in tbody would do the same, but
+ * makes every row shown by the filter relayout the whole table. */
+.table thead tr {
+  border-bottom: none;
+}
+
+.table thead th {
+  background: linear-gradient(var(--main-border-1), var(--main-border-1))
+    no-repeat left 0 bottom 6px / 100% 1px;
+  padding-bottom: 16px;
+}
+
+.table tbody td:first-child {
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+}
+
+.table tbody td:last-child,
+/* The request checkbox and radio cells at the end are hidden until requesting */
+.table tbody td:has(+ td:is(.check, .radio):last-child) {
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }
 
 .table th:first-child {
@@ -70,9 +94,12 @@ table.table.project-list.hidden {
 }
 
 .table th.progress button {
+  box-sizing: border-box;
   float: right;
-  margin: -3px -10px -3px 0;
-  padding: 3px 12px;
+  font-size: var(--small-button-font-size);
+  height: var(--small-button-height);
+  margin: -4px -10px -4px 0;
+  padding: var(--small-button-padding);
 }
 
 .table-sort th.unreviewed-status i {
@@ -183,7 +210,7 @@ table.table.project-list.hidden {
 .table .latest-activity .tooltip {
   display: block;
   background: var(--tooltip-background);
-  border-radius: 10px;
+  border-radius: var(--radius-m);
   bottom: 30px;
   color: var(--tooltip-color);
   left: -100px;

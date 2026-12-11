@@ -428,6 +428,7 @@ GUARDIAN_RAISE_403 = True
 PIPELINE_CSS = {
     "base": {
         "source_filenames": (
+            "css/tokens.css",
             "css/dark-theme.css",
             "css/light-theme.css",
             "css/fontawesome-all.css",
@@ -440,6 +441,7 @@ PIPELINE_CSS = {
     },
     "translate": {
         "source_filenames": (
+            "css/tokens.css",
             "translate.css",
             "css/dark-theme.css",
             "css/light-theme.css",
@@ -548,6 +550,7 @@ PIPELINE_CSS = {
             "css/contributor.css",
             "css/team_selector.css",
             "css/check-box.css",
+            "css/sidebar_menu.css",
             "css/settings.css",
         ),
         "output_filename": "css/settings.min.css",

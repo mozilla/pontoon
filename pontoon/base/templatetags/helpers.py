@@ -198,26 +198,6 @@ def date_status(value, complete):
 library.filter(format_datetime)
 
 
-@library.filter
-def format_for_inbox(date):
-    # Localize the date to the current timezone
-    date = timezone.localtime(date)
-    now = timezone.now()
-
-    if date.date() == now.date():
-        # Same day: Only show time, e.g., "13:34"
-        return date.strftime("%H:%M")
-    elif date.date() == (now - timedelta(days=1)).date():
-        # Yesterday: Yesterday and time, e.g., "Yesterday, 13:34"
-        return date.strftime("Yesterday, %H:%M")
-    elif (now - date).days < 7:
-        # Within a week: Day and time, e.g., "Monday, 13:34"
-        return date.strftime("%A, %H:%M")
-    else:
-        # Older than a week: Full date and time, e.g., "Sep 12, 13:34"
-        return date.strftime("%b %d, %H:%M")
-
-
 @register.filter
 @library.filter
 def nospam(self):
@@ -367,7 +347,5 @@ def default_if_empty(value, default=""):
 
 
 @library.filter
-def is_old_notification(notification):
-    """Return boolean indicating whether a notification is older than 7 days"""
-
-    return notification.timestamp < timezone.now() - timedelta(days=7)
+def is_older_than_week(value):
+    return value < timezone.now() - timedelta(days=7)
