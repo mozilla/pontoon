@@ -11,7 +11,7 @@ body {
 select {
   background: var(--input-background-1);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--input-color-1);
   height: 33px;
 }
@@ -91,6 +91,16 @@ textarea {
   height: 24px;
   margin-left: -1px;
   width: 975px;
+}
+
+/* Keep the admin form's own sizing, as tall as its selects */
+input[type='text'],
+input[type='password'],
+input[type='url'],
+input[type='number'],
+input[type='date'] {
+  box-sizing: content-box;
+  padding: 4px 3px 3px;
 }
 
 .half label {
@@ -206,6 +216,43 @@ form a:visited {
   box-sizing: border-box;
 }
 
+/* Arrows sit in the wider padding, clear of the locale code */
+.double-list-selector .locale.select .menu ul li .arrow {
+  right: 6px;
+}
+
+.double-list-selector .locale.select:nth-child(2) .menu ul li.left .arrow,
+.double-list-selector .locale.select:last-child .menu ul li .arrow {
+  left: 6px;
+}
+
+/* Labels centered on the Move all buttons beside them */
+.double-list-selector .locale.select label {
+  line-height: var(--small-button-height);
+}
+
+/* An action, so a small button like Move all in other item selectors */
+.double-list-selector .move-all:link,
+.double-list-selector .move-all:visited {
+  background: var(--button-background-2);
+  border-radius: var(--radius-s);
+  box-sizing: border-box;
+  color: var(--text-secondary-color);
+  font-size: var(--small-button-font-size);
+  height: var(--small-button-height);
+  line-height: 16px;
+  padding: var(--small-button-padding);
+  text-transform: none;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.double-list-selector .move-all:hover {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
+}
+
 .double-list-selector .locale.select.selected label {
   text-align: center;
 }
@@ -246,7 +293,7 @@ form .locales-pretranslate .item.select.selected {
 }
 
 .locale.select .menu ul {
-  height: 170px;
+  height: 182px; /* 5.5 items, hinting at more */
   margin-bottom: 0;
 }
 

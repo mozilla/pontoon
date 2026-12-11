@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
   const toggleBtn = document.getElementById('toggle-projects');
-  const toggleIcon = toggleBtn.querySelector('span');
   const enabledSection = document.querySelector('.enabled-projects');
   const disabledSection = document.querySelector('.disabled-projects');
 
@@ -10,10 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
     enabledSection.style.display = showingDisabled ? 'block' : 'none';
     disabledSection.style.display = showingDisabled ? 'none' : 'block';
 
-    toggleIcon.classList.toggle('fa-chevron-right', showingDisabled);
-    toggleIcon.classList.toggle('fa-chevron-left', !showingDisabled);
-
-    toggleBtn.classList.toggle('back');
+    // The chevron points toward the list the button switches to
+    toggleBtn.innerHTML = showingDisabled
+      ? 'Disabled projects <span class="fas fa-chevron-right"></span>'
+      : '<span class="fas fa-chevron-left"></span> Enabled projects';
 
     toggleBtn.dataset.showDisabled = (!showingDisabled).toString();
   });

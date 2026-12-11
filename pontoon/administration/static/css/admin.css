@@ -18,17 +18,13 @@ menu.controls #toggle-projects {
   display: none;
 }
 
-.request-toggle:before {
-  content: 'disabled projects';
+/* Match the label-to-chevron spacing of the Sync Log buttons */
+#toggle-projects .fa-chevron-right {
+  margin-left: 2px;
 }
 
-.request-toggle.back:after {
-  content: 'enabled projects';
-}
-
-.request-toggle:after,
-.request-toggle.back:before {
-  content: '';
+#toggle-projects .fa-chevron-left {
+  margin-right: 2px;
 }
 
 #recalculate-stats {
