@@ -461,6 +461,7 @@ PIPELINE_CSS = {
         "source_filenames": (
             "css/double_list_selector.css",
             "css/multiple_item_selector.css",
+            "css/heading_info.css",
             "css/admin_project.css",
         ),
         "output_filename": "css/admin_project.min.css",
@@ -533,6 +534,7 @@ PIPELINE_CSS = {
     },
     "sync_log": {
         "source_filenames": (
+            "css/heading_info.css",
             "css/table.css",
             "css/sync_log.css",
         ),

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% import 'heading.html' as Heading %}
+{% import 'widgets/menu.html' as Menu %}
 {% import 'projects/widgets/project_list.html' as ProjectList %}
 
 {% macro render_project_list(projects, project_stats) %}
@@ -30,6 +30,14 @@
       <h2 id="subtitle">Don't mess it up. Please.</h2>
     </div>
   </section>
+
+  <section id="middle" class="submenu tabs">
+    <div class="container">
+      {% call Menu.submenu() %}
+        {{ Menu.item('Projects', url('pontoon.admin'), is_active=True, count=False, icon='folder') }}
+      {% endcall %}
+    </div>
+  </section>
 {% endblock %}
 
 {% block bottom %}
@@ -53,11 +61,11 @@
           >Add new project</a
         >
         <button
-          class="button small request-toggle"
+          class="button small"
           id="toggle-projects"
           data-show-disabled="false"
         >
-          <span class="fas fa-chevron-right"></span>
+          Disabled projects <span class="fas fa-chevron-right"></span>
         </button>
       </menu>
 

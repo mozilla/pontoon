@@ -67,7 +67,7 @@ def sync_log_project(request: HttpRequest, project_slug: str):
     return render(
         request,
         "sync/log_project.html",
-        {"project_name": project.name, "sync_page": sync_page},
+        {"project": project, "sync_page": sync_page},
     )
 
 

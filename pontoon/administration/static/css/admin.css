@@ -18,17 +18,12 @@ menu.controls #toggle-projects {
   display: none;
 }
 
-.request-toggle:before {
-  content: 'disabled projects';
+#toggle-projects .fa-chevron-right {
+  margin-left: 2px;
 }
 
-.request-toggle.back:after {
-  content: 'enabled projects';
-}
-
-.request-toggle:after,
-.request-toggle.back:before {
-  content: '';
+#toggle-projects .fa-chevron-left {
+  margin-right: 2px;
 }
 
 #recalculate-stats {
