@@ -30,7 +30,7 @@
   color: var(--translation-color);
 }
 
-.translationform label > :not(:last-child)::after {
+.translationform label > bdi > :not(:last-child)::after {
   content: '·';
   color: var(--accent-color-alt);
   padding: 0 3px;

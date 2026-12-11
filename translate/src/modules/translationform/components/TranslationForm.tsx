@@ -29,26 +29,28 @@ const Label = ({
 }) => (
   // CodeMirror fields are not labelable elements, so focus them explicitly
   <label onClick={onClick}>
-    {labels.map(({ label, plural }, index) => {
-      const example = plural && getExample(label);
-      const key = label + index;
-      if (typeof example === 'number') {
-        return (
-          <Localized
-            id='translationform--label-with-example'
-            key={key}
-            vars={{ example, label }}
-            elems={{ stress: <span className='stress' /> }}
-          >
-            <span>
-              {label} (e.g. <span className='stress'>{example}</span>)
-            </span>
-          </Localized>
-        );
-      } else {
-        return <span key={key}>{label}</span>;
-      }
-    })}
+    <bdi>
+      {labels.map(({ label, plural }, index) => {
+        const example = plural && getExample(label);
+        const key = label + index;
+        if (typeof example === 'number') {
+          return (
+            <Localized
+              id='translationform--label-with-example'
+              key={key}
+              vars={{ example, label }}
+              elems={{ stress: <span className='stress' /> }}
+            >
+              <span>
+                {label} (e.g. <span className='stress'>{example}</span>)
+              </span>
+            </Localized>
+          );
+        } else {
+          return <span key={key}>{label}</span>;
+        }
+      })}
+    </bdi>
   </label>
 );
 
