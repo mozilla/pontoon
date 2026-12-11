@@ -2,26 +2,12 @@
   .upload-wrapper {
     float: right;
 
-    .button.upload {
-      .fas {
-        padding-right: 2px;
-      }
+    .button .fas {
+      padding-right: 2px;
     }
 
     .button.cancel {
       display: none;
-      background-color: transparent;
-      margin-left: 0;
-
-      .fas {
-        margin-right: 0;
-      }
-    }
-
-    .button.cancel:hover {
-      .fas {
-        color: var(--text-color);
-      }
     }
 
     .button.confirm {
@@ -65,7 +51,7 @@
       border-top: 1px solid var(--main-border-1);
 
       .text {
-        width: 340px;
+        width: 310px;
       }
 
       .actions {
@@ -120,13 +106,13 @@
             color: var(--match-color);
             font-weight: inherit;
             font-style: inherit;
-            border-radius: 3px;
+            border-radius: var(--radius-xs);
           }
 
           mark.placeable {
             background: var(--highlight-background);
             border: 1px solid var(--placeable-border);
-            border-radius: 2px;
+            border-radius: var(--radius-xs);
             color: var(--placeable-color);
             font-style: normal;
             font-weight: normal;
@@ -135,7 +121,7 @@
 
           .empty {
             border: 1px solid var(--main-border-1);
-            border-radius: 3px;
+            border-radius: var(--radius-s);
             color: var(--text-secondary-color);
             padding: 0 4px;
           }
@@ -168,19 +154,27 @@
 
         .actions {
           vertical-align: top;
-          width: 240px;
+          width: 300px; /* Cancel and the delete confirmation on one line */
 
           .button {
             background: var(--button-background-1);
+            margin-left: 5px;
 
             .fas {
               margin-right: 2px;
             }
           }
 
-          .button.edit:hover {
-            background: var(--accent-background);
-            color: var(--fill-text-color);
+          /* One width, so the pair doesn't shift when Edit or Delete swaps for Cancel and Save */
+          .button:not(.are-you-sure) {
+            width: 90px;
+          }
+
+          /* Neutral like other buttons; Save (confirm) and Delete keep their colors */
+          .button.edit:hover,
+          .button.cancel:hover {
+            background: var(--hover-background);
+            color: var(--text-color);
           }
 
           .button.save {
@@ -190,10 +184,6 @@
           .button.save:hover {
             background: var(--accent-background);
             color: var(--fill-text-color);
-          }
-
-          .button.delete {
-            margin-left: 5px;
           }
 
           .button.delete:hover {
@@ -209,18 +199,6 @@
 
           .button.cancel {
             display: none;
-            background-color: transparent;
-            margin-left: 0;
-
-            .fas {
-              margin-right: 0;
-            }
-          }
-
-          .button.cancel:hover {
-            .fas {
-              color: var(--text-color);
-            }
           }
         }
       }

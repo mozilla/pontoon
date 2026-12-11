@@ -1,15 +1,32 @@
-#info-wrapper .edit-info .fas {
-  padding-right: 5px;
+/* The whole wrapper is the card, so the controls sit inside it */
+#info-wrapper {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  padding: 28px 32px;
+  position: relative;
 }
 
+#main .container #info-wrapper .long-form {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+#info-wrapper .edit-info .fas {
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+/* Recessed into the card, like fields in the Settings sections */
 #info-wrapper .read-write-info textarea {
-  background: var(--input-background-1);
-  border: 1px solid var(--control-border);
-  border-radius: 3px;
+  background: var(--input-background-2);
+  border: 1px solid var(--main-border-1);
+  border-radius: var(--radius-s);
   color: var(--text-color);
+  font-size: 16px;
   font-weight: 300;
-  margin-bottom: 10px;
-  padding: 5px;
+  line-height: 1.6;
+  padding: 12px 16px;
   width: 100%;
 
   -moz-box-sizing: border-box;
@@ -20,21 +37,41 @@
   border-color: var(--control-focus-border);
 }
 
-#info-wrapper .read-write-info .toolbar .subtitle {
-  color: var(--text-secondary-color);
-  float: left;
-  text-transform: uppercase;
+/* Bottom right, like Use as template on sent messages */
+#info-wrapper .controls {
+  margin: 16px 0 0;
+  text-align: right;
 }
 
-#info-wrapper .controls {
-  text-align: right;
+#info-wrapper .controls .edit-info,
+#info-wrapper .controls .cancel {
+  background: var(--button-background-2);
+  border-radius: var(--radius-s);
+  color: var(--text-secondary-color);
+  font-size: var(--font-size-m);
+  padding: 7px 12px;
+}
+
+/* Without info, Edit sits on the message's line, keeping the message centered
+   like in other empty cards */
+#info-wrapper:has(.no-results:not(.hidden)):has(.read-write-info.hidden)
+  .controls {
+  margin: 0;
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+#info-wrapper .controls .edit-info:hover,
+#info-wrapper .controls .cancel:hover {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
 }
 
 #info-wrapper .controls .cancel {
   display: none;
-  color: var(--accent-color-alt);
-  margin: 9px;
-  text-transform: uppercase;
+  margin-right: 5px;
 }
 
 #info-wrapper .controls .save {

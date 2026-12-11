@@ -11,26 +11,48 @@
   margin-bottom: 40px;
 }
 
+/* Segmented control, like the theme toggle */
 #insights .controls .period-selector {
+  background: var(--segment-background);
+  border-radius: var(--radius-s);
+  display: flex;
   float: right;
   font-size: 0;
+  gap: 2px;
   margin-right: 10px;
+  padding: 2px;
 }
 
-#insights .controls .period-selector li {
-  display: inline-block;
+/* Clearfix pseudo-elements would become flex items and add gaps at the ends */
+#insights .controls .period-selector::before,
+#insights .controls .period-selector::after {
+  display: none;
 }
 
 #insights .controls .period-selector li .selector {
-  font-size: 12px;
-  text-transform: uppercase;
-  width: 32px;
+  background: transparent;
+  border-radius: var(--radius-xs);
+  color: var(--toggle-color-1);
+  font-size: var(--font-size-m);
+  font-weight: 300;
+  height: 26px; /* With the track padding, as tall as the info button */
+  line-height: 26px;
+  margin: 0;
+  padding: 0 8px;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+  width: auto;
 }
 
-#insights .controls .period-selector li .selector.active,
 #insights .controls .period-selector li .selector:hover {
-  background: var(--accent-background);
-  color: var(--fill-text-color);
+  color: var(--text-color);
+}
+
+#insights .controls .period-selector li .selector.active {
+  background: var(--segment-active-background);
+  color: var(--text-color);
+  font-weight: 400;
 }
 
 /* Active users */

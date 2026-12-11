@@ -14,25 +14,14 @@
           margin-right: 10px;
           width: 730px;
 
-          .icon {
-            font-size: 16px;
-            left: 6px;
-            top: 9px;
-          }
-
           .search-input {
-            font-weight: 400;
             color: var(--input-color-1);
-            font-size: 16px;
-            height: 32px;
           }
         }
 
         .search.button {
           background: var(--accent-background);
           color: var(--fill-text-color);
-          font-size: 16px;
-          height: 32px;
           width: 240px;
         }
       }
@@ -47,12 +36,7 @@
           vertical-align: center;
 
           .select .button {
-            font-size: 16px;
-            height: 32px;
-
-            span {
-              line-height: 20px;
-            }
+            font-size: var(--font-size-m);
           }
         }
 
@@ -71,8 +55,8 @@
             line-height: 24px;
 
             .check-box-wrapper {
-              font-size: 15px;
-              margin-left: 15px;
+              font-size: var(--font-size-m);
+              margin-left: 20px; /* Apart from the previous option's label */
               width: auto;
 
               .fas {
@@ -86,7 +70,7 @@
             flex-direction: row-reverse;
             justify-content: flex-end;
             align-items: center;
-            gap: 4px;
+            gap: 6px; /* Close to its own label, on a shared line */
           }
         }
       }
@@ -159,7 +143,7 @@
     color: var(--match-color);
     font-weight: inherit;
     font-style: inherit;
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
   }
 }
 
@@ -195,15 +179,9 @@
   font-size: 13px;
 }
 
-.utility-container.controls button.copy:hover,
-.utility-container.controls a.edit:hover,
-.utility-container.controls a.all-locales:hover {
-  background: var(--accent-background);
-}
-
 #initial-section-container {
   background-color: var(--panel-background);
-  border-radius: 6px;
+  border-radius: var(--radius-l);
   font-size: 16px;
   padding: 16px;
   margin-bottom: 20px;
@@ -223,8 +201,8 @@
   }
 
   .button:hover {
-    background: var(--accent-background);
-    color: var(--fill-text-color);
+    background: var(--button-background-highlight-2);
+    color: var(--text-color);
   }
 }
 
@@ -324,7 +302,7 @@
 
   .chip {
     background: var(--accent-background);
-    border-radius: 3px;
+    border-radius: var(--radius-xs);
     color: var(--fill-text-color);
     padding: 4px;
   }

@@ -1,27 +1,23 @@
 .project-selector .project.select .button {
   background: var(--button-background-1);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: border-box;
+  display: flex;
   font-size: 14px;
-  height: 28px;
+  height: 30px;
   margin: 0;
-  padding: 6px 12px;
+  padding: 7px 12px;
   text-align: left;
-  text-transform: uppercase;
   width: 240px;
 }
 
-.project-selector .project.select .button:before,
-.project-selector .project.select .button:after {
+.project-selector .project.select .button:before {
   display: none;
-}
-
-.project-selector .project.select.opened .button {
-  border-radius: 3px 3px 0 0;
 }
 
 .project-selector .project.select .button .selected-project {
   display: block;
+  flex: 1;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -30,7 +26,8 @@
 
 .project-selector .project.select .menu {
   background: var(--popup-background-1);
-  top: 28px;
+  border-radius: var(--radius-m);
+  top: calc(30px + var(--menu-offset));
   display: none;
   position: absolute;
   right: 0;
@@ -38,7 +35,7 @@
 }
 
 .project-selector .project.select .menu ul {
-  max-height: 214px;
+  max-height: 215px; /* 6.5 items, hinting at more */
 }
 
 .project-selector .project.select .menu li {

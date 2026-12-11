@@ -71,7 +71,7 @@ h2 {
   background-color: var(--hero-button-background);
   color: var(--hero-button-color);
   display: flex;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   width: 240px;
   height: 40px;
   justify-content: center;
@@ -320,7 +320,7 @@ body.addon-promotion-active #edit-homepage .select {
 
 #section-4 .box {
   border: 2px solid var(--main-border-1);
-  border-radius: 3px;
+  border-radius: var(--radius-m); /* Like other cards, not buttons */
   margin-left: 20px;
   padding: 10px;
   padding-top: 18px;
@@ -350,7 +350,7 @@ body.addon-promotion-active #edit-homepage .select {
 
 #section-5 img {
   border: 2px solid var(--main-border-1);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   width: 436px;
 }
 

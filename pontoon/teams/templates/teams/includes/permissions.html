@@ -34,8 +34,8 @@
   <div class="permissions-groups general clearfix">
     <h3 class="controls">
       General
-      <span class="small stress"
-        >(default team permissions for all projects)</span
+      <span class="section-subtitle"
+        >Default team permissions for all projects</span
       >
     </h3>
     <div class="selector-wrapper double-list-selector clearfix">
@@ -43,7 +43,7 @@
         ContributorSelectorList.list(
             'available',
             choices=contributors,
-            label='team contributors',
+            label='Team contributors',
             description="Click on user's email address to move it to the group pointed to by the arrow."
         )
       }}
@@ -51,7 +51,7 @@
         ContributorSelectorList.list(
             'translators',
             choices=translators,
-            label='translators',
+            label='Translators',
             description="Translators can submit and approve translations in all projects, unless overridden below."
         )
       }}
@@ -59,7 +59,7 @@
         ContributorSelectorList.list(
             'managers',
             choices=managers,
-            label='managers',
+            label='Managers',
             description="Managers can change team permissions and edit other settings like team description."
         )
       }}
@@ -90,8 +90,8 @@
 
       <h3 class="controls">
         {{ project_locale.project.name }}
-        <span class="small stress"
-          >(override team translators for this project)</span
+        <span class="section-subtitle"
+          >Override team translators for this project</span
         >
         <a
           href="#"
@@ -105,7 +105,7 @@
           ContributorSelectorList.list(
               'available',
               choices=project_locale.contributors,
-              label='team contributors',
+              label='Team contributors',
               description="Click on user's email address to move it to the group pointed to by the arrow.",
               index=project_locale.pk
           )
@@ -114,7 +114,7 @@
           ContributorSelectorList.list(
               'translators',
               choices=project_locale.translators,
-              label='translators',
+              label='Translators',
               description="Add or remove Translators to override default team translators set in the General section.",
               index=project_locale.pk
           )
@@ -131,7 +131,7 @@
     >
       <div class="button selector">
         Add custom permissions for project<span
-          class="icon fas fa-caret-up"
+          class="icon fas fa-chevron-up"
         ></span>
       </div>
       <div class="menu">

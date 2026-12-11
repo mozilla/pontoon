@@ -74,10 +74,14 @@ var Pontoon = (function (my) {
 
         $('#request-item-note').toggle(show);
 
-        const title =
-          type === 'pretranslation'
-            ? 'Request pretranslation'
-            : 'Request new projects';
+        let title = 'Request new projects';
+        if (type === 'pretranslation') {
+          title = 'Request pretranslation';
+        } else if (type === 'team') {
+          title = 'Request new team';
+        } else if ($('body').hasClass('project')) {
+          title = 'Request new language';
+        }
         $('.request-item').html(title).removeClass('confirmed').toggle(show);
       },
 

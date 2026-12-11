@@ -6,8 +6,8 @@
       background-color: var(--button-background-2);
 
       &:hover {
-        background-color: var(--accent-background);
-        color: var(--fill-text-color);
+        background-color: var(--button-background-highlight-2);
+        color: var(--text-color);
       }
     }
 
@@ -51,15 +51,6 @@
             width: max-content;
           }
         }
-
-        .selector {
-          width: 28px;
-          height: 28px;
-          padding-top: 0;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
       }
     }
 
@@ -69,10 +60,6 @@
 
     menu {
       display: flex;
-
-      .search-wrapper {
-        background-color: var(--input-background-2);
-      }
       .button-container {
         display: flex;
         margin-left: auto;
@@ -183,6 +170,18 @@
         color: var(--accent-color-alt);
       }
     }
+  }
+
+  /* Search fields on cards are recessed, like on Settings */
+  .search-wrapper,
+  .controls > .search-wrapper input {
+    background: var(--input-background-2);
+    border-color: var(--main-border-1);
+  }
+
+  .search-wrapper:focus-within,
+  .controls > .search-wrapper input:focus {
+    border-color: var(--control-focus-border);
   }
 
   .block {

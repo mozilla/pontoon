@@ -1,5 +1,5 @@
 #insights .block {
-  border-radius: 6px;
+  border-radius: var(--radius-l);
   background: var(--panel-background);
   overflow: hidden;
   padding: 30px;
@@ -7,27 +7,30 @@
 
 #insights h3 {
   color: var(--text-color);
-  font-size: 20px;
+  font-size: var(--font-size-xl);
   font-style: normal;
   font-weight: bold;
-  height: 25px;
+  height: 30px; /* As tall as the controls, so they center on the title */
   letter-spacing: normal;
-  margin-bottom: 30px;
+  line-height: 30px;
+  margin-bottom: 25px;
 }
 
 /* Tooltip */
 
+/* As tall as buttons and other header controls */
 #insights .controls .selector {
+  align-items: center;
   background: var(--button-background-2);
+  border-radius: var(--radius-s);
+  box-sizing: border-box;
   color: var(--text-secondary-color);
   cursor: pointer;
-  width: 24px;
-  height: 24px;
-  text-align: center;
-  border-radius: 3px;
+  display: flex;
+  height: 30px;
+  justify-content: center;
   margin-left: 5px;
-  padding-top: 5px;
-  box-sizing: border-box;
+  width: 30px;
 }
 
 #insights h3 .fas {
@@ -46,12 +49,12 @@
   position: absolute;
   display: none;
   margin-top: 10px;
-  padding: 10px;
+  padding: 14px 16px;
   z-index: 1;
   font-size: 14px;
   font-weight: normal;
   line-height: 1.5em;
-  border-radius: 3px;
+  border-radius: var(--radius-m);
   right: 0;
   max-width: 570px;
   box-shadow: 0 0 0 1px var(--tooltip-outline);

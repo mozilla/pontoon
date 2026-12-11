@@ -1,24 +1,18 @@
 .locale-selector .locale.select .button {
   background: var(--button-background-1);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: border-box;
   display: flex;
   font-size: 14px;
-  height: 28px;
+  height: 30px;
   margin: 0;
-  padding: 6px 12px;
+  padding: 7px 12px;
   text-align: left;
-  text-transform: uppercase;
   width: 240px;
 }
 
-.locale-selector .locale.select .button:before,
-.locale-selector .locale.select .button:after {
+.locale-selector .locale.select .button:before {
   display: none;
-}
-
-.locale-selector .locale.select.opened .button {
-  border-radius: 3px 3px 0 0;
 }
 
 .locale-selector .locale.select .button .language {
@@ -35,7 +29,8 @@
 
 .locale-selector .locale.select .menu {
   background: var(--popup-background-1);
-  top: 28px;
+  border-radius: var(--radius-m);
+  top: calc(30px + var(--menu-offset));
   display: none;
   position: absolute;
   right: 0;
@@ -43,7 +38,7 @@
 }
 
 .locale-selector .locale.select .menu ul {
-  max-height: 214px;
+  max-height: 215px; /* 6.5 items, hinting at more */
 }
 
 .locale-selector .locale.select .menu li {

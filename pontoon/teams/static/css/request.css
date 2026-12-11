@@ -84,15 +84,18 @@
   color: var(--accent-color-alt);
 }
 
+/* Sized like other buttons, spanning the list */
 .request-item {
   display: none;
   background: var(--accent-background);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--fill-text-color);
+  font-size: var(--font-size-m);
+  height: 30px;
+  line-height: 16px;
   margin-top: 15px;
-  padding: 10px;
-  text-transform: uppercase;
+  padding: 7px 12px;
   width: 100%;
 }
 
@@ -118,7 +121,7 @@
   color: var(--text-color);
   background: var(--input-background-1);
   border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   float: none;
   width: 480px;
   padding: 4px;
@@ -163,6 +166,12 @@
 .items.request .item-list .radio {
   cursor: pointer;
   display: block;
+}
+
+/* The checkbox is the row's last visible cell now, so only it gets the rounded end */
+.items.request .item-list td:has(+ td:is(.check, .radio)),
+.items.requesting-pretranslation .item-list td:has(+ td.check) {
+  border-radius: 0;
 }
 
 .item-list td.check,
