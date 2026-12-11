@@ -10,25 +10,43 @@
         font-size: 0;
         margin: 0 auto;
 
+        /* Larger than other fields: searching is what the page is for */
         > .search-wrapper {
+          border-radius: var(--radius-m);
+          box-sizing: border-box;
+          height: 48px;
           margin-right: 10px;
-          width: 730px;
+          width: 810px;
+
+          .icon {
+            font-size: 16px;
+            left: 16px;
+          }
 
           .search-input {
+            border-radius: var(--radius-m);
+            box-sizing: border-box;
             color: var(--input-color-1);
+            font-size: 16px;
+            height: 46px;
+            padding-left: 44px;
           }
         }
 
         .search.button {
           background: var(--accent-background);
+          border-radius: var(--radius-m);
+          box-sizing: border-box;
           color: var(--fill-text-color);
-          width: 240px;
+          font-size: 16px;
+          height: 48px;
+          width: 160px;
         }
       }
 
       .search-options {
         font-size: 0;
-        margin-top: 20px;
+        margin-top: 16px;
 
         #project-selector,
         #locale-selector {
