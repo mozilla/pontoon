@@ -25,7 +25,7 @@
   .check-box-wrapper {
     color: var(--text-secondary-color);
     display: table;
-    font-size: 16px;
+    font-size: var(--font-size-m); /* Labels match the 14px field text */
     font-weight: 300;
     overflow: hidden;
     text-align: right;

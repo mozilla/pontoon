@@ -1,0 +1,59 @@
+/* Design tokens shared by all pages and the translate view */
+:root {
+  /* Corner radii */
+  --radius-xs: 3px; /* Chips, counts, small badges */
+  --radius-s: 5px; /* Controls: buttons, inputs, list items */
+  --radius-m: 12px; /* Menus, popups, cards */
+  --radius-l: 16px; /* Large panels and sections */
+  --radius-pill: 999px;
+
+  /* Type scale */
+  --font-size-s: 13px;
+  --font-size-m: 14px;
+  --font-size-l: 15px;
+  --font-size-xl: 18px;
+
+  /* Small buttons, where a regular 30px one would crowd its row */
+  --small-button-font-size: var(--font-size-s);
+  --small-button-height: 24px;
+  --small-button-padding: 4px 10px;
+
+  /* Menus */
+  --menu-padding: 6px;
+  --menu-item-padding: 8px 12px;
+  --menu-offset: 6px; /* Gap between a menu and the control opening it */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-medium: 180ms;
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+  }
+}

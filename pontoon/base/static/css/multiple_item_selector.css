@@ -37,7 +37,7 @@
       }
 
       ul {
-        height: 170px;
+        height: 182px; /* 5.5 items, hinting at more */
         margin-bottom: 0;
 
         li span.code {
@@ -58,17 +58,36 @@
     text-align: left;
   }
 
+  /* Like other form labels, centered on the Move all button beside them */
   label {
+    color: var(--text-secondary-color);
     display: block;
+    line-height: var(--small-button-height);
     padding-bottom: 3px;
     text-align: left;
   }
 
-  a:link,
-  a:visited {
-    color: var(--accent-color-alt);
+  /* An action, so a small button like the others, rather than a link */
+  .move-all:link,
+  .move-all:visited {
+    background: var(--button-background-2);
+    border-radius: var(--radius-s);
+    box-sizing: border-box;
+    color: var(--text-secondary-color);
     float: right;
-    text-transform: uppercase;
+    font-size: var(--small-button-font-size);
+    height: var(--small-button-height);
+    line-height: 16px;
+    padding: var(--small-button-padding);
+    text-transform: none; /* Some forms set their links in uppercase */
+    transition:
+      background var(--duration-fast),
+      color var(--duration-fast);
+  }
+
+  .move-all:hover {
+    background: var(--button-background-highlight-2);
+    color: var(--text-color);
   }
 
   select {

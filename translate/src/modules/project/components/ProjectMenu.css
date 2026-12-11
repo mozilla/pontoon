@@ -3,7 +3,7 @@
 }
 
 .project-menu .selector {
-  border-radius: 2px;
+  border-radius: var(--radius-s);
   cursor: pointer;
   line-height: 24px;
   margin: 14px 6px;
@@ -26,25 +26,34 @@
 
 .project-menu .selector .icon {
   color: var(--accent-color);
-  padding-left: 7px;
+  font-size: 10px;
+  margin-left: 7px;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.project-menu:not(.closed) .selector .icon {
+  transform: rotate(180deg);
 }
 
 .project-menu .menu {
-  background-color: var(--popup-background-2);
-  border: 1px solid var(--main-border-1);
-  border-top: none;
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   color: var(--translation-secondary-color);
+  font-size: var(--font-size-m);
   line-height: 1.231em;
   list-style: none;
-  padding: 10px 12px;
+  padding: var(--menu-padding);
   position: absolute;
-  top: 59px;
+  top: calc(56px + var(--menu-offset));
   width: 600px;
   z-index: 20;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
 .project-menu .menu .search-wrapper {
-  margin-bottom: 10px;
+  margin-bottom: var(--menu-padding);
   position: relative;
   font-size: 13px;
 }
@@ -63,7 +72,7 @@
   padding: 4px 3px 3px 25px;
   background: var(--input-background-1);
   border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   font-weight: 300;
   height: 28px;
   position: relative;
@@ -88,15 +97,18 @@
   display: none;
 }
 
+/* Stretch the scrolling list into the gutter to keep the accent bar visible */
 .project-menu .menu ul {
+  margin: 0 calc(-1 * var(--menu-padding));
   max-height: 318px;
   overflow: auto;
+  padding: 0 var(--menu-padding);
 }
 
 .project-menu .menu .static-links {
   border-top: 1px solid var(--main-border-1);
-  margin-top: 5px;
-  padding-top: 5px;
+  margin-top: var(--menu-padding);
+  padding-top: var(--menu-padding);
 }
 
 .project-menu .menu .current a {
@@ -105,7 +117,7 @@
 
 .project-menu .menu .header {
   border-bottom: 1px solid var(--main-border-1);
-  padding: 5px 4px;
+  padding: 8px 10px;
   overflow: auto;
   font-size: 13px;
   font-weight: bold;

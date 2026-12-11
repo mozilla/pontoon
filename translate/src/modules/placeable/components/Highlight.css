@@ -1,7 +1,7 @@
 mark.placeable {
   background: var(--placeable-background);
   border: 1px solid var(--placeable-border);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   color: var(--placeable-color);
   font-style: normal;
   font-weight: normal;

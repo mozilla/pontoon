@@ -39,21 +39,24 @@ export function Machinery(): React.ReactElement<'section'> {
   return (
     <section className='machinery'>
       <div className='search-wrapper clearfix'>
+        {/* Magnifier on the left like other search fields, submitting while
+            the input differs from the query; clearing sits on the right */}
         <label htmlFor='machinery-search'>
           {input && input !== query ? (
             <button className='fas fa-search' onClick={getResults}></button>
-          ) : query ? (
-            <button
-              className='fas fa-times'
-              onClick={() => {
-                setInput('');
-                getResults();
-              }}
-            ></button>
           ) : (
             <div className='fas fa-search'></div>
           )}
         </label>
+        {query && !(input && input !== query) ? (
+          <button
+            className='clear fas fa-times'
+            onClick={() => {
+              setInput('');
+              getResults();
+            }}
+          ></button>
+        ) : null}
         <form
           onSubmit={(ev) => {
             ev.preventDefault();

@@ -19,15 +19,22 @@
       margin-top: 9px;
     }
 
-    .fa-caret-down {
-      font-size: 13px;
-      transform: translate(40%, -25%);
+    .fa-chevron-down {
+      font-size: 9px;
+      transform: translate(45%, -20%);
+      transition: transform var(--duration-medium) var(--ease-out);
     }
   }
 
+  /* Chevrons point up while their menu is open */
+  &.opened .visibility-switch .fa-chevron-down {
+    transform: translate(45%, -20%) rotate(180deg);
+  }
+
   & .menu {
-    background: var(--popup-background-2);
-    border: 1px solid var(--main-border-1);
+    background: var(--menu-background);
+    border: none;
+    border-radius: var(--radius-m);
     box-sizing: border-box;
     position: absolute;
     top: 44px;
@@ -35,7 +42,9 @@
     right: 5px;
     min-width: 300px;
     z-index: 20;
-    padding: 10px 12px;
+    padding: var(--menu-padding);
+    box-shadow: var(--menu-outline);
+    animation: menu-in var(--duration-medium) var(--ease-out);
 
     & ul {
       list-style: none;
@@ -49,13 +58,15 @@
       font-weight: 300;
       height: auto;
       margin: 5px 0;
+      padding: 6px 10px 0;
     }
 
     li {
+      border-radius: var(--radius-s);
       color: var(--translation-secondary-color);
       cursor: pointer;
       font-weight: 300;
-      padding: 2px 4px;
+      padding: 5px 10px;
       line-height: 22px;
 
       &:hover {
@@ -63,8 +74,9 @@
       }
 
       &.separator {
+        border-radius: 0;
         border-top: 1px solid var(--main-border-1);
-        margin: 5px 0;
+        margin: var(--menu-padding) 0;
         padding: 0;
         cursor: default;
 
@@ -77,7 +89,6 @@
       &.action-item {
         color: var(--translation-secondary-color);
         font-weight: 300;
-        padding: 2px 4px;
         line-height: 22px;
 
         a {
@@ -92,13 +103,14 @@
 
         &:hover {
           color: var(--translation-color);
-          background-color: var(--highlight-background);
+          background-color: var(--hover-background);
         }
       }
 
       &.check-box {
+        /* Sized like checkboxes on other pages, beside 14px labels */
         i {
-          font-size: 16px;
+          font-size: 14px;
           padding-right: 10px;
         }
 
@@ -114,7 +126,7 @@
 
         &:hover {
           color: var(--translation-color);
-          background-color: var(--highlight-background);
+          background-color: var(--hover-background);
         }
       }
     }
@@ -130,7 +142,7 @@
     background: var(--button-background-1);
     color: var(--translation-secondary-color);
     font-weight: 300;
-    border-radius: 3px;
+    border-radius: var(--radius-s);
     margin-bottom: 5px;
     margin-top: 8px;
 

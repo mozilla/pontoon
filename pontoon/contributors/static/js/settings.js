@@ -1,4 +1,52 @@
 $(function () {
+  // The sidebar menu scrolls to sections and follows the scroll position
+  const menuItems = $('#main .menu.left-column li');
+  const sections = $('#main form > section').toArray();
+  let followScroll = true;
+
+  function select(id) {
+    menuItems.each(function () {
+      $(this).toggleClass('selected', this.firstElementChild.hash === `#${id}`);
+    });
+  }
+
+  menuItems.find('a').on('click', function (e) {
+    e.preventDefault();
+    const id = this.hash.slice(1);
+    select(id);
+    history.replaceState(null, '', this.hash);
+
+    // A section near the bottom can't scroll to the top, so don't let the
+    // scroll position move the selection until this scroll is over
+    followScroll = false;
+    $(window).one('scrollend', () => (followScroll = true));
+    setTimeout(() => (followScroll = true), 1000);
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function followSections() {
+    if (!followScroll) {
+      return;
+    }
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 100) {
+        current = section;
+      }
+    }
+    select(atBottom ? sections.at(-1).id : current.id);
+  }
+
+  $(window).on('scroll', followSections);
+  if (window.location.hash) {
+    select(window.location.hash.slice(1));
+  } else {
+    followSections();
+  }
+
   $('.field .input')
     .unbind('keydown.pontoon')
     .bind('keydown.pontoon', function (e) {

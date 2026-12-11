@@ -73,14 +73,17 @@
 }
 
 #permissions-form .badge-tooltip {
-  background: var(--popup-background-2);
-  border: 1px solid var(--popup-border);
-  border-radius: 10px;
-  box-shadow: 0 0 20px -2px var(--popup-shadow);
+  /* A popup like the menus, raised above the page */
+  animation: menu-in var(--duration-medium) var(--ease-out);
+  background: var(--menu-background);
+  border-radius: var(--radius-m);
+  box-shadow:
+    var(--menu-outline),
+    0 0 20px -2px var(--popup-shadow);
   box-sizing: border-box;
   text-align: center;
   margin: auto;
-  padding: 35px;
+  padding: 32px;
   position: fixed;
   display: none;
   top: 0;
@@ -88,20 +91,21 @@
   left: 0;
   right: 0;
   width: 360px;
-  height: 560px;
+  height: fit-content;
   z-index: 100;
 
+  /* A label above the badge, like the labels above values elsewhere */
   .title {
-    color: var(--popup-secondary-color);
-    font-weight: 100;
-    font-size: 20px;
+    color: var(--text-secondary-color);
+    font-size: var(--font-size-s);
+    font-weight: 300;
     text-transform: uppercase;
   }
 
   img.badge {
     border: 2px solid var(--main-border-1);
     border-radius: 50%;
-    margin: 60px auto 20px;
+    margin: 24px auto 20px;
     width: 200px;
     height: 200px;
   }
@@ -109,38 +113,45 @@
   .badge-name {
     font-weight: bold;
     font-size: 24px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .badge-level {
-    color: var(--popup-secondary-color);
-    font-weight: 100;
-    font-size: 20px;
-    margin-bottom: 45px;
+    color: var(--text-secondary-color);
+    font-size: 16px;
+    font-weight: 300;
+    margin-bottom: 24px;
   }
 
   .notice {
-    color: var(--popup-secondary-color);
-    font-size: 16px;
-    font-weight: 100;
+    color: var(--text-secondary-color);
+    font-size: var(--font-size-m);
+    font-weight: 300;
   }
 
   .notice a {
     color: var(--popup-link-color);
   }
+
+  /* Like other buttons on a card */
   .continue {
-    background: var(--button-background-1);
+    background: var(--button-background-2);
     border: none;
-    border-radius: 3px;
+    border-radius: var(--radius-s);
     color: var(--text-secondary-color);
-    font-size: 15px;
+    cursor: pointer;
+    font-size: var(--font-size-m);
     font-weight: 400;
-    margin-top: 10px;
-    padding: 10px 20px;
-    text-transform: uppercase;
+    line-height: 16px;
+    margin-top: 20px;
+    padding: 7px 12px;
+    transition:
+      background var(--duration-fast),
+      color var(--duration-fast);
   }
 
   .continue:hover {
+    background: var(--button-background-highlight-2);
     color: var(--text-color);
   }
 }
@@ -149,17 +160,34 @@
   white-space: nowrap;
 }
 
+/* Section titles match the cards on the Insights tab */
 #permissions-form h3 {
+  font-size: var(--font-size-xl);
   padding-bottom: 30px;
 }
 
+/* Sized like other buttons on cards; red on hover, since it removes the section */
 #permissions-form h3 .remove-project {
-  bottom: 25px;
-  font-size: 13px;
+  align-items: center;
+  background: var(--button-background-2);
+  border-radius: var(--radius-s);
+  box-sizing: border-box;
+  color: var(--text-secondary-color);
+  display: inline-flex;
+  font-size: var(--font-size-m);
   font-style: normal;
+  font-weight: 400;
+  gap: 6px;
+  height: 30px;
   letter-spacing: 0;
+  line-height: 16px;
+  padding: 7px 12px;
   position: absolute;
   right: 0;
+  top: -6px;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
 }
 
 #permissions-form h3 .remove-project:hover {
@@ -168,20 +196,21 @@
 }
 
 #permissions-form h3 .remove-project .fas {
-  float: left;
-  font-size: 13px;
-  margin-top: 2px;
-  padding-right: 5px;
+  font-size: 12px;
 }
 
 #permissions-form .permissions-groups {
-  margin-bottom: 80px;
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  margin-bottom: 24px;
+  padding: 28px 24px;
+  position: relative;
 }
 
 #permissions-form .user.select {
   display: inline-block;
   vertical-align: top;
-  width: 300px;
+  width: 276px;
 }
 
 #permissions-form .user.select.translators {
@@ -194,20 +223,20 @@
 
 #permissions-form .user.select.translators,
 #permissions-form .user.select.managers {
-  margin-left: 40px;
+  margin-left: 36px;
 }
 
 #permissions-form .user.select label {
   display: block;
 }
 
+/* Like the column labels of other item selectors, aligned with the column */
 #permissions-form .user.select label,
 #permissions-form .user.select label a {
   color: var(--text-secondary-color);
-  font-size: 13px;
-  font-weight: bold;
-  text-align: center;
-  text-transform: uppercase;
+  font-size: var(--font-size-m);
+  font-weight: 300;
+  padding-bottom: 3px;
 }
 
 #permissions-form .user.select label a {
@@ -222,7 +251,9 @@
 }
 
 #permissions-form .user.select .menu {
+  background: transparent;
   border-bottom: 1px solid var(--main-border-1);
+  border-radius: 0;
   overflow: auto;
   padding: 10px 0;
 }
@@ -232,18 +263,22 @@
 }
 
 #permissions-form .search-wrapper {
-  background: var(--input-background-1);
+  background: var(--input-background-2);
+  border-color: var(--main-border-1);
+}
+
+#permissions-form .search-wrapper:focus-within {
+  border-color: var(--control-focus-border);
 }
 
 #permissions-form .user.select .menu ul {
-  height: 168px;
+  height: 182px; /* 5.5 items, hinting at more */
   margin-bottom: 0;
   white-space: normal;
 }
 
 #permissions-form .user.select .menu ul li {
   cursor: pointer;
-  line-height: 17px;
   position: relative;
   width: 100%;
 
@@ -255,11 +290,12 @@
   display: none;
 }
 
+/* Like the help texts on Settings */
 #permissions-form .user.select .intro {
-  color: var(--text-secondary-color);
-  font-size: 13px;
+  color: var(--text-tertiary-color);
+  font-size: var(--font-size-s);
   font-style: italic;
-  font-weight: 300;
+  line-height: 1.5;
   margin: 10px 0;
   text-align: center;
   white-space: normal;
@@ -275,17 +311,19 @@
 
 #permissions-form #project-selector .button {
   margin-right: 10px;
-  padding: 6px 12px;
+  padding: 7px 12px;
 }
 
 #permissions-form #project-selector .button .icon {
   float: right;
-  margin-left: 5px;
+  font-size: 10px;
+  margin: 3px 0 0 8px;
 }
 
 #permissions-form #project-selector .menu {
   background: var(--popup-background-1);
-  bottom: 28px;
+  border-radius: var(--radius-m);
+  bottom: calc(28px + var(--menu-offset));
   width: 287px;
 }
 

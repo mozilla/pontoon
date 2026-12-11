@@ -39,7 +39,7 @@
 
 .addon-promotion .get {
   background: var(--background-1);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--translation-color);
   font-weight: normal;
   margin-left: auto;

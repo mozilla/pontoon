@@ -1,3 +1,5 @@
+{% import "widgets/timestamp.html" as Timestamp %}
+
 <div id="sent">
   {% if sent_messages|length == 0 %}
     <div class="no">
@@ -37,6 +39,7 @@
               {% endwith %}
             </span>
             <span class="types">
+              {{ Timestamp.timestamp(message.sent_at) }}
               {% if message.notification %}
                 <i class="type far fa-bell" title="Sent as Notification"></i>
               {% endif %}
@@ -49,14 +52,11 @@
           <div class="body">
             <div class="value">{{ message.body|safe }}</div>
           </div>
-        </div>
-        <div class="footer">
           <a
             href="{{ url('pontoon.messaging.use_as_template', message.pk) }}"
             class="use-as-template"
             ><i class="fas fa-pencil-alt"></i>Use as template</a
           >
-          <time>{{ message.sent_at|format_for_inbox }}</time>
         </div>
       </li>
     {% endfor %}

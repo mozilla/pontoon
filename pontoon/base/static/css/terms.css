@@ -1,22 +1,23 @@
-#main .container {
-  color: var(--text-secondary-color);
-  font-size: 16px;
-  font-weight: 300;
-}
-
+/* The text sits in the long-form card used for team and project info */
 #main a:link,
 #main a:visited {
   color: var(--accent-color-alt);
 }
 
-#main p,
-#main dd {
-  margin-bottom: 40px;
-  line-height: 1.5em;
-}
-
+/* Section titles like the headings of other cards */
 #main dt {
   color: var(--text-color);
-  font-size: 28px;
-  padding-bottom: 10px;
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  margin-top: 24px;
+  padding-bottom: 4px;
+}
+
+#main dd {
+  margin: 0;
+}
+
+#main dd ul {
+  list-style: disc;
+  margin: 8px 0 0 20px;
 }

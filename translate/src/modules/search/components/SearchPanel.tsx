@@ -146,11 +146,11 @@ export function SearchPanel({
   }, [applyOptions]);
 
   return (
-    <div className='search-panel'>
+    <div className={visible ? 'search-panel opened' : 'search-panel'}>
       <div className='visibility-switch' role='button' onClick={toggleVisible}>
         <span className='fa-stack'>
           <i className='fas fa-search fa-stack-2x'></i>
-          <i className='fas fa-caret-down fa-stack-1x'></i>
+          <i className='fas fa-chevron-down fa-stack-1x'></i>
         </span>
       </div>
       {visible ? (

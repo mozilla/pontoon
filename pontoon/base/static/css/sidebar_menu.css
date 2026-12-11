@@ -1,6 +1,6 @@
 .menu.left-column {
   background: var(--panel-background);
-  border-radius: 6px;
+  border-radius: var(--radius-l);
   box-sizing: border-box;
   float: left;
   padding: 10px;
@@ -9,15 +9,47 @@
 
 .menu.left-column ul {
   max-height: none;
+  overflow: visible; /* Don't clip the accent bar in the gutter */
+}
+
+/* No transition: the link color changes instantly, so the background must too */
+.menu.left-column li {
+  border-radius: var(--radius-s);
+  position: relative;
+}
+
+/* Keep adjacent hovered and selected items apart */
+.menu.left-column li + li {
+  margin-top: 2px;
+}
+
+/* Equal space above and below, overriding the gap between items */
+.menu.left-column li.horizontal-separator {
+  margin: 6px 0;
+}
+
+.menu.left-column li.hover {
+  background: var(--hover-background);
 }
 
 .menu.left-column li.selected {
   background: var(--highlight-background);
-  border-radius: 6px;
 }
 
 .menu.left-column li.selected a {
   color: var(--text-color);
+}
+
+/* Accent bar in the gutter, like popup menus and tabs */
+.menu.left-column li.selected::before {
+  background: var(--accent-color-alt);
+  border-radius: var(--radius-pill);
+  bottom: 8px;
+  content: '';
+  left: -6px;
+  position: absolute;
+  top: 8px;
+  width: 3px;
 }
 
 .menu.left-column li {
@@ -26,8 +58,8 @@
 
 .menu.left-column li a {
   display: block;
-  font-size: 16px;
-  padding: 10px;
+  font-size: var(--font-size-l);
+  padding: 9px 12px;
 }
 
 .menu.left-column .count {
@@ -35,13 +67,12 @@
   float: right;
 }
 
+.menu.left-column li.hover .count,
 .menu.left-column li.selected .count {
   background: var(--count-background-highlight);
-  float: right;
 }
 
 .menu.right-column {
-  background: var(--panel-background);
   float: right;
   width: 640px;
 }
@@ -54,8 +85,25 @@
   display: block;
 }
 
-.menu.right-column li.hover {
-  background: var(--highlight-background);
+/* List items are separate cards */
+.menu.right-column li.notification-item {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: background var(--duration-fast);
+}
+
+.menu.right-column li.notification-item.hover {
+  background: var(--card-hover-background);
+}
+
+.menu.right-column li.horizontal-separator {
+  display: none;
+}
+
+.menu.right-column li > .item-content {
+  padding: 16px 20px;
 }
 
 .menu.right-column li.no .title {

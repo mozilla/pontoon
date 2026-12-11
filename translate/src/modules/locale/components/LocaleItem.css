@@ -4,13 +4,27 @@
   font-weight: 300;
   justify-content: space-between;
   align-items: center;
+  border-radius: var(--radius-s);
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 5px 10px;
   line-height: 18px;
+  position: relative;
 }
 
 .locale-menu-dropdown li:hover {
-  background-color: var(--highlight-background);
+  background-color: var(--hover-background);
+}
+
+/* Accent bar in the menu gutter, as in the rest of the app */
+.locale-menu-dropdown li:hover::before {
+  background: var(--accent-color-alt);
+  border-radius: var(--radius-pill);
+  bottom: 6px;
+  content: '';
+  left: -4px;
+  position: absolute;
+  top: 6px;
+  width: 3px;
 }
 
 .locale-menu-dropdown .locale-name {

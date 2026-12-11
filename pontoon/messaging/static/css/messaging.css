@@ -18,9 +18,6 @@
     margin: 40px 0 20px;
 
     .button {
-      font-size: 15px;
-      padding: 10px 20px;
-
       .fa-chevron-left {
         margin-right: 5px;
       }
@@ -87,7 +84,7 @@
 
     form {
       background: var(--panel-background);
-      border-radius: 6px;
+      border-radius: var(--radius-l);
     }
 
     li:hover {
@@ -97,11 +94,13 @@
     .errors {
       visibility: hidden;
 
+      /* Like the errors in Settings */
       p {
         color: var(--danger-color);
-        font-size: 13px;
+        font-size: var(--font-size-s);
+        font-style: italic;
+        line-height: 1.5;
         padding-top: 5px;
-        text-transform: uppercase;
       }
     }
 
@@ -112,18 +111,27 @@
         display: none;
         padding-left: 20px;
 
+        /* Like the hints below fields */
         .help {
-          padding: 5px 0 0 30px;
+          color: var(--text-tertiary-color);
+          font-size: var(--font-size-s);
           font-style: italic;
+          line-height: 1.5;
+          padding: 5px 0 0 27.5px; /* Under the label: the fixed-width icon (17.5px) and the 10px gap */
         }
       }
 
+      /* The icon follows the label in the markup; centered on the label */
       .check-box-wrapper {
+        align-items: center;
+        display: flex;
+        flex-direction: row-reverse;
+        gap: 10px;
+        justify-content: flex-end;
         text-align: left;
 
         .fas {
-          margin: 2px 10px 0 0;
-          float: left;
+          margin: 0;
         }
       }
     }
@@ -136,16 +144,14 @@
           padding-bottom: 20px;
 
           .check-box-wrapper {
-            color: var(--accent-color-alt);
-            font-size: 26px;
-            font-weight: 300;
-            font-style: italic;
-            letter-spacing: -1px;
+            color: var(--text-color);
+            font-size: 16px; /* Below section titles, above field labels */
+            font-weight: bold;
             width: 100%;
 
+            /* The same size as every other checkbox, aligning the titles with the labels */
             .fas {
-              font-size: 16px;
-              padding-top: 7px;
+              font-size: 14px;
             }
           }
         }
@@ -154,7 +160,7 @@
 
     .field {
       color: var(--text-secondary-color);
-      font-size: 16px;
+      font-size: var(--font-size-m);
       margin-bottom: 10px;
       text-align: left;
     }
@@ -181,28 +187,21 @@
     textarea {
       background: var(--input-background-2);
       float: none;
-      font-size: 16px;
-      padding: 4px;
       width: 100%;
       box-sizing: border-box;
     }
 
+    /* Same text and inset as the Subject field above */
     textarea {
+      font-size: var(--font-size-m);
       height: 300px;
+      padding: 6px 8px;
     }
 
     input#id_send_to_myself,
     textarea#id_recipient_ids,
     textarea#id_body {
       display: none;
-    }
-
-    .message-content .subtitle {
-      color: var(--text-secondary-color);
-      float: right;
-      font-size: 13px;
-      padding-top: 5px;
-      text-transform: uppercase;
     }
 
     .multi-selector .menu {
@@ -244,7 +243,7 @@
 
     > section {
       background: var(--panel-background);
-      border-radius: 6px;
+      border-radius: var(--radius-l);
       margin-bottom: 40px;
     }
 
@@ -313,9 +312,9 @@
 
       .message {
         background: var(--panel-background);
-        border-radius: 6px;
+        border-radius: var(--radius-l);
         color: var(--text-soft-color);
-        margin-bottom: 60px;
+        margin-bottom: 12px;
         padding: 20px;
         position: relative;
         transition: background-color 2s ease-in;
@@ -349,8 +348,15 @@
 
               i {
                 color: var(--accent-color);
-                font-size: 18px;
+                font-size: 16px;
                 margin-left: 5px;
+              }
+
+              time.timestamp {
+                color: var(--accent-color-alt);
+                display: inline;
+                float: none;
+                margin: 0 6px 0 0;
               }
             }
           }
@@ -366,30 +372,30 @@
           }
         }
 
-        .footer {
-          position: absolute;
-          bottom: -25px;
-          left: 5px;
-          right: 5px;
+        /* A button in the card's bottom right corner */
+        .use-as-template {
+          background: var(--button-background-2);
+          border-radius: var(--radius-s);
+          color: var(--text-secondary-color);
+          display: table;
+          font-size: var(--font-size-m);
+          font-weight: 400;
+          line-height: 16px;
+          margin: 16px 0 0 auto;
+          padding: 7px 12px;
+          transition:
+            background var(--duration-fast),
+            color var(--duration-fast);
 
-          .use-as-template {
-            color: inherit;
-            float: left;
-            text-transform: uppercase;
-
-            .fas {
-              color: var(--accent-color);
-              margin-right: 5px;
-            }
+          .fas {
+            color: var(--accent-color);
+            margin-right: 6px;
           }
+        }
 
-          .use-as-template:hover {
-            color: var(--text-color);
-          }
-
-          time {
-            float: right;
-          }
+        .use-as-template:hover {
+          background: var(--button-background-highlight-2);
+          color: var(--text-color);
         }
       }
 

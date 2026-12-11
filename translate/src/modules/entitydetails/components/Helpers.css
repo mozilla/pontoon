@@ -27,7 +27,6 @@
 .react-tabs__tab {
   background: var(--translation-bar-background);
   border-bottom: 1px solid var(--main-border-1);
-  border-right: 1px solid var(--main-border-1);
   box-sizing: border-box;
   color: var(--translation-soft-color);
   cursor: pointer;
@@ -37,16 +36,26 @@
   line-height: 18px;
   list-style: none;
   padding: 12px 5px 13px;
+  position: relative;
   text-align: center;
+  transition: color var(--duration-fast);
 }
 
-.react-tabs__tab:last-child {
-  border-right: none;
-}
-
+.react-tabs__tab:hover,
 .react-tabs__tab--selected {
-  background: inherit;
-  border-bottom: none;
+  color: var(--translation-color);
+}
+
+/* Underline the active tab */
+.react-tabs__tab--selected::after {
+  background: var(--accent-color-alt);
+  border-radius: var(--radius-pill);
+  bottom: -1px;
+  content: '';
+  height: 3px;
+  left: 20%;
+  position: absolute;
+  right: 20%;
 }
 
 .react-tabs__tab-panel {
@@ -62,15 +71,11 @@
 /* Other tools styles */
 .react-tabs span.count {
   background: var(--count-background-tab);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   color: var(--translation-soft-color);
   font-weight: 300;
   margin-left: 3px;
   padding: 0 5px;
-}
-
-.react-tabs .react-tabs__tab--selected span.count {
-  background: var(--translation-background-2);
 }
 
 .react-tabs span.count .preferred,

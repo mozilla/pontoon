@@ -71,7 +71,7 @@ export function AIRefine({
             <Localized id='machinery-AIRefine--dropdown-title'>
               <span className='dropdown-title'>AI</span>
             </Localized>
-            <i className='fas fa-caret-down'></i>
+            <i className='fas fa-chevron-down'></i>
           </button>
         </span>
       </Localized>

@@ -1,12 +1,14 @@
 .double-list-selector .select .menu ul li .arrow {
+  align-items: center;
+  bottom: 0;
   display: none;
   position: absolute;
-  top: 4px;
-  right: 2px;
+  right: 12px;
+  top: 0;
 }
 
 .double-list-selector .select .menu ul li.hover .arrow {
-  display: inline-block;
+  display: flex;
 }
 
 .double-list-selector .select:first-child .menu ul li .arrow:after,
@@ -21,5 +23,5 @@
 
 .double-list-selector .select:nth-child(2) .menu ul li.left .arrow,
 .double-list-selector .select:last-child .menu ul li .arrow {
-  left: 2px;
+  left: 12px;
 }

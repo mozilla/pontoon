@@ -60,14 +60,15 @@
 .log-list .sync-now .button {
   background: var(--button-background-1);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-secondary-color);
   height: auto;
 }
 
+/* Neutral like other buttons; green stays for confirming actions like Save */
 .log-list .sync-now .button:hover {
-  background: var(--accent-background);
-  color: var(--fill-text-color);
+  background: var(--hover-background);
+  color: var(--text-color);
   cursor: pointer;
 }
 

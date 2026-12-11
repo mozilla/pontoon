@@ -5,7 +5,7 @@
 .user-signin button {
   background: transparent;
   border: 1.5px solid var(--accent-border);
-  border-radius: 2px;
+  border-radius: var(--radius-s);
   color: var(--translation-color);
   font-size: 14px;
   font-weight: 300;

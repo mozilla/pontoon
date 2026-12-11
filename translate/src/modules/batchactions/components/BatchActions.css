@@ -86,13 +86,20 @@
 }
 
 .batch-actions .actions-panel button {
-  background: var(--accent-background);
+  background: var(--button-background-1);
   border: none;
-  border-radius: 3px;
-  color: var(--fill-text-color);
+  border-radius: var(--radius-s);
+  color: var(--translation-color);
+  font-size: var(--font-size-m);
   font-weight: 600;
-  padding: 15px 5px;
+  padding: 14px 5px;
   position: relative;
+  transition: background var(--duration-fast);
+}
+
+/* The panel already uses the hover color, so hovered buttons go darker */
+.batch-actions .actions-panel button:hover {
+  background: var(--button-background-highlight-2);
 }
 
 .batch-actions .actions-panel button.approve-all {
@@ -100,20 +107,21 @@
 }
 
 .batch-actions .actions-panel button .fas {
+  color: var(--accent-color-alt);
   position: absolute;
-  right: 10px;
+  right: 12px;
   top: 12px;
-  opacity: 0.5;
 }
 
-.batch-actions .actions-panel button.reject-all {
-  background: var(--danger-background);
+.batch-actions .actions-panel button.reject-all,
+.batch-actions .actions-panel button.reject-all .fas {
+  color: var(--danger-color);
 }
 
 .batch-actions .actions-panel input {
   background: var(--input-background-1);
   border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: border-box;
   color: var(--translation-color);
   float: none;
@@ -151,7 +159,7 @@
   text-align: center;
   text-align-last: center;
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   appearance: none;
   -webkit-appearance: none;
   color: var(--translation-color);
@@ -169,8 +177,12 @@
   gap: 10px;
 }
 
+#copy-locale-form .locale-menu button:hover {
+  background-color: var(--button-background-highlight-2);
+}
+
 #copy-locale-form .locale-menu button.is-open {
-  border-radius: 0 0 3px 3px;
+  border-radius: var(--radius-s);
 }
 
 .batch-actions .actions-panel .locale-menu-search input {

@@ -24,6 +24,12 @@
 
     <link
       rel="stylesheet"
+      href="{% static 'css/tokens.css' %}"
+      title=""
+      type="text/css"
+    />
+    <link
+      rel="stylesheet"
       href="{% static 'css/fontawesome-all.css' %}"
       title=""
       type="text/css"
@@ -202,7 +208,7 @@
                     {% else %}
                       <li id="sign-in">
                         <form
-                          action="{{ provider_login_url }}?next={{ request.get_full_path|urlencode }}"
+                          action="{% provider_login_url settings.AUTHENTICATION_METHOD next=request.get_full_path %}"
                           method="post"
                         >
                           {% csrf_token %}
@@ -220,10 +226,19 @@
       </div>
     </header>
 
-    <section id="error">
+    <section id="error" class="entrance-page">
       <div class="inner">
-        {% block content %}
-        {% endblock %}
+        <div class="entrance">
+          <img
+            class="logo"
+            src="{% static 'img/logo.svg' %}"
+            alt=""
+            width="52"
+            height="64"
+          />
+          {% block content %}
+          {% endblock %}
+        </div>
       </div>
     </section>
 
@@ -243,6 +258,11 @@
       type="text/javascript"
       charset="utf-8"
       src="{% static 'js/main.js' %}"
+    ></script>
+    <script
+      type="text/javascript"
+      charset="utf-8"
+      src="{% static 'js/theme-switcher.js' %}"
     ></script>
   </body>
 </html>

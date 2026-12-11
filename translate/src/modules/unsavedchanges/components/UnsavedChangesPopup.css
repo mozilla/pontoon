@@ -43,7 +43,7 @@
 .unsaved-changes .anyway {
   background: var(--danger-background);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   bottom: 10px;
   color: var(--fill-text-color);
   font-weight: 600;

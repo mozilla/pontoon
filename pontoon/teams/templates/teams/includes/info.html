@@ -1,17 +1,9 @@
 <div id="info-wrapper">
-  {% if request.user.has_perm('base.can_manage_locale', locale) %}
-    <div class="controls">
-      <a class="edit-info button" href="#"
-        ><span class="fas fa-pencil-alt"></span>Edit</a
-      >
-      <a href="#" class="cancel">Cancel</a>
-      <button class="button active save">Save</button>
-    </div>
-  {% endif %}
-
   <div class="read-only-info">
-    <div class="info">{{ locale.team_description|safe }}</div>
-    <p class="no-results {% if locale.team_description %}hidden{% endif %}">
+    <div class="info long-form">{{ locale.team_description|safe }}</div>
+    <p
+      class="no-results long-form {% if locale.team_description %}hidden{% endif %}"
+    >
       No team info available.
     </p>
   </div>
@@ -21,13 +13,19 @@
       class="read-write-info hidden"
       data-url="{{ url('pontoon.teams.ajax.update-info', locale.code) }}"
     >
-      <textarea rows="10" />
+      <textarea rows="10"></textarea>
 
-      <div class="toolbar clearfix">
-        <div class="subtitle">
-          <p>Supports html</p>
-        </div>
-      </div>
+      <p class="field-hint">Supports HTML</p>
+    </div>
+  {% endif %}
+
+  {% if request.user.has_perm('base.can_manage_locale', locale) %}
+    <div class="controls">
+      <a class="edit-info button" href="#"
+        ><span class="fas fa-pencil-alt"></span>Edit</a
+      >
+      <a href="#" class="cancel button">Cancel</a>
+      <button class="button active save">Save</button>
     </div>
   {% endif %}
 </div>

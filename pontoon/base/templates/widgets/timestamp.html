@@ -1,0 +1,16 @@
+{% macro timestamp(value) %}
+  {# Relative time for the past week, the date after that #}
+  {% set exact_time = value|format_datetime() %}
+  {% if value|is_older_than_week %}
+    <time class="timestamp" datetime="{{ value }}" title="{{ exact_time }}">
+      {{ value|format_datetime("date") }}
+    </time>
+  {% else %}
+    <time
+      class="timestamp timeago"
+      datetime="{{ value }}"
+      title="{{ exact_time }}"
+      >{{ value|naturaltime }}</time
+    >
+  {% endif %}
+{% endmacro %}

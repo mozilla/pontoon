@@ -9,6 +9,19 @@
   --fill-text-color: #272a2f;
   --moz-logo: url(../img/moz-logo-light.svg);
 
+  /* Surfaces */
+  --header-background: #1f2226;
+  --header-border: transparent;
+  --menu-background: #333941;
+  --hover-background: #3f4752;
+  --menu-outline: 0 0 0 1px #464e59;
+  --card-background: #333941;
+  --card-hover-background: #3a414b;
+  --segment-background: #272a2f;
+  /* Track on the page background, inset like the track on a card */
+  --segment-page-background: #1f2226;
+  --segment-active-background: #3f4752;
+
   /* Text */
   --text-color: #ffffff;
   --text-soft-color: #cccccc;
@@ -45,7 +58,7 @@
   --input-color-1: #aaaaaa;
   --input-color-2: #ffffff;
   --sync-error-message-color: #ffffff;
-  --toggle-color-1: #666666;
+  --toggle-color-1: #999999;
   --toggle-color-2: #333941;
   --icon-background-1: #3f4752;
   --avatar-border: #4d5967;

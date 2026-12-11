@@ -10,7 +10,7 @@
 .download-selector .selector .fas {
   float: right;
   background: var(--button-background-2);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: border-box;
   color: var(--text-secondary-color);
   font-size: 16px;
@@ -26,23 +26,24 @@
 
 .download-selector.opened .selector .fas {
   background: var(--button-background-highlight-2);
-  border-radius: 3px 3px 0 0;
 }
 
 .download-selector.opened .menu {
+  border-radius: var(--radius-m);
   display: block;
-  top: 32px;
+  top: calc(32px + var(--menu-offset));
   right: 0;
   bottom: auto;
-  width: 220px;
+  white-space: nowrap;
+  width: auto;
 }
 
+/* The link fills the item, so the whole row is clickable */
 .download-selector.opened .menu li {
-  padding-bottom: 0;
-  padding-top: 0;
+  padding: 0;
 }
 
 .download-selector.opened .menu li a {
   display: block;
-  line-height: 22px;
+  padding: var(--menu-item-padding);
 }

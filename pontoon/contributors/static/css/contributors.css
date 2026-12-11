@@ -23,10 +23,65 @@ body.top-contributors #heading .legend li .status.fas {
   text-align: right;
 }
 
+/* The period selector is a segmented control, styled like the Settings toggles */
+.submenu.period-selector {
+  text-align: right;
+}
+
+.submenu.period-selector .links {
+  background: var(--segment-page-background);
+  border-radius: var(--radius-s);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.submenu.period-selector .links li {
+  margin: 0;
+}
+
+.submenu.period-selector .links a.button:link,
+.submenu.period-selector .links a.button:visited {
+  background: transparent;
+  border-radius: var(--radius-xs);
+  box-sizing: border-box;
+  color: var(--toggle-color-1);
+  font-size: var(--font-size-m);
+  font-weight: 300;
+  height: 30px;
+  line-height: 22px;
+  padding: 4px 14px;
+}
+
+.submenu.period-selector .links a.button:hover {
+  background: transparent;
+  color: var(--text-color);
+}
+
+.submenu.period-selector .links li.active a.button {
+  background: var(--segment-active-background);
+  color: var(--text-color);
+  font-weight: 400;
+}
+
+/* Section titles match the cards on the Insights tab */
+table.contributor-list th:first-child {
+  color: var(--text-color);
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  padding: 16px 10px 12px;
+  text-transform: none;
+}
+
+/* Keep the cell a table cell, so the row hover is one rounded box */
+table.contributor-list td.contributor {
+  display: table-cell;
+}
+
 .contributor {
   display: inline-block;
   position: relative;
-  width: 670px;
+  width: 628px;
 }
 
 .contributor img {

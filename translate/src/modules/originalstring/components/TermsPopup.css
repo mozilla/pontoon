@@ -1,10 +1,13 @@
 .terms-popup {
-  background-color: var(--popup-background-2);
-  border: 1px solid var(--popup-border);
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   font-style: normal;
   max-width: 500px;
   position: absolute;
   z-index: 20;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
 .terms-popup .terms-list .term:not(.cannot-copy):hover {
