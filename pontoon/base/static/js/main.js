@@ -326,6 +326,11 @@ $(function () {
         return false;
       }
 
+      if ($(this).is('.horizontal-separator')) {
+        $('.menu li.hover').removeClass('hover');
+        return;
+      }
+
       $('.menu li.hover').removeClass('hover');
       $(this).toggleClass('hover');
     })

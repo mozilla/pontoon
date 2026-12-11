@@ -16,6 +16,18 @@ html {
   --fill-text-color: #2a2a2a;
   --moz-logo: url(../img/moz-logo.svg);
 
+  /* Surfaces */
+  --header-background: #ffffff;
+  --header-border: #e3e3e3;
+  --menu-background: #ffffff;
+  --hover-background: #efefef;
+  --menu-outline: 0 0 0 1px rgb(0 0 0 / 0.13), 0 8px 24px rgb(0 0 0 / 0.12);
+  --card-background: #ffffff;
+  --card-hover-background: #fbfbfb;
+  --segment-background: #ececec;
+  --segment-page-background: #ececec;
+  --segment-active-background: #ffffff;
+
   /* Text */
   --text-color: #2a2a2a;
   --text-soft-color: #555555;
@@ -161,7 +173,7 @@ html {
   --translation-border: #bbbbbb;
   --translation-border-2: #e8e8e8;
   --translation-control-border: #8c8c8c;
-  --translation-input-border: #8c8c8c;
+  --translation-input-border: #dddddd;
   --translation-color: #2a2a2a;
   --translation-soft-color: #555555;
   --translation-secondary-color: #686868;
