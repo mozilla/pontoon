@@ -1,0 +1,20 @@
+{% extends "allauth/layouts/base.html" %}
+{% load socialaccount %}
+
+{% comment %}
+  Only the provider set in AUTHENTICATION_METHOD signs users in, so offer just
+  that one instead of allauth's list of every configured provider.
+{% endcomment %}
+
+{% block content %}
+  {% get_providers as providers %}
+  {% for provider in providers %}
+    {% if provider.id == settings.AUTHENTICATION_METHOD %}
+      <h1>Sign in to Pontoon</h1>
+      <form action="{% provider_login_url provider %}" method="post">
+        {% csrf_token %}
+        <button type="submit">Sign in with {{ provider.name }}</button>
+      </form>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

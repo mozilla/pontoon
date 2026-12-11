@@ -1,24 +1,11 @@
 {% extends "allauth/layouts/base.html" %}
-{% load static %}
 
 {% block title %}Account Disabled{% endblock %}
 
-{% block class %}standalone{% endblock %}
-
 {% block content %}
-  <section id="main">
-    <section>
-      <div class="container">
-        <h1>Your account is disabled</h1>
-        <p class="main-text">
-          If you believe this is a mistake or need further assistance, please
-          <a href="mailto:{{ settings.CONTACT_EMAIL }}">get in touch</a>.
-        </p>
-      </div>
-    </section>
-  </section>
-{% endblock %}
-
-{% block extend_css %}
-  <link rel="stylesheet" href="{% static 'css/standalone.css' %}" />
+  <h1>Your account is disabled</h1>
+  <p>
+    If you believe this is a mistake or need further assistance, please
+    <a href="mailto:{{ settings.CONTACT_EMAIL }}">get in touch</a>.
+  </p>
 {% endblock %}
