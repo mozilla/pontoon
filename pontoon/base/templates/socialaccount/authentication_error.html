@@ -2,16 +2,13 @@
 {% load socialaccount %}
 
 {% block content %}
-  <h1 id="title">Sign In Failure</h1>
-  <h2 id="subtitle">An error occurred while attempting to sign in.</h2>
-  <div id="action">
-    <form
-      action="{{ provider_login_url }}?next={{ request.get_full_path|urlencode }}"
-      method="post"
-    >
-      {% csrf_token %}
-      <i class="fas fa-sign-in-alt fa-fw"></i>
-      <button type="submit">Try again</button>
-    </form>
-  </div>
+  <h1>Sign In Failure</h1>
+  <p>An error occurred while attempting to sign in.</p>
+  <form
+    action="{% provider_login_url settings.AUTHENTICATION_METHOD %}"
+    method="post"
+  >
+    {% csrf_token %}
+    <button type="submit">Try again</button>
+  </form>
 {% endblock %}
