@@ -1,0 +1,115 @@
+{% macro checkbox(field, label=None, title=None) %}
+  <label
+    class="admin-check-box"
+    for="{{ field.auto_id }}"
+    {% if title %}title="{{ title|trim }}"{% endif %}
+  >
+    {{ field }}
+    <span>{{ label or field.label }}</span>
+    <i class="fas fa-fw"></i>
+  </label>
+{% endmacro %}
+
+{% macro _current(field) -%}
+  {%- if field.value() is none -%}
+    {{ '' }}
+  {%- else -%}
+    {{ field.value()|string|lower }}
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro _input(field, value, form=None) %}
+  <input
+    type="hidden"
+    id="{{ field.auto_id }}"
+    name="{{ field.html_name }}"
+    value="{{ value }}"
+    {% if form %}form="{{ form }}"{% endif %}
+  />
+{% endmacro %}
+
+{% macro toggle(field, choices=None, form=None, with_input=True) %}
+  {% set current = _current(field) %}
+  <span class="toggle-button admin-toggle" data-input="{{ field.auto_id }}">
+    {% for value, text in choices or field.field.choices %}
+      <button
+        type="button"
+        value="{{ value|string|lower }}"
+        class="{% if current == value|string|lower %}active{% endif %}"
+      >
+        {{ text }}
+      </button>
+    {% endfor %}
+  </span>
+  {% if with_input %}{{ _input(field, current, form) }}{% endif %}
+{% endmacro %}
+
+{% macro switch(field, values=('true', 'false'), labels=('Enabled', 'Disabled'), form=None, with_input=True) %}
+  {% set current = _current(field) %}
+  <button
+    type="button"
+    class="admin-switch{% if current == values[0] %}{{ ' enabled' }}{% endif %}"
+    data-input="{{ field.auto_id }}"
+    data-on="{{ values[0] }}"
+    data-off="{{ values[1] }}"
+  >
+    <i class="fas"></i>
+    <span class="on">{{ labels[0] }}</span>
+    <span class="off">{{ labels[1] }}</span>
+  </button>
+  {% if with_input %}{{ _input(field, current, form) }}{% endif %}
+{% endmacro %}
+
+{% macro dropdown(field, empty_label='None', search=False) %}
+  {% set current = _current(field) %}
+  {% set ns = namespace(label=empty_label) %}
+  {% for value, text in field.field.choices if value|string|lower == current and current != '' %}
+    {% set ns.label = text %}
+  {% endfor %}
+  <div class="admin-select select" data-input="{{ field.auto_id }}">
+    <button type="button" class="button selector">
+      <span class="label">{{ ns.label }}</span>
+      <i class="fas fa-chevron-down"></i>
+    </button>
+    <div class="menu">
+      {% if search %}
+        <div class="search-wrapper clearfix">
+          <div class="icon fas fa-search"></div>
+          <input type="search" autocomplete="off" />
+        </div>
+      {% endif %}
+      <ul>
+        {% for value, text in field.field.choices %}
+          {% set value = value|string|lower %}
+          <li
+            data-value="{{ value }}"
+            class="{% if value == current %}selected{% endif %}"
+          >
+            {{ text if value else empty_label }}
+          </li>
+        {% endfor %}
+        {% if search %}<li class="no-match">No results</li>{% endif %}
+      </ul>
+    </div>
+    {{ _input(field, current) }}
+  </div>
+{% endmacro %}
+
+{% macro stars(field, form=None, with_input=True) %}
+  {% set current = _current(field) %}
+  <span
+    class="admin-stars"
+    data-input="{{ field.auto_id }}"
+    {% if not field.field.required %}data-clearable{% endif %}
+  >
+    {% for value, text in field.field.choices if value|string %}
+      <button
+        type="button"
+        value="{{ value }}"
+        title="{{ text }}"
+        class="fas fa-star{% if current and value <= current|int %}{{ ' active' }}{% endif %}"
+      ></button>
+    {% endfor %}
+  </span>
+  {% if with_input %}{{ _input(field, current, form) }}{% endif %}
+{% endmacro %}

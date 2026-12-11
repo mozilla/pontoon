@@ -1,9 +1,10 @@
 {% import 'widgets/multiple_item_selector.html' as multiple_item_selector %}
+{% import 'admin_widgets.html' as Widgets %}
 
 {% macro render(title, type, formset, project) %}
   <h4>
     <span>{{ title }}</span>
-    <a href="#" class="add-inline" data-type="{{ type }}">Add more</a>
+    <a href="#" class="add-inline button" data-type="{{ type }}">Add tag</a>
   </h4>
 
   {{ formset.management_form }}
@@ -17,7 +18,7 @@
 
         {{ form.name }}
         {{ form.slug }}
-        {{ form.priority }}
+        {{ Widgets.stars(form.priority) }}
 
         <button
           class="button manage-resources"
@@ -60,7 +61,7 @@
 
       {{ formset.empty_form.name }}
       {{ formset.empty_form.slug }}
-      {{ formset.empty_form.priority }}
+      {{ Widgets.stars(formset.empty_form.priority) }}
 
       <button class="button manage-resources" disabled>Manage resources</button>
 

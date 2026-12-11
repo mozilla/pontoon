@@ -7,7 +7,6 @@ from pontoon.base.models import ProjectLocale
 from pontoon.test.factories import (
     LocaleFactory,
     ProjectFactory,
-    ResourceFactory,
 )
 
 
@@ -110,38 +109,12 @@ def test_manage_project_new_with_invalid_repository(client_superuser, locale_a):
 
     response = client_superuser.post(url, form_data)
     assert response.status_code == 200
-    assert b". Error." in response.content
+    assert b"Project not saved." in response.content
 
     form_data["repositories-0-url"] = ""
     response = client_superuser.post(url, form_data)
     assert response.status_code == 200
     assert b"This field is required." in response.content
-
-
-@pytest.mark.django_db
-def test_manage_project_translate_link_excludes_obsolete_resources(client_superuser):
-    """Test that Translate link is only shown when non-obsolete resources exist."""
-    locale_kl = LocaleFactory.create(code="tlh", name="Klingon")
-    project = ProjectFactory.create(locales=[locale_kl])
-
-    url = reverse("pontoon.admin.project", args=(project.slug,))
-    translate_url = reverse(
-        "pontoon.localizations.localization", args=(locale_kl.code, project.slug)
-    )
-
-    # add obsolete resource
-    ResourceFactory.create(project=project, obsolete=True)
-
-    response = client_superuser.get(url)
-    assert response.status_code == 200
-    assert translate_url.encode() not in response.content
-
-    # add non-obsolete resource
-    ResourceFactory.create(project=project, obsolete=False)
-
-    response = client_superuser.get(url)
-    assert response.status_code == 200
-    assert translate_url.encode() in response.content
 
 
 @pytest.mark.django_db
@@ -178,7 +151,7 @@ def test_project_add_locale(client_superuser):
 
     response = client_superuser.post(url, form_data)
     assert response.status_code == 200
-    assert b". Error." not in response.content
+    assert b"Project not saved." not in response.content
 
     # Verify we have the right ProjectLocale objects.
     pl = ProjectLocale.objects.filter(project=project)
@@ -245,7 +218,7 @@ def test_manage_project_save_preserves_pretranslate_locales(client_superuser):
 
     response = client_superuser.post(url, form_data)
     assert response.status_code == 200
-    assert b". Error." not in response.content
+    assert b"Project not saved." not in response.content
 
     # The pretranslation_enabled flag must still be set for locale_kl.
     pl = ProjectLocale.objects.get(project=project, locale=locale_kl)

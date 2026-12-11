@@ -3,6 +3,7 @@ import logging
 from typing import cast
 
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -19,17 +20,16 @@ from pontoon.administration.forms import (
     TagInlineFormSet,
 )
 from pontoon.administration.tasks import calculate_stats_task
-from pontoon.base import utils
 from pontoon.base.models import (
     Locale,
     Project,
     ProjectLocale,
     Repository,
-    Resource,
 )
 from pontoon.base.models.project import ProjectQuerySet
 from pontoon.base.utils import require_AJAX
 from pontoon.pretranslation.tasks import pretranslate_task
+from pontoon.sync.models import Sync
 from pontoon.sync.tasks import sync_project_task
 
 
@@ -130,7 +130,6 @@ def manage_project(request, slug=None, template="admin_project.html"):
     locales_readonly = Locale.objects.none()
     locales_selected = Locale.objects.none()
     locales_pretranslate = Locale.objects.none()
-    subtitle = "Add project"
     pk = None
     project = None
 
@@ -167,7 +166,6 @@ def manage_project(request, slug=None, template="admin_project.html"):
             external_resource_formset = ExternalResourceInlineFormSet(
                 request.POST, instance=project
             )
-            subtitle = "Edit project"
 
         # Add a new project
         except MultiValueDictKeyError:
@@ -248,11 +246,11 @@ def manage_project(request, slug=None, template="admin_project.html"):
                 )
                 if project.tags_enabled:
                     tag_formset = TagInlineFormSet(instance=project)
-                subtitle += ". Saved."
+                messages.success(request, "Project saved.")
             else:
-                subtitle += ". Error."
+                messages.error(request, "Project not saved. Please fix the errors.")
         else:
-            subtitle += ". Error."
+            messages.error(request, "Project not saved. Please fix the errors.")
 
     # If URL specified and found, show edit, otherwise show add form
     elif slug is not None:
@@ -276,7 +274,6 @@ def manage_project(request, slug=None, template="admin_project.html"):
                 project_locale__pretranslation_enabled=True,
                 project_locale__project=project,
             )
-            subtitle = "Edit project"
         except Project.DoesNotExist:
             form = ProjectForm(initial={"slug": slug})
 
@@ -311,25 +308,17 @@ def manage_project(request, slug=None, template="admin_project.html"):
         "locales_available": locales_available,
         "locales_pretranslate": locales_pretranslate,
         "locales_pretranslate_available": locales_pretranslate_available,
-        "subtitle": subtitle,
         "pk": pk,
         "project": project,
+        # As saved, since a form that failed validation has changed the instance
+        "saved_project": Project.objects.only("name", "slug").get(pk=pk)
+        if pk
+        else None,
+        "last_sync": Sync.objects.filter(project_id=pk).order_by("-start_time").first()
+        if pk
+        else None,
         "projects": projects,
     }
-
-    # Set locale in Translate link
-    if (
-        project
-        and project.pk
-        and Resource.objects.current().filter(project=project).exists()
-        and locales_selected
-    ):
-        locale = (
-            utils.get_project_locale_from_request(request, project.locales)
-            or locales_selected[0].code
-        )
-        if locale:
-            data["translate_locale"] = locale
 
     return render(request, template, data)
 
