@@ -1,8 +1,5 @@
 """A various settings that enable additional packages that are helpful in day to day development."""
 
-import copy
-import re
-
 from . import base
 
 
@@ -21,27 +18,6 @@ MIDDLEWARE = tuple(
     for middleware in base.MIDDLEWARE
     if middleware != "whitenoise.middleware.WhiteNoiseMiddleware"
 ) + ("debug_toolbar.middleware.DebugToolbarMiddleware",)
-
-TEMPLATES = copy.copy(base.TEMPLATES)
-TEMPLATES[0]["OPTIONS"]["match_regex"] = re.compile(
-    r"""
-        ^(?!(
-            admin|
-            debug_toolbar|
-            registration|
-            account|
-            socialaccount|
-            rest_framework|
-            django_filters|
-            drf_spectacular|
-        )/).*\.(
-            html|
-            jinja|
-            js|
-        )$
-    """,
-    re.VERBOSE,
-)
 
 if base.DJANGO_DEBUG_TOOLBAR:
     DEBUG_TOOLBAR_CONFIG = {

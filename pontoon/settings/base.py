@@ -371,6 +371,7 @@ TEMPLATES = [
                 r"""
                 ^(?!(
                     admin|
+                    debug_toolbar|
                     registration|
                     account|
                     socialaccount|
