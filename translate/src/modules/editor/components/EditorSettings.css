@@ -16,30 +16,42 @@
 }
 
 .editor-settings .menu {
-  background-color: var(--popup-background-2);
-  border: 1px solid var(--main-border-1);
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   bottom: auto;
   color: var(--translation-secondary-color);
   list-style: none;
   margin: 0;
   max-height: 318px;
   overflow: auto;
-  padding: 10px 12px;
+  padding: var(--menu-padding);
   position: absolute;
   top: 60px;
-  width: 250px;
+  width: 270px;
   z-index: 20;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
 .editor-settings .menu li {
+  border-radius: var(--radius-s);
   color: var(--translation-secondary-color);
   cursor: pointer;
   font-weight: 300;
-  padding: 2px 4px;
+  padding: 5px 10px;
 }
 
-.editor-settings .menu li:hover {
-  background: var(--highlight-background);
+.editor-settings .menu li a {
+  display: block;
+}
+
+.editor-settings .menu li:not(.horizontal-separator):hover {
+  background: var(--hover-background);
+}
+
+.editor-settings .menu .appearance {
+  padding: 4px 10px 8px;
 }
 
 .editor-settings .menu li:hover,
@@ -50,8 +62,10 @@
 
 .editor-settings .menu .horizontal-separator {
   border-top: 1px solid var(--main-border-1);
+  border-radius: 0;
+  cursor: default;
   height: 0;
-  margin: 5px 0;
+  margin: var(--menu-padding) 0;
   padding: 0;
 }
 

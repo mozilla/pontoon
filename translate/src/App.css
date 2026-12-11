@@ -5,8 +5,8 @@
 }
 
 #app > header {
-  background: var(--background-1);
-  border-bottom: 1px solid var(--main-border-1);
+  background: var(--header-background);
+  box-shadow: inset 0 -1px 0 var(--header-border);
   box-sizing: border-box;
   height: 60px;
   position: relative;
@@ -171,6 +171,7 @@
 
   #app .filters-panel .menu {
     border: 0;
+    border-radius: 0;
     left: 0;
     width: 100%;
   }
@@ -205,4 +206,33 @@
     background: var(--accent-background);
     color: var(--accent-background); /* used as box-shadow color */
   }
+}
+
+/* Accent bar in the gutter of the hovered menu item, as in the rest of the app */
+:is(
+    .user-menu,
+    .editor-settings,
+    .search-panel,
+    .filters-panel,
+    .resource-menu,
+    .project-menu
+  )
+  .menu
+  li {
+  position: relative;
+}
+
+.user-menu .menu li:not(.details, .horizontal-separator):hover::before,
+.editor-settings .menu li:not(.horizontal-separator):hover::before,
+.search-panel .menu li:not(.separator, .title):hover::before,
+.filters-panel .menu li:not(.horizontal-separator):hover::before,
+:is(.resource-menu, .project-menu) .menu li:not(.header):hover::before {
+  background: var(--accent-color-alt);
+  border-radius: var(--radius-pill);
+  bottom: 6px;
+  content: '';
+  left: -4px;
+  position: absolute;
+  top: 6px;
+  width: 3px;
 }

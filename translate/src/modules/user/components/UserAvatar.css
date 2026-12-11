@@ -29,7 +29,7 @@
   line-height: 2;
   font-weight: bold;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   white-space: nowrap;
 }
 

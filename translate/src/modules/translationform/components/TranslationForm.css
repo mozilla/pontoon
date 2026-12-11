@@ -42,7 +42,7 @@
 .translationform .accesskey-input {
   background: var(--editor-background);
   border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: border-box;
   caret-color: var(--editor-color);
   color: var(--editor-color);
@@ -141,9 +141,12 @@
 }
 
 .cm-tooltip {
-  border: 1px solid var(--main-border-1) !important;
-  background-color: var(--popup-background-2) !important;
+  border: none !important;
+  border-radius: var(--radius-m);
+  background: var(--menu-background) !important;
   padding: 10px 12px;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
 .cm-tooltip-autocomplete ul li {
@@ -176,7 +179,7 @@
 
 .translationform .cm-editor {
   border: 1px solid var(--control-border);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   margin: 2px 0;
   padding: 0;
 }

@@ -6,7 +6,7 @@
 .search-box input[type='search'] {
   background: var(--input-background-1);
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-s);
   box-shadow: inset 0 0 0 1px var(--translation-input-border);
   box-sizing: border-box;
   color: var(--translation-color);

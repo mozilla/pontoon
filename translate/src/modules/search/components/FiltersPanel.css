@@ -34,8 +34,9 @@
 }
 
 .filters-panel .menu {
-  background: var(--popup-background-2);
-  border: 1px solid var(--main-border-1);
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   bottom: auto;
   box-sizing: border-box;
   color: var(--translation-secondary-color);
@@ -46,14 +47,19 @@
   max-height: calc(100% - 44px);
   overflow-y: auto;
   padding: 0;
+  min-width: 300px;
   position: absolute;
+  right: 5px;
   top: 44px;
-  width: 350px;
   z-index: 20;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
+/* Side padding instead of margin keeps the accent bar inside the scroll area */
 .filters-panel .menu ul {
-  margin: 10px 12px;
+  margin: var(--menu-padding) 0;
+  padding: 0 var(--menu-padding);
   max-height: none;
   list-style: none;
   overflow: auto;
@@ -61,41 +67,41 @@
 }
 
 .filters-panel .menu li {
+  border-radius: var(--radius-s);
   color: var(--translation-secondary-color);
   cursor: pointer;
   font-weight: 300;
-  padding: 2px 4px;
 }
 
-.filters-panel .menu li:hover {
+.filters-panel .menu li:not(.horizontal-separator):hover {
   color: var(--translation-color);
-  background-color: var(--highlight-background);
+  background: var(--hover-background);
 }
 
 .filters-panel .menu li .status {
   font-size: 16px;
   margin: -3px -13px -3px -16px;
   padding: 3px 13px 3px 16px;
-  left: 4px;
-  top: 4px;
+  left: 10px;
+  top: 6px;
 }
 
 .filters-panel .menu li.unreviewed .status {
-  left: 4.5px;
+  left: 10.5px;
 }
 
 .filters-panel .menu li.all .status {
-  left: 3px;
-  top: 5px;
+  left: 9px;
+  top: 7px;
 }
 
 .filters-panel .menu li.unchanged:not(.selected) .status {
-  left: 5px;
+  left: 11px;
 }
 
 .filters-panel .menu li.unreviewed:not(.selected) .status:hover,
 .filters-panel .menu li.unchanged:not(.selected) .status:hover {
-  left: 4px;
+  left: 10px;
 }
 
 .filters-panel .menu li.horizontal-separator {
@@ -106,16 +112,15 @@
   font-size: 13px;
   height: auto;
   margin: 5px 0;
-  padding: 0;
-  padding-top: 20px;
+  padding: 20px 10px 0;
 }
 
 .filters-panel .menu li.horizontal-separator:first-child {
-  padding-top: 0;
+  padding-top: 6px;
 }
 
 .filters-panel .menu li:not(.horizontal-separator) {
-  padding: 4px 0 4px 30px;
+  padding: 6px 10px 6px 36px;
   position: relative;
 }
 
@@ -128,10 +133,10 @@
 
 .filters-panel .menu li .count {
   background: var(--count-background);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   color: var(--translation-soft-color);
-  right: 4px;
-  top: 4px;
+  right: 10px;
+  top: 6px;
 }
 
 .filters-panel .menu li:hover .count {
@@ -140,8 +145,8 @@
 }
 
 .filters-panel .menu li .priority {
-  right: 0;
-  top: 6px;
+  right: 6px;
+  top: 8px;
 }
 
 .filters-panel .menu li .priority .fa-star {
@@ -170,7 +175,7 @@
 
 .filters-panel .menu li.author {
   height: 48px;
-  padding-left: 4px;
+  padding: 4px 10px;
   white-space: nowrap;
 }
 
@@ -200,7 +205,7 @@
 }
 
 .filters-panel .menu li.author .count {
-  top: 8px;
+  top: 10px;
 }
 
 .filters-panel .menu li.author .sel {

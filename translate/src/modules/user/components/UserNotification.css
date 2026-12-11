@@ -1,15 +1,19 @@
+/* Notifications sit as cards on the page background, as on the Notifications page */
 .user-notification {
-  border-top: 1px solid var(--main-border-1);
+  background: var(--card-background);
+  border-radius: var(--radius-m);
   cursor: default;
+  margin-bottom: var(--menu-padding);
   padding: 0;
+  transition: background var(--duration-fast);
 }
 
-.user-notification:first-child {
-  border-color: var(--popup-background-2);
+.user-notification:last-child {
+  margin-bottom: 0;
 }
 
-.user-notification:first-child:hover {
-  border-color: var(--main-border-1);
+.user-notification:hover {
+  background: var(--card-hover-background);
 }
 
 .user-notification.unread {
@@ -27,13 +31,13 @@
   }
 
   100% {
-    background: var(--popup-background-2);
+    background: var(--card-background);
   }
 }
 
 .user-notification .item-content {
   display: block;
-  padding: 10px;
+  padding: 12px 16px;
 }
 
 .user-notification span {
@@ -89,6 +93,7 @@
 }
 
 .user-notification .message.report {
+  color: var(--translation-color);
   padding: 0;
 }
 
@@ -153,13 +158,11 @@
 
 .user-notification .timeago,
 .user-notification .date-display {
-  color: var(--translation-tertiary-color);
-  display: block;
-  font-size: 11px;
-  font-weight: normal;
-  margin-top: 8px;
-  text-align: right;
-  text-transform: uppercase;
+  color: var(--notification-link-color);
+  float: right;
+  font-size: 13px;
+  font-weight: 300;
+  margin-left: 16px;
 }
 
 .user-notification .deleted {

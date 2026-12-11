@@ -82,7 +82,7 @@
 .machinery .translation > header li.ai-refine .dropdown-toggle {
   background: var(--accent-background);
   border: none;
-  border-radius: 2px;
+  border-radius: var(--radius-s);
   color: var(--fill-text-color);
   padding: 0 2px;
 }
@@ -98,11 +98,14 @@
   right: 0;
   width: max-content;
   padding: 10px 12px;
-  background-color: var(--popup-background-2);
-  border: 1px solid var(--main-border-1);
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   color: var(--translation-secondary-color);
   overflow: hidden;
   list-style: none;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
 .machinery .translation > header li.ai-refine .dropdown-menu li {
@@ -113,7 +116,8 @@
 }
 
 .machinery .translation > header li.ai-refine .dropdown-menu li:hover {
-  background: var(--highlight-background);
+  background: var(--hover-background);
+  border-radius: var(--radius-s);
   color: var(--translation-color);
 }
 
@@ -184,4 +188,24 @@
   line-height: 22px;
   margin: 3px 0;
   white-space: pre-wrap;
+}
+
+.machinery
+  .translation
+  > header
+  li.ai-refine
+  .dropdown-toggle
+  .fa-chevron-down {
+  font-size: 9px;
+  margin-left: 4px;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.machinery
+  .translation
+  > header
+  li.ai-refine
+  .dropdown-toggle[aria-expanded='true']
+  .fa-chevron-down {
+  transform: rotate(180deg);
 }

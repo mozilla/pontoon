@@ -15,8 +15,9 @@
 }
 
 .keyboard-shortcuts .overlay {
-  background: var(--popup-background-2);
-  border: 1px solid var(--main-border-1);
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   font-size: 13px;
   width: 400px;
   height: 435px;
@@ -28,6 +29,7 @@
   z-index: 20;
   margin: auto;
   padding: 10px 24px;
+  box-shadow: var(--menu-outline);
 }
 
 .keyboard-shortcuts .overlay h2 {
@@ -58,7 +60,7 @@
 .keyboard-shortcuts .overlay span {
   background: var(--highlight-background);
   border: 1px solid var(--main-border-1);
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   font-weight: 300;
   margin: 0 4px;
   padding: 0 4px;

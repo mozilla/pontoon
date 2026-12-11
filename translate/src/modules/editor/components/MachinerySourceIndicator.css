@@ -1,7 +1,7 @@
 .tm-source {
   background-color: var(--background-1);
   border: 1px solid var(--main-border-1);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   color: var(--editor-menu-color);
   float: left;
   font-size: 11px;
