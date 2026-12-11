@@ -24,6 +24,10 @@ a.avatar:hover .desc {
   display: block;
 }
 
+a.avatar img.rounded {
+  border-radius: var(--radius-l);
+}
+
 a.avatar:hover .desc ~ img {
   opacity: 0.3;
 }

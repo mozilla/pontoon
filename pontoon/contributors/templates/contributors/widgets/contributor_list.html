@@ -2,7 +2,7 @@
 
 {# Widget to select period for filtering contributors #}
 {% macro select_period(period, viewurl) %}
-  {% call Menu.submenu() %}
+  {% call Menu.submenu(class='submenu period-selector') %}
     {{ Menu.item('All time', viewurl, is_active = (period == None), class='button') }}
     {{ Menu.item('12 months', viewurl + '?period=12', is_active = (period == 12), class='button') }}
     {{ Menu.item('6 months', viewurl + '?period=6', is_active = (period == 6), class='button') }}
