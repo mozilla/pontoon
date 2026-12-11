@@ -2,10 +2,22 @@
   float: left;
 }
 
+/* A card, like the dashboard headings: who the person is */
 #main .container .left-column {
+  background: var(--card-background);
+  border-radius: var(--radius-l);
+  box-sizing: border-box;
   color: var(--text-soft-color);
   margin-right: 30px;
+  padding: 20px;
   width: 260px;
+}
+
+#main .container .left-column .avatar img {
+  border-radius: var(--radius-m); /* Nested in the card's corner */
+  box-sizing: border-box;
+  height: auto;
+  width: 100%;
 }
 
 #main .container .right-column {
@@ -112,13 +124,14 @@ h2 {
 }
 
 .personal-information form .disable-reason {
+  background: var(--input-background-2);
   box-sizing: border-box;
   margin-bottom: 8px;
   width: 100%;
 }
 
 .personal-information .button {
-  background: var(--button-background-1);
+  background: var(--button-background-2);
   border-radius: var(--radius-s);
   box-sizing: border-box;
   font-size: var(--font-size-m);
@@ -136,14 +149,18 @@ h2 {
 .achievements .badge-wrapper {
   position: relative;
   display: inline-block;
-  margin: 10px 7px 0 0;
+  margin: 10px 8px 0 0;
 }
 
-.achievements .badge-wrapper:last-child {
+/* Three per row */
+.achievements .badge-wrapper:nth-of-type(3n) {
   margin-right: 0;
 }
 
 .achievements img.badge {
+  box-sizing: border-box;
+  height: 68px;
+  width: 68px;
   border: 2px solid var(--main-border-1);
   border-radius: 50%;
 }
@@ -587,9 +604,14 @@ svg.js-calendar-graph-svg {
   margin-top: 20px;
 }
 
-.personal-information .button:hover,
 #show-more:hover {
   background: var(--hover-background);
+  color: var(--text-color);
+}
+
+/* On the sidebar card */
+.personal-information .button:hover {
+  background: var(--button-background-highlight-2);
   color: var(--text-color);
 }
 
