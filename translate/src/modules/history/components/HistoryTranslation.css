@@ -59,7 +59,7 @@
 .history .translation .content > header .toggle {
   background: var(--button-background-1);
   border: 1px solid var(--button-border);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   font-size: inherit;
   font-weight: 100;
   margin-right: 6px;

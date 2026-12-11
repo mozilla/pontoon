@@ -40,7 +40,7 @@
 .editor-menu .actions .action-save,
 .editor-menu .actions .action-suggest {
   background: var(--accent-background);
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--fill-text-color);
   font-weight: 600;
   margin-left: 10px;

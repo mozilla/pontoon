@@ -13,16 +13,18 @@
 }
 
 .project-info .panel {
-  background: var(--popup-background-2);
-  border: 1px solid var(--main-border-1);
-  border-top: none;
+  background: var(--menu-background);
+  border: none;
+  border-radius: var(--radius-m);
   bottom: auto;
   color: var(--translation-secondary-color);
   padding: 10px 12px;
   position: absolute;
-  top: 59px;
+  top: calc(56px + var(--menu-offset));
   width: 360px;
   z-index: 20;
+  box-shadow: var(--menu-outline);
+  animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
 .project-info .panel h2 {

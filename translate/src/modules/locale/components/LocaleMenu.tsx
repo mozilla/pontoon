@@ -58,7 +58,7 @@ export default function LocaleMenu({
         ) : (
           <span className='locale-placeholder'>SOURCE LOCALE</span>
         )}
-        {!selectedLocale && <span className='locale-menu-arrow' />}
+        <i className='locale-menu-arrow fas fa-chevron-up' />
       </button>
       {isOpen && (
         <div className='locale-menu-dropdown'>

@@ -42,18 +42,19 @@ export function Machinery(): React.ReactElement<'section'> {
         <label htmlFor='machinery-search'>
           {input && input !== query ? (
             <button className='fas fa-search' onClick={getResults}></button>
-          ) : query ? (
-            <button
-              className='fas fa-times'
-              onClick={() => {
-                setInput('');
-                getResults();
-              }}
-            ></button>
           ) : (
             <div className='fas fa-search'></div>
           )}
         </label>
+        {query && !(input && input !== query) ? (
+          <button
+            className='clear fas fa-times'
+            onClick={() => {
+              setInput('');
+              getResults();
+            }}
+          ></button>
+        ) : null}
         <form
           onSubmit={(ev) => {
             ev.preventDefault();

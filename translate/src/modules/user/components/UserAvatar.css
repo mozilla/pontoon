@@ -5,7 +5,7 @@
 }
 
 .history .translation .user-avatar img {
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   border: 2px solid var(--avatar-border);
 }
 
@@ -29,7 +29,7 @@
   line-height: 2;
   font-weight: bold;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   white-space: nowrap;
 }
 

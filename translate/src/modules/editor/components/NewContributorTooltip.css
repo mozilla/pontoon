@@ -1,7 +1,7 @@
 .new-contributor-tooltip {
   background: var(--popup-background-2);
   border: 1px solid var(--popup-border);
-  border-radius: 10px;
+  border-radius: var(--radius-m);
   box-shadow: 0 0 20px -2px var(--popup-shadow);
   box-sizing: border-box;
   left: 0;

@@ -3,5 +3,5 @@
   color: var(--match-color);
   font-weight: normal;
   font-style: inherit;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
 }

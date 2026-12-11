@@ -166,7 +166,7 @@ export function ProjectMenu({
         <Localized id='project-ProjectMenu--all-projects'>
           <span>All Projects</span>
         </Localized>
-        <span className='icon fas fa-caret-down'></span>
+        <span className='icon fas fa-chevron-down'></span>
       </div>
       {visible && (
         <ProjectMenuDialog

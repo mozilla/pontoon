@@ -14,7 +14,7 @@
   a[href^='/contributors/']:not(.comment-author) {
   background-color: var(--highlight-background);
   padding: 0 2px;
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   unicode-bidi: isolate;
 }
 
@@ -33,7 +33,7 @@
 .comments-list .comment .content {
   background-color: var(--translation-background-2);
   border: solid 1px var(--translation-background-2);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   display: flex;
   font-size: 11px;
   padding: 6px;

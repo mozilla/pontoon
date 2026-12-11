@@ -1,6 +1,6 @@
 .translation p ins,
 .translation p del {
-  border-radius: 2px;
+  border-radius: var(--radius-xs);
   white-space: pre-wrap;
 }
 
