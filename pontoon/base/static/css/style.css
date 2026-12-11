@@ -1732,3 +1732,57 @@ body > form,
   color: var(--text-color);
   font-weight: 400;
 }
+
+/* Tooltips, like on the profile contribution graph */
+[data-tooltip] {
+  position: relative;
+}
+
+time[data-tooltip] {
+  display: inline-block;
+}
+
+[data-tooltip]::before,
+[data-tooltip]::after {
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity var(--duration-fast);
+  visibility: hidden;
+  z-index: 100;
+}
+
+[data-tooltip]::before {
+  border: 6px solid transparent;
+  border-top-color: var(--tooltip-background);
+  bottom: calc(100% + 3px);
+  content: '';
+  filter: drop-shadow(0 1px 0 var(--tooltip-outline));
+  transform: translateX(-50%);
+  z-index: 101;
+}
+
+[data-tooltip]::after {
+  background: var(--tooltip-background);
+  border-radius: var(--radius-xs);
+  bottom: calc(100% + 14px);
+  box-shadow: 0 0 0 1px var(--tooltip-outline);
+  color: var(--tooltip-color);
+  content: attr(data-tooltip);
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 1.5;
+  max-width: 320px;
+  padding: 6px 10px;
+  text-align: left;
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+[data-tooltip]:hover::before,
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transition-delay: 300ms;
+  visibility: visible;
+}

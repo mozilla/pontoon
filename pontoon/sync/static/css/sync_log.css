@@ -34,7 +34,7 @@
   width: 160px;
 }
 
-.log-list .status[title] {
+.log-list .status [data-tooltip] {
   cursor: help;
 }
 
@@ -53,6 +53,12 @@
   width: 260px;
 }
 
+.log-list .duration [data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
 .log-list .start {
   text-align: left;
 }
@@ -60,14 +66,14 @@
 .log-list .sync-now .button {
   background: var(--button-background-1);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   color: var(--text-secondary-color);
   height: auto;
 }
 
 .log-list .sync-now .button:hover {
-  background: var(--accent-background);
-  color: var(--fill-text-color);
+  background: var(--hover-background);
+  color: var(--text-color);
   cursor: pointer;
 }
 

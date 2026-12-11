@@ -41,7 +41,7 @@ body > header.menu-opened {
 #main .buttons button {
   background-color: var(--hero-button-background);
   border: none;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   box-sizing: content-box;
   color: var(--hero-button-color);
   display: flex;
