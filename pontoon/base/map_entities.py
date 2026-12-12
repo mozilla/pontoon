@@ -33,19 +33,8 @@ def map_entities_to_json(
     preferred_source_locale: str | None,
     entities: QuerySet[Entity],
     is_sibling: bool = False,
-    requested_entity: int | None = None,
 ) -> list[dict[str, Any]]:
     entities_ = prefetch_entities_data(entities, locale, preferred_source_locale)
-
-    # If requested entity not in the current page
-    if requested_entity and requested_entity not in [e.pk for e in entities_]:
-        entities_ = list(entities_) + list(
-            prefetch_entities_data(
-                Entity.objects.filter(pk=requested_entity),
-                locale,
-                preferred_source_locale,
-            )
-        )
 
     entities_array = []
     for entity in entities_:
@@ -56,7 +45,7 @@ def map_entities_to_json(
                 .readonly
             )
         except IndexError:
-            # Entities explicitly requested using `string` or `list` URL parameters
+            # Entities explicitly requested using the `list` URL parameter
             # might not be enabled for localization for the given locale. If the
             # project is given in the URL, the 404 page shows up, but if the All
             # Projects view is used, we hit the IndexError here, because the
