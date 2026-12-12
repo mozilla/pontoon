@@ -209,6 +209,23 @@ describe('<TranslationForm> with multiple fields', () => {
     ]);
   });
 
+  it.each(['ltr', 'rtl'])(
+    'sets the form direction from the locale (%s)',
+    (direction) => {
+      const { wrapper } = mountForm(
+        ftl`
+          message = Value
+            .attr = Attribute
+          `,
+        null,
+        { ...DEFAULT_LOCALE, direction },
+      );
+
+      const form = wrapper.container.querySelector('.translationform');
+      expect(form.getAttribute('dir')).toBe(direction);
+    },
+  );
+
   it('renders select expression properly', () => {
     const {
       views,

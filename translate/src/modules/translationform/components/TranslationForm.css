@@ -19,7 +19,8 @@
   display: block;
   font-size: 14px;
   font-weight: 300;
-  margin: 2px 10px 2px 0;
+  margin-block: 2px;
+  margin-inline: 0 10px;
   min-width: 80px;
   padding: 2px 0;
   text-align: end;
@@ -29,7 +30,7 @@
   color: var(--translation-color);
 }
 
-.translationform label > :not(:last-child)::after {
+.translationform label > bdi > :not(:last-child)::after {
   content: '·';
   color: var(--accent-color-alt);
   padding: 0 3px;
@@ -47,9 +48,11 @@
   caret-color: var(--editor-color);
   color: var(--editor-color);
   float: left;
+  float: inline-start;
   font-size: 14px;
   height: 26px;
-  margin: 2px 3px 2px 0;
+  margin-block: 2px;
+  margin-inline: 0 3px;
   text-align: center;
   width: 24px;
 }
@@ -61,7 +64,9 @@
 
 .translationform .accesskeys {
   float: right;
-  margin: 2px 0 -1px;
+  float: inline-end;
+  margin-block: 2px -1px;
+  margin-inline: 0;
   width: calc(100% - 27px);
 }
 
@@ -73,7 +78,7 @@
   display: inline-block;
   line-height: 24px;
   margin-bottom: 3px;
-  margin-right: 3px;
+  margin-inline-end: 3px;
   padding: 0;
   text-align: center;
   vertical-align: top;
