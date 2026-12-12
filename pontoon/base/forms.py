@@ -353,7 +353,7 @@ class GetEntitiesForm(forms.Form):
     locale = forms.CharField()
     paths = forms.MultipleChoiceField(required=False)
     limit = forms.IntegerField(required=False, initial=50)
-    page = forms.IntegerField(required=False, initial=1)
+    page = forms.IntegerField(required=False)
     status = forms.CharField(required=False)
     extra = forms.CharField(required=False)
     search_identifiers = forms.BooleanField(required=False)
@@ -385,12 +385,6 @@ class GetEntitiesForm(forms.Form):
             return int(self.cleaned_data["limit"])
         except (TypeError, ValueError):
             return 50
-
-    def clean_page(self):
-        try:
-            return int(self.cleaned_data["page"])
-        except (TypeError, ValueError):
-            return 1
 
     def clean_search(self):
         # Return the search input as is, without any cleaning. This is in order to allow
