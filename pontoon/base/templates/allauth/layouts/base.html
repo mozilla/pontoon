@@ -2,6 +2,7 @@
 {% load socialaccount %}
 {% load helpers %}
 {% load django_helpers %}
+{% load pipeline %}
 <!doctype html>
 <html lang="en" dir="ltr" class="{{ request|theme_class }}">
   <head>
@@ -22,49 +23,7 @@
     />
     <link rel="manifest" href="{% static 'manifest.json' %}" />
 
-    <link
-      rel="stylesheet"
-      href="{% static 'css/fontawesome-all.css' %}"
-      title=""
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="{% static 'css/nprogress.css' %}"
-      title=""
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="{% static 'css/fonts.css' %}"
-      title=""
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="{% static 'css/boilerplate.css' %}"
-      title=""
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="{% static 'css/style.css' %}"
-      title=""
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="{% static 'css/dark-theme.css' %}"
-      title=""
-      type="text/css"
-    />
-    <link
-      rel="stylesheet"
-      href="{% static 'css/light-theme.css' %}"
-      title=""
-      type="text/css"
-    />
-
+    {% stylesheet 'base' %}
     {% include "tracker.html" %}
     {% block extend_js %}
     {% endblock extend_js %}
@@ -229,20 +188,6 @@
 
     <!-- JavaScript at the bottom for fast page loading -->
     {% providers_media_js %}
-    <script
-      type="text/javascript"
-      charset="utf-8"
-      src="{% static 'js/lib/jquery-3.6.1.js' %}"
-    ></script>
-    <script
-      type="text/javascript"
-      charset="utf-8"
-      src="{% static 'js/lib/nprogress.js' %}"
-    ></script>
-    <script
-      type="text/javascript"
-      charset="utf-8"
-      src="{% static 'js/main.js' %}"
-    ></script>
+    {% javascript 'base' %}
   </body>
 </html>
