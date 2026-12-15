@@ -378,6 +378,7 @@ TEMPLATES = [
                     rest_framework|
                     django_filters|
                     drf_spectacular|
+                    pipeline|
                 )/).*\.(
                     html|
                     jinja|
