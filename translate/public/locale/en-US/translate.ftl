@@ -747,6 +747,7 @@ search-FiltersPanel--extra-name-empty = Empty
 search-FiltersPanel--extra-name-fuzzy = Fuzzy
 search-FiltersPanel--extra-name-rejected = Rejected
 search-FiltersPanel--extra-name-missing-without-unreviewed = Missing without Unreviewed
+search-FiltersPanel--extra-name-self-reviewed = Self-reviewed
 search-FiltersPanel--toggle-filters-panel =
     .aria-label = Toggle filters panel
 

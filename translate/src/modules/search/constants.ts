@@ -57,6 +57,10 @@ export const FILTERS_EXTRA = [
     name: 'Missing without Unreviewed',
     slug: 'missing-without-unreviewed',
   },
+  {
+    name: 'Self-reviewed',
+    slug: 'self-reviewed',
+  },
 ] as const;
 
 // `default` is the default value for each search option. A value matching
