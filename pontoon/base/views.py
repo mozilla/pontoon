@@ -34,6 +34,7 @@ from pontoon.actionlog.utils import log_action
 from pontoon.base import forms, utils
 from pontoon.base.get_entities import (
     get_entities_for_project_locale,
+    get_entity_index,
     get_mismatched_filters,
 )
 from pontoon.base.map_entities import map_entities_to_json
@@ -235,6 +236,8 @@ def _get_entities_list(
     return JsonResponse(
         {
             "entities": map_entities_to_json(locale, preferred_source_locale, entities),
+            "has_next": False,
+            "page": 1,
             "stats": TranslatedResource.objects.query_stats(
                 project, cleaned_data["paths"], locale
             ),
@@ -254,18 +257,33 @@ def _get_paginated_entities(
     """Return a paginated list of entities.
 
     This is used by the regular mode of the Translate page.
+
+    Without a page, return the page of the requested entity, or the first page.
     """
     paginator = Paginator(entities, cleaned_data["limit"])
     page_idx = cleaned_data["page"]
+
+    requested_entity = cleaned_data["entity"] if page_idx is None else None
+    requested_entity_index = None
+    if requested_entity:
+        # Counted in the same query, so the paginator doesn't count again
+        requested_entity_index, paginator.count = get_entity_index(
+            entities, project, requested_entity
+        )
+    if page_idx is None:
+        page_idx = (
+            1
+            if requested_entity_index is None
+            else requested_entity_index // paginator.per_page + 1
+        )
 
     try:
         entities_page = paginator.page(page_idx)
     except EmptyPage:
         return JsonResponse({"has_next": False, "stats": {}})
 
-    requested_entity = cleaned_data["entity"] if page_idx == 1 else None
     requested_entity_location = None
-    if requested_entity and not entities.filter(pk=requested_entity).exists():
+    if requested_entity and requested_entity_index is None:
         viewable = Q(
             resource__project__disabled=False,
             resource__project__system_project=False,
@@ -302,16 +320,15 @@ def _get_paginated_entities(
                     cleaned_data.get("extra"),
                 ),
             }
-        requested_entity = None
 
     response = {
         "entities": map_entities_to_json(
             locale,
             preferred_source_locale,
             cast(QuerySet[Entity], entities_page.object_list),
-            requested_entity=requested_entity,
         ),
         "has_next": entities_page.has_next(),
+        "page": entities_page.number,
         "stats": TranslatedResource.objects.query_stats(
             project, cleaned_data["paths"], locale
         ),
