@@ -171,6 +171,8 @@ def test_upload_pretranslations_creates_pretranslation(
 
     translation = Translation.objects.get(entity=untranslated_entity)
 
+    assert result.translation_ids == {("other_key",): translation.pk}
+
     assert translation.string == "pretranslation"
     assert translation.pretranslated
     assert translation.active
@@ -615,6 +617,7 @@ def test_upload_pretranslations_flags_matching_suggestion(
     )
 
     assert result.converted == 1
+    assert result.translation_ids == {("test_key",): po_translation.pk}
     assert Translation.objects.filter(entity=po_translation.entity).count() == 1
 
     po_translation.refresh_from_db()
@@ -818,6 +821,8 @@ def test_upload_suggestions_creates_suggestion(
 
     translation = Translation.objects.get(entity=untranslated_entity)
 
+    assert result.translation_ids == {("other_key",): translation.pk}
+
     assert translation.string == "a suggestion"
     assert translation.active
     assert not translation.approved
@@ -879,6 +884,7 @@ def test_upload_suggestions_skips_matching_translation(
     assert result.unchanged == 1
     assert result.created == 0
     assert result.restored == 0
+    assert result.translation_ids == {}
     assert Translation.objects.filter(entity=po_translation.entity).count() == 1
 
     po_translation.refresh_from_db()
@@ -944,6 +950,7 @@ def test_upload_suggestions_drops_errors(
     result = _import(import_uploaded_suggestions, project_locale_a, resource, uploader)
 
     assert result.created == 0
+    assert result.translation_ids == {}
     assert result.failed_checks == [
         FailedCheck(key=("test_key",), errors=["Test error"], warnings=[])
     ]
@@ -1130,6 +1137,7 @@ def test_upload_suggestions_restores_rejected_translation(
     assert result.restored == 1
     assert result.created == 0
     assert result.unchanged == 0
+    assert result.translation_ids == {("test_key",): po_translation.pk}
     assert Translation.objects.filter(entity=po_translation.entity).count() == 1
 
     po_translation.refresh_from_db()
