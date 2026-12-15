@@ -1277,8 +1277,7 @@ class CommentView(APIView):
             )
 
         # Store the plain text the way the editor stores comments: as HTML, in a
-        # paragraph. Line breaks are kept, as comments are displayed with
-        # `white-space: pre-wrap`.
+        # paragraph. Line breaks are kept.
         content = f"<p>{escape(serializer.validated_data['content'])}</p>"
 
         with transaction.atomic():
