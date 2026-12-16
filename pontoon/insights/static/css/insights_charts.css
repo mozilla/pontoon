@@ -61,6 +61,9 @@
 
 #insights h3 .tooltip ul {
   margin-left: 15px;
+}
+
+#insights h3 .tooltip p + ul {
   margin-top: 15px;
 }
 

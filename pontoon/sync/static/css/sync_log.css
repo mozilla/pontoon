@@ -34,7 +34,7 @@
   width: 160px;
 }
 
-.log-list .status[title] {
+.log-list .status [data-tooltip] {
   cursor: help;
 }
 
@@ -51,6 +51,12 @@
 .log-list .duration {
   text-align: right;
   width: 260px;
+}
+
+.log-list .duration [data-tooltip]::after {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .log-list .start {
