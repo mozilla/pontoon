@@ -75,8 +75,6 @@ from .serializers import (
     TRANSLATION_STATS_FIELDS,
     UPLOAD_KEYS_ERROR_LIMIT,
     UPLOAD_REQUEST_SCHEMA,
-    CommentRequestSerializer,
-    CommentResponseSerializer,
     EntitySearchSerializer,
     EntitySerializer,
     NestedEntitySerializer,
@@ -87,6 +85,8 @@ from .serializers import (
     NestedProjectSerializer,
     PretranslationResponseSerializer,
     TermSerializer,
+    TranslationCommentRequestSerializer,
+    TranslationCommentResponseSerializer,
     TranslationMemorySerializer,
     UploadPretranslationsResponseSerializer,
     UploadSuggestionsResponseSerializer,
@@ -1225,14 +1225,17 @@ class UploadSuggestionsView(UploadView):
         )
 
 
-class CommentView(APIView):
+class TranslationCommentView(APIView):
     permission_classes = [IsAuthenticated]
+    throttle_classes = SCOPED_THROTTLE_CLASSES
+    throttle_scope = "comment"
 
     @extend_schema(
-        request=CommentRequestSerializer,
+        request=TranslationCommentRequestSerializer,
         responses={
             201: OpenApiResponse(
-                response=CommentResponseSerializer, description="Comment added."
+                response=TranslationCommentResponseSerializer,
+                description="Comment added.",
             ),
             400: OpenApiResponse(description="Missing or invalid fields."),
             403: OpenApiResponse(
@@ -1244,6 +1247,7 @@ class CommentView(APIView):
                 description="Unknown translation, a translation in a disabled or "
                 "private project, or a project not enabled for the locale."
             ),
+            429: OpenApiResponse(description="Rate limit exceeded."),
         },
         description=(
             "Add a comment to a translation, as the authenticated user. Requires "
@@ -1251,12 +1255,13 @@ class CommentView(APIView):
             "than the editor, where any user can comment: a write API that did not "
             "require them would let a single account flood a locale with comments. "
             "The content is plain text: HTML is escaped, so mentions are not "
-            "supported. The usual comment notifications are sent, as for comments "
-            "added in the editor."
+            "supported. The author and reviewers of the translation and the authors "
+            "of other comments on it are notified, but unlike in the editor, not "
+            "all translators and managers of the locale."
         ),
     )
     def post(self, request):
-        serializer = CommentRequestSerializer(data=request.data)
+        serializer = TranslationCommentRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
         translation = get_object_or_404(
@@ -1289,10 +1294,13 @@ class CommentView(APIView):
                 request.user,
                 translation=translation,
             )
+            # A client reviewing many translations would otherwise notify every
+            # translator of the locale about each comment.
             send_add_comment_notifications(
-                request.user, content, entity, locale, translation
+                request.user, content, entity, locale, translation, notify_team=False
             )
 
         return Response(
-            CommentResponseSerializer(comment).data, status=status.HTTP_201_CREATED
+            TranslationCommentResponseSerializer(comment).data,
+            status=status.HTTP_201_CREATED,
         )

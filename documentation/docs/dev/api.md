@@ -492,7 +492,7 @@ could submit thousands of suggestions.
 The requirements, limits and status codes of
 [`POST /api/v2/upload/translations/`](#post-apiv2uploadtranslations) also apply here.
 
-### `POST /api/v2/comments/`
+### `POST /api/v2/translation-comment/`
 
 Add a comment to a translation, as the authenticated user. The comment is displayed in
 the translate view like any other translation comment, and is included in the
@@ -511,7 +511,7 @@ $ curl -X POST \
   -H "Authorization: Bearer <YOUR-TOKEN>" \
   -H "Content-Type: application/json" \
   -d '{"translation": 1234, "content": "Use “scheda” consistently."}' \
-  "https://example.com/api/v2/comments/"
+  "https://example.com/api/v2/translation-comment/"
 ```
 
 A successful request returns `201` with the new comment:
@@ -532,9 +532,10 @@ comment as stored and displayed in Pontoon: the escaped text, wrapped in a parag
 `author` has the same format as in the `comments` field of the user translations
 endpoint.
 
-The usual comment notifications are sent, as for comments added in the translate view:
-to the author and reviewers of the translation, the authors of other comments on it, and
-the translators and managers of the locale.
+Notifications are sent to the author and reviewers of the translation, and to the authors
+of other comments on it. Unlike for comments added in the translate view, the translators
+and managers of the locale are not notified, so that a client reviewing many translations
+does not notify all of them about each comment.
 
 Requirements:
 
@@ -543,6 +544,11 @@ Requirements:
 - The project of the translation must not be disabled, and must be enabled for the locale.
   Translations in private projects can only be commented on by administrators. Otherwise
   the request is rejected with `404`.
+- The endpoint is rate limited per user, with a burst limit of 60 calls per minute and a
+  sustained limit of 600 calls per hour by default (configurable via
+  `API_COMMENT_THROTTLE_BURST` and `API_COMMENT_THROTTLE_SUSTAINED`). Calls over the
+  limit are rejected with `429`. As for the other endpoints, calls rejected by the burst
+  limit still count against the sustained limit.
 
 NOTE: unlike in the UI, where any user can comment, this endpoint requires translator
 rights. This is done to prevent abuse, since a malicious actor could post thousands of
@@ -556,3 +562,4 @@ Status codes:
 | `400` | Missing or invalid field                                                                                 |
 | `403` | Not authenticated, invalid or expired token, missing CSRF token, or insufficient permission              |
 | `404` | Unknown translation, translation in a disabled or private project, or project not enabled for the locale |
+| `429` | Rate limit exceeded                                                                                      |

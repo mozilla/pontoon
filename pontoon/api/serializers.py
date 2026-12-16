@@ -536,7 +536,7 @@ class PretranslationResponseSerializer(serializers.Serializer):
     )
 
 
-class CommentRequestSerializer(serializers.Serializer):
+class TranslationCommentRequestSerializer(serializers.Serializer):
     """Fields of a request adding a comment to a translation."""
 
     translation = serializers.IntegerField(
@@ -549,7 +549,7 @@ class CommentRequestSerializer(serializers.Serializer):
     )
 
 
-class CommentResponseSerializer(serializers.Serializer):
+class TranslationCommentResponseSerializer(serializers.Serializer):
     """Comment added to a translation."""
 
     id = serializers.IntegerField(source="pk", help_text="ID of the comment.")

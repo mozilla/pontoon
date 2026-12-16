@@ -46,10 +46,10 @@ api_v2_patterns = [
         name="entity-individual-alternate",
     ),
     path(
-        # Comments
-        "comments/",
-        views.CommentView.as_view(),
-        name="comments",
+        # Translation Comment
+        "translation-comment/",
+        views.TranslationCommentView.as_view(),
+        name="translation-comment",
     ),
     path(
         # Pretranslation

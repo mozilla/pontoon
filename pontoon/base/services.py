@@ -110,8 +110,15 @@ def anonymize_user(user: User):
     PersonalAccessToken.objects.filter(user=user).update(revoked=True)
 
 
-def send_add_comment_notifications(user, comment, entity, locale, translation):
-    """Notify users of a new translation comment or team comment."""
+def send_add_comment_notifications(
+    user, comment, entity, locale, translation, notify_team=True
+):
+    """
+    Notify users of a new translation comment or team comment.
+
+    With `notify_team=False`, the translators and managers of the locale are only
+    notified if they are otherwise involved, e.g. as the author of the translation.
+    """
     # On translation comment, notify:
     #   - project-locale translators or locale translators
     #   - locale managers
@@ -170,24 +177,25 @@ def send_add_comment_notifications(user, comment, entity, locale, translation):
         )
 
     # In both cases, notify locale managers and translators
-    project_locale = ProjectLocale.objects.get(
-        project=entity.resource.project,
-        locale=locale,
-    )
-    translators = []
-    # Some projects (e.g. system projects) don't have translators group
-    if project_locale.translators_group:
-        # Only notify translators of the project if defined
-        translators = project_locale.translators_group.user_set.values_list(
-            "pk", flat=True
+    if notify_team:
+        project_locale = ProjectLocale.objects.get(
+            project=entity.resource.project,
+            locale=locale,
         )
-    if not translators:
-        translators = locale.translators_group.user_set.values_list("pk", flat=True)
+        translators = []
+        # Some projects (e.g. system projects) don't have translators group
+        if project_locale.translators_group:
+            # Only notify translators of the project if defined
+            translators = project_locale.translators_group.user_set.values_list(
+                "pk", flat=True
+            )
+        if not translators:
+            translators = locale.translators_group.user_set.values_list("pk", flat=True)
 
-    recipients = recipients.union(translators)
-    recipients = recipients.union(
-        locale.managers_group.user_set.values_list("pk", flat=True)
-    )
+        recipients = recipients.union(translators)
+        recipients = recipients.union(
+            locale.managers_group.user_set.values_list("pk", flat=True)
+        )
 
     # Notify users, mentioned in a comment
     usernames = re.findall(r"<a href=\"\/contributors/([\w.@+-]+)/\">.+</a>", comment)
