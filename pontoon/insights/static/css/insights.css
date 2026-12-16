@@ -172,7 +172,6 @@
     }
   }
 
-  /* Search fields on cards are recessed, like on Settings */
   .search-wrapper,
   .controls > .search-wrapper input {
     background: var(--input-background-2);

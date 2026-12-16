@@ -14,11 +14,11 @@
   --header-border: transparent;
   --menu-background: #333941;
   --hover-background: #3f4752;
-  --menu-outline: 0 0 0 1px #464e59;
+  --menu-outline:
+    0 0 0 1px rgb(255 255 255 / 0.12), 0 8px 24px rgb(0 0 0 / 0.4);
   --card-background: #333941;
   --card-hover-background: #3a414b;
   --segment-background: #272a2f;
-  /* Track on the page background, inset like the track on a card */
   --segment-page-background: #1f2226;
   --segment-active-background: #3f4752;
 

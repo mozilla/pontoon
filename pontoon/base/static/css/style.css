@@ -112,7 +112,6 @@ h3 .small {
   font-weight: normal;
 }
 
-/* Sections of forms and settings pages are cards */
 .card {
   background: var(--card-background);
   border-radius: var(--radius-l);
@@ -158,8 +157,7 @@ textarea {
   float: none;
 }
 
-/* Single-line fields are as tall as buttons. Firefox won't shrink an input's
-   line-height below normal, so set the height instead. */
+/* Firefox won't shrink an input's line-height below normal */
 input[type='text'],
 input[type='search'],
 input[type='password'],
@@ -245,7 +243,6 @@ td {
   padding: 15px 10px;
 }
 
-/* Lists of records sit in a card, rows get a rounded hover */
 table.striped {
   background: var(--card-background);
   border-collapse: separate;
@@ -345,12 +342,10 @@ time {
   z-index: 19; /* Must be lower than for the (popup) .menu */
 }
 
-/* Item selectors set their own list heights */
 .select .menu.permanent ul {
   max-height: none;
 }
 
-/* Lists in item selectors look like dropdown menu items */
 .select .menu.permanent li {
   border-radius: var(--radius-s);
   color: var(--text-soft-color);
@@ -364,7 +359,6 @@ time {
   color: var(--text-color);
 }
 
-/* Popup menus float above the page */
 .select .menu:not(.permanent) {
   animation: menu-in var(--duration-medium) var(--ease-out);
   background: var(--menu-background);
@@ -375,8 +369,6 @@ time {
   transform-origin: top;
 }
 
-/* A fixed line height keeps rows 33px, so scrolling lists can end on half an
-   item, even with taller scripts */
 .select .menu:not(.permanent) li {
   border-radius: var(--radius-s);
   line-height: 17px;
@@ -387,16 +379,13 @@ time {
   background: var(--hover-background);
 }
 
-/* Accent bar in the menu gutter follows the mouse and the arrow keys */
 .select .menu:not(.permanent) li {
   position: relative;
 }
 
-/* Lists scroll, so stretch them into the gutter to keep the bar visible.
-   Scrolling lists end on half an item, hinting that there's more. */
 .select .menu:not(.permanent) ul {
   margin: 0 calc(-1 * var(--menu-padding));
-  max-height: 182px; /* 5.5 items */
+  max-height: 182px;
   padding: 0 var(--menu-padding);
 }
 
@@ -422,7 +411,6 @@ time {
   margin-bottom: var(--menu-padding);
 }
 
-/* Chevrons point up while their menu is open */
 .select .selector .fa-chevron-down,
 .select .selector .fa-chevron-up {
   transition: transform var(--duration-medium) var(--ease-out);
@@ -433,7 +421,6 @@ time {
   transform: rotate(180deg);
 }
 
-/* Selecting an item replaces the label markup, so the chevron lives in CSS */
 .project-selector .project.select .button::after,
 .locale-selector .locale.select .button::after {
   align-self: center;
@@ -538,15 +525,15 @@ time {
 }
 
 .select .menu ul li .chart {
-  display: table;
+  border-radius: var(--radius-pill);
+  display: flex;
   height: 5px;
   margin-top: 6px;
-  table-layout: fixed;
+  overflow: hidden;
   width: 140px;
 }
 
 .select .menu ul li .chart span {
-  display: table-cell;
   float: none;
   height: 100%;
 }
@@ -657,7 +644,6 @@ time {
   border-color: var(--control-focus-border);
 }
 
-/* Vertically centered, whatever the field's height */
 .search-wrapper .icon {
   align-items: center;
   bottom: 0;
@@ -674,7 +660,7 @@ time {
   border: none;
   float: none;
   font-weight: 400;
-  height: 28px; /* Inside the wrapper's border */
+  height: 28px;
   padding-left: 28px;
   padding-right: 0;
   width: 200px;
@@ -715,7 +701,7 @@ body > header > .notification li.error {
 }
 
 img.rounded {
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   border: 2px solid var(--avatar-border);
 }
 
@@ -834,11 +820,11 @@ header nav .right .sign-in-header button {
   color: var(--text-color);
   font-size: 14px;
   font-weight: 300;
-  height: 40px;
+  height: 48px;
   line-height: 17px;
   padding: 10px 25px;
   text-align: center;
-  margin: 10px 5px 0 0;
+  margin: 6px 5px 0 0;
 }
 
 header nav .right .sign-in-header button:hover {
@@ -894,7 +880,6 @@ header .right .select .menu {
   display: block;
 }
 
-/* Notifications sit as cards on the page background, as on the Notifications page */
 #notifications .menu {
   background: var(--background-1);
   overflow: hidden;
@@ -1042,7 +1027,6 @@ header .right .select .menu {
   padding: 10px 0 10px 20px;
 }
 
-/* Lists in a message are text, not items of the popup menu they're in */
 .notifications .menu li.notification-item .message li {
   line-height: normal;
   padding: 2px 4px;
@@ -1058,7 +1042,6 @@ header .right .select .menu {
 
 /* End message styling */
 
-/* Shared by notifications and sent messages, colored to stand apart from the text */
 time.timestamp {
   color: var(--notification-link-color);
   float: right;
@@ -1143,8 +1126,8 @@ time.timestamp {
 }
 
 #profile .button .menu-icon {
-  border: 2px solid var(--main-border-1);
-  border-radius: 100%;
+  border: 2px solid var(--avatar-border);
+  border-radius: var(--radius-s);
   float: right;
   font-size: 20px;
   height: 20px;
@@ -1208,7 +1191,6 @@ time.timestamp {
   color: inherit;
 }
 
-/* Like the group labels in Settings */
 #profile .menu li.appearance .help {
   padding-bottom: 5px;
   font-size: var(--font-size-s);
@@ -1222,7 +1204,7 @@ time.timestamp {
 
 #profile .menu li.appearance button {
   flex: 1;
-  line-height: normal; /* Icon above the label, so not one 30px row */
+  line-height: normal;
   width: auto;
 }
 
@@ -1276,6 +1258,7 @@ nav .links li {
 
 .submenu.tabs .links {
   margin-bottom: -1px;
+  margin-left: 0;
   text-align: left;
   white-space: nowrap;
   width: 100%;
@@ -1321,7 +1304,6 @@ nav .links li {
   color: var(--text-color);
 }
 
-/* Keep counts distinguishable from the hover background */
 .submenu.tabs .links a:hover .count {
   background: var(--count-background-highlight);
 }
@@ -1399,20 +1381,73 @@ body > form,
   user-select: none;
 }
 
-.check-box .fas {
-  margin-right: 6px;
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid var(--toggle-color-1);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 16px;
+  margin: 0;
+  position: relative;
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+  vertical-align: middle;
+  width: 16px;
 }
 
-.check-box .fas:before {
-  color: var(--toggle-color-1);
-  content: '';
-  font-weight: normal;
+input[type='checkbox'] {
+  border-radius: var(--radius-xs);
 }
 
-.check-box.enabled .fas:before {
-  color: var(--accent-color);
-  content: '';
-  font-weight: bold;
+input[type='radio'] {
+  border-radius: 50%;
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+input[type='checkbox']:checked::before,
+input[type='radio']:checked::before {
+  content: '';
+  left: 50%;
+  position: absolute;
+  top: 50%;
+}
+
+input[type='checkbox']:checked::before {
+  border: solid var(--fill-text-color);
+  border-width: 0 0 2px 2px;
+  height: 4px;
+  transform: translate(-50%, -75%) rotate(-45deg);
+  width: 8px;
+}
+
+input[type='radio']:checked::before {
+  background: var(--fill-text-color);
+  border-radius: 50%;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  width: 6px;
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline: 2px solid var(--control-focus-border);
+  outline-offset: 2px;
+}
+
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  cursor: default;
+  opacity: 0.4;
 }
 
 .tabs nav ul li {
@@ -1435,7 +1470,6 @@ body > form,
   display: none;
 }
 
-/* A hint below a field, like the help texts in Settings */
 .field-hint {
   color: var(--text-tertiary-color);
   font-size: var(--font-size-s);
@@ -1451,7 +1485,6 @@ body > form,
   text-align: center;
 }
 
-/* Sign-in and other account pages: a centered card led by the logo */
 #error.entrance-page {
   background: var(--background-1);
 }
@@ -1489,7 +1522,6 @@ body > form,
   color: var(--accent-color-alt);
 }
 
-/* The page's one action, like Sign in on the sign-in form */
 .entrance > form button[type='submit'] {
   background: var(--accent-background);
   border: none;
@@ -1523,7 +1555,6 @@ body > form,
   margin-bottom: 6px;
 }
 
-/* Recessed into the card, like fields in the Settings sections */
 #standalone-sign-in input[type='text'],
 #standalone-sign-in input[type='password'] {
   background: var(--input-background-2);
@@ -1601,7 +1632,6 @@ body > form,
   width: 100px;
 }
 
-/* Primary buttons stay green on hover, rather than taking the neutral hover above */
 .controls button.button.active:hover,
 .controls a.button.active:hover {
   background: var(--accent-background);
@@ -1674,7 +1704,6 @@ body > form,
   padding: 12px 0;
 }
 
-/* Team and project info: long-form text, so set for reading */
 .container .info.long-form {
   background: var(--card-background);
   border-radius: var(--radius-l);
@@ -1691,7 +1720,6 @@ body > form,
   display: none;
 }
 
-/* Without info, the message takes the card's place */
 .container .no-results.long-form {
   background: var(--card-background);
   border-radius: var(--radius-l);
@@ -1699,7 +1727,6 @@ body > form,
   padding: 28px 32px;
 }
 
-/* Empty tabs and lists show their message in a card, like the Info tab */
 #main .container > p.no-results {
   background: var(--card-background);
   border-radius: var(--radius-l);
@@ -1711,7 +1738,6 @@ body > form,
   color: var(--accent-color-alt);
 }
 
-/* A line under a section title, explaining the section */
 .section-subtitle {
   color: var(--text-secondary-color);
   display: block;
@@ -1724,7 +1750,6 @@ body > form,
   text-transform: none;
 }
 
-/* Segmented control: the active option sits raised on a recessed track */
 .toggle-button {
   background: var(--segment-background);
   border-radius: var(--radius-s);

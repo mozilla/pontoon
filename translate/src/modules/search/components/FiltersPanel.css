@@ -56,7 +56,6 @@
   animation: menu-in var(--duration-medium) var(--ease-out);
 }
 
-/* Side padding instead of margin keeps the accent bar inside the scroll area */
 .filters-panel .menu ul {
   margin: var(--menu-padding) 0;
   padding: 0 var(--menu-padding);
@@ -184,7 +183,7 @@
 }
 
 .filters-panel .menu li.author img {
-  border-radius: 6px;
+  border-radius: var(--radius-s);
   border: 2px solid var(--translation-border-2);
   vertical-align: top;
 }

@@ -65,7 +65,6 @@
   height: auto;
 }
 
-/* Neutral like other buttons; green stays for confirming actions like Save */
 .log-list .sync-now .button:hover {
   background: var(--hover-background);
   color: var(--text-color);

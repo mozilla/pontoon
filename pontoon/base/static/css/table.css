@@ -17,14 +17,10 @@ table.table.project-list.hidden {
   font-style: italic;
 }
 
-/* Rows get a rounded hover background */
 .table tbody tr:hover td {
   background: var(--background-hover-1);
 }
 
-/* Draw the header line 6px above the cells' bottom, so the first row's hover
- * background doesn't touch it. A spacer element in tbody would do the same, but
- * makes every row shown by the filter relayout the whole table. */
 .table thead tr {
   border-bottom: none;
 }
@@ -40,7 +36,6 @@ table.table.project-list.hidden {
 }
 
 .table tbody td:last-child,
-/* The request checkbox and radio cells at the end are hidden until requesting */
 .table tbody td:has(+ td:is(.check, .radio):last-child) {
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }
@@ -295,16 +290,16 @@ table.table.project-list.hidden {
 }
 
 .table .progress .chart-wrapper .chart {
-  display: table;
+  border-radius: var(--radius-pill);
+  display: flex;
   font-size: 0;
   height: 3px;
   margin-top: 2px;
-  table-layout: fixed;
+  overflow: hidden;
   width: 295px;
 }
 
 .table .progress .chart-wrapper .chart span {
-  display: table-cell;
   height: 100%;
 }
 

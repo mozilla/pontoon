@@ -35,7 +35,7 @@
 }
 
 .project-selector .project.select .menu ul {
-  max-height: 215px; /* 6.5 items, hinting at more */
+  max-height: 215px;
 }
 
 .project-selector .project.select .menu li {

@@ -26,7 +26,6 @@
     }
   }
 
-  /* Chevrons point up while their menu is open */
   &.opened .visibility-switch .fa-chevron-down {
     transform: translate(45%, -20%) rotate(180deg);
   }
@@ -108,7 +107,6 @@
       }
 
       &.check-box {
-        /* Sized like checkboxes on other pages, beside 14px labels */
         i {
           font-size: 14px;
           padding-right: 10px;

@@ -208,7 +208,6 @@
   }
 }
 
-/* Accent bar in the gutter of the hovered menu item, as in the rest of the app */
 :is(
     .user-menu,
     .editor-settings,

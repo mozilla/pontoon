@@ -97,7 +97,6 @@
   transition: background var(--duration-fast);
 }
 
-/* The panel already uses the hover color, so hovered buttons go darker */
 .batch-actions .actions-panel button:hover {
   background: var(--button-background-highlight-2);
 }

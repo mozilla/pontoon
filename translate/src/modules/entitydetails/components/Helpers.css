@@ -46,7 +46,6 @@
   color: var(--translation-color);
 }
 
-/* Underline the active tab */
 .react-tabs__tab--selected::after {
   background: var(--accent-color-alt);
   border-radius: var(--radius-pill);

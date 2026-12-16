@@ -1,4 +1,3 @@
-/* Notifications sit as cards on the page background, as on the Notifications page */
 .user-notification {
   background: var(--card-background);
   border-radius: var(--radius-m);

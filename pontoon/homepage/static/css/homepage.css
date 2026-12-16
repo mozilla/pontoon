@@ -181,11 +181,6 @@ body.addon-promotion-active #edit-homepage .select {
   top: calc(var(--header-height) + 54px);
 }
 
-#edit-homepage .button {
-  background: var(--accent-background);
-  color: var(--hero-button-color);
-}
-
 #edit-homepage .fas {
   margin-right: 7px;
 }
@@ -320,7 +315,7 @@ body.addon-promotion-active #edit-homepage .select {
 
 #section-4 .box {
   border: 2px solid var(--main-border-1);
-  border-radius: var(--radius-m); /* Like other cards, not buttons */
+  border-radius: var(--radius-m);
   margin-left: 20px;
   padding: 10px;
   padding-top: 18px;

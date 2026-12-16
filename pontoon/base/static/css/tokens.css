@@ -1,10 +1,9 @@
-/* Design tokens shared by all pages and the translate view */
 :root {
   /* Corner radii */
-  --radius-xs: 3px; /* Chips, counts, small badges */
-  --radius-s: 5px; /* Controls: buttons, inputs, list items */
-  --radius-m: 12px; /* Menus, popups, cards */
-  --radius-l: 16px; /* Large panels and sections */
+  --radius-xs: 3px;
+  --radius-s: 5px;
+  --radius-m: 12px;
+  --radius-l: 16px;
   --radius-pill: 999px;
 
   /* Type scale */
@@ -13,7 +12,7 @@
   --font-size-l: 15px;
   --font-size-xl: 18px;
 
-  /* Small buttons, where a regular 30px one would crowd its row */
+  /* Small buttons */
   --small-button-font-size: var(--font-size-s);
   --small-button-height: 24px;
   --small-button-padding: 4px 10px;
@@ -21,7 +20,7 @@
   /* Menus */
   --menu-padding: 6px;
   --menu-item-padding: 8px 12px;
-  --menu-offset: 6px; /* Gap between a menu and the control opening it */
+  --menu-offset: 6px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);

@@ -18,7 +18,6 @@ menu.controls #toggle-projects {
   display: none;
 }
 
-/* Match the label-to-chevron spacing of the Sync Log buttons */
 #toggle-projects .fa-chevron-right {
   margin-left: 2px;
 }

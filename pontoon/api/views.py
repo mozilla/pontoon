@@ -1052,6 +1052,15 @@ class UploadView(APIView):
             ]
         }
 
+    def translations(self, result) -> dict:
+        """Response field reporting the IDs of the translations written by the import."""
+        return {
+            "translations": [
+                {"key": list(key), "id": pk}
+                for key, pk in result.translation_ids.items()
+            ]
+        }
+
     def undefined_keys(self, result) -> dict:
         """Response fields reporting the keys with no matching entity in Pontoon."""
         return {
@@ -1076,7 +1085,8 @@ class UploadTranslationsView(UploadView):
     @upload_schema(
         UploadTranslationsResponseSerializer,
         accepted="Upload accepted. Reports the number of translations updated and "
-        "unchanged, and the keys not found in Pontoon.",
+        "unchanged, the IDs of the translations updated, and the keys not found in "
+        "Pontoon.",
         forbidden="Missing translate permission, or read-only project locale.",
         description=(
             "Update translations from an uploaded file, as the authenticated user. "
@@ -1099,6 +1109,7 @@ class UploadTranslationsView(UploadView):
             {
                 "updated": result.updated,
                 "unchanged": result.unchanged,
+                **self.translations(result),
                 **self.undefined_keys(result),
                 **self.badge_updates(badges),
             }
@@ -1110,8 +1121,8 @@ class UploadPretranslationsView(UploadView):
 
     @upload_schema(
         UploadPretranslationsResponseSerializer,
-        accepted="Upload accepted. Reports how the pretranslations were stored, and "
-        "the keys not found in Pontoon.",
+        accepted="Upload accepted. Reports how the pretranslations were stored, the "
+        "IDs of the pretranslations stored, and the keys not found in Pontoon.",
         forbidden="Missing membership of the pretranslators group, missing translate "
         "permission, or read-only project locale.",
         description=(
@@ -1150,6 +1161,7 @@ class UploadPretranslationsView(UploadView):
                 "converted": result.converted,
                 "unchanged": result.unchanged,
                 "skipped": result.skipped,
+                **self.translations(result),
                 **self.failed_checks(result),
                 **self.undefined_keys(result),
                 **self.badge_updates(badges),
@@ -1161,8 +1173,8 @@ class UploadSuggestionsView(UploadView):
     @upload_schema(
         UploadSuggestionsResponseSerializer,
         accepted="Upload accepted. Reports the number of suggestions created and "
-        "restored, the translations Pontoon already had, and the keys not found in "
-        "Pontoon.",
+        "restored, and their IDs, the translations Pontoon already had, and the keys "
+        "not found in Pontoon.",
         forbidden="Missing translate permission, or read-only project locale.",
         description=(
             "Store translations from an uploaded translation file as unreviewed "
@@ -1201,6 +1213,7 @@ class UploadSuggestionsView(UploadView):
                 "created": result.created,
                 "restored": result.restored,
                 "unchanged": result.unchanged,
+                **self.translations(result),
                 **self.failed_checks(result),
                 **self.undefined_keys(result),
                 **self.badge_updates(badges),

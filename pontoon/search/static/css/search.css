@@ -10,7 +10,6 @@
         font-size: 0;
         margin: 0 auto;
 
-        /* Larger than other fields: searching is what the page is for */
         > .search-wrapper {
           border-radius: var(--radius-m);
           box-sizing: border-box;
@@ -74,10 +73,10 @@
 
             .check-box-wrapper {
               font-size: var(--font-size-m);
-              margin-left: 20px; /* Apart from the previous option's label */
+              margin-left: 20px;
               width: auto;
 
-              .fas {
+              input {
                 margin-left: 0;
               }
             }
@@ -88,7 +87,7 @@
             flex-direction: row-reverse;
             justify-content: flex-end;
             align-items: center;
-            gap: 6px; /* Close to its own label, on a shared line */
+            gap: 6px;
           }
         }
       }

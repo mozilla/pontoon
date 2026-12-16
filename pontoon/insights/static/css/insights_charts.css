@@ -10,7 +10,7 @@
   font-size: var(--font-size-xl);
   font-style: normal;
   font-weight: bold;
-  height: 30px; /* As tall as the controls, so they center on the title */
+  height: 30px;
   letter-spacing: normal;
   line-height: 30px;
   margin-bottom: 25px;
@@ -18,7 +18,6 @@
 
 /* Tooltip */
 
-/* As tall as buttons and other header controls */
 #insights .controls .selector {
   align-items: center;
   background: var(--button-background-2);

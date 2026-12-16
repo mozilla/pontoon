@@ -9,10 +9,10 @@
   color: var(--translation-color);
   font-size: 14px;
   font-weight: 300;
-  height: 40px;
+  height: 48px;
   line-height: 17px;
   padding: 10px 25px;
-  margin: 10px 5px 0 0;
+  margin: 6px 5px 0 0;
 }
 
 .user-signin button:hover {

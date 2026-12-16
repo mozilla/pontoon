@@ -2,7 +2,6 @@
   float: left;
 }
 
-/* A card, like the dashboard headings: who the person is */
 #main .container .left-column {
   background: var(--card-background);
   border-radius: var(--radius-l);
@@ -14,7 +13,7 @@
 }
 
 #main .container .left-column .avatar img {
-  border-radius: var(--radius-m); /* Nested in the card's corner */
+  border-radius: var(--radius-m);
   box-sizing: border-box;
   height: auto;
   width: 100%;
@@ -46,7 +45,6 @@ h2 {
 .avatar .status {
   box-sizing: border-box;
   display: flex;
-  /* Inside the picture's 2px border; the link's descender gap adds 3px below */
   width: calc(100% - 4px);
   height: 24px;
   align-items: center;
@@ -152,7 +150,6 @@ h2 {
   margin: 10px 8px 0 0;
 }
 
-/* Three per row */
 .achievements .badge-wrapper:nth-of-type(3n) {
   margin-right: 0;
 }
@@ -339,7 +336,6 @@ h4.superuser {
   text-align: left;
 }
 
-/* Centered vertically, so it stays in place when it flips */
 #contributions .type-selector .selector .icon {
   align-items: center;
   bottom: 0;
@@ -589,7 +585,6 @@ svg.js-calendar-graph-svg {
   color: var(--text-tertiary-color);
 }
 
-/* Line up with the timeline bubbles, past the timeline line */
 #show-more {
   margin-left: 52px;
   background: var(--button-background-1);
@@ -609,7 +604,6 @@ svg.js-calendar-graph-svg {
   color: var(--text-color);
 }
 
-/* On the sidebar card */
 .personal-information .button:hover {
   background: var(--button-background-highlight-2);
   color: var(--text-color);

@@ -97,7 +97,6 @@
   display: none;
 }
 
-/* Stretch the scrolling list into the gutter to keep the accent bar visible */
 .project-menu .menu ul {
   margin: 0 calc(-1 * var(--menu-padding));
   max-height: 318px;

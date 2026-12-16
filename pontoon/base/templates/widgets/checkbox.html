@@ -4,15 +4,20 @@
     data-attribute="{{ attribute }}"
     {% if title %}title="{{ title }}"{% endif %}
   >
-    <div class="check-box-wrapper">
+    <label class="check-box-wrapper">
       <span class="label">{{ label }}</span>
-      <i class="fas fa-fw"></i>
-    </div>
+      {% if form_field %}
+        {{ form_field }}
+      {% else %}
+        <input
+          type="checkbox"
+          {% if is_enabled %}checked{% endif %}
+          {% if not label and title %}aria-label="{{ title }}"{% endif %}
+        />
+      {% endif %}
+    </label>
     {% if help %}
       <p class="help">{{ help|safe }}</p>
-    {% endif %}
-    {% if form_field %}
-      {{ form_field }}
     {% endif %}
   </div>
 {% endmacro %}

@@ -38,7 +38,6 @@
   width: auto;
 }
 
-/* The link fills the item, so the whole row is clickable */
 .download-selector.opened .menu li {
   padding: 0;
 }

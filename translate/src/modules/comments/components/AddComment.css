@@ -61,7 +61,7 @@
 }
 
 .comments-mention-list .mention .user-avatar img {
-  border-radius: 6px; /* Like other avatars */
+  border-radius: var(--radius-s);
   border: 1px solid var(--translation-border);
   margin-right: 8px;
 }

@@ -44,7 +44,6 @@
   padding-left: 6px;
 }
 
-/* Stretch the scrolling list into the gutter to keep the accent bar visible */
 .locale-menu-list {
   margin: 0 calc(-1 * var(--menu-padding));
   max-height: 200px;
@@ -66,7 +65,6 @@
   flex-shrink: 0;
 }
 
-/* Chevrons point toward the menu, and flip while it is open */
 .locale-menu-trigger .locale-menu-arrow {
   color: var(--translation-secondary-color);
   flex: none;

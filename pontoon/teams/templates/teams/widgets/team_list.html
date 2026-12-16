@@ -47,7 +47,13 @@
       {% endif %}
     </td>
     {% if request %}
-      <td class="radio far fa-circle"></td>
+      <td class="radio">
+        <input
+          type="radio"
+          name="requested-team"
+          aria-label="Request {{ locale.name }}"
+        />
+      </td>
     {% endif %}
   </tr>
 {% endmacro %}

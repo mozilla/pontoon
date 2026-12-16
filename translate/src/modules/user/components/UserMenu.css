@@ -12,7 +12,7 @@
 .user-menu .selector .menu-icon,
 .user-menu .menu li.details img {
   border: 2px solid var(--avatar-border);
-  border-radius: 6px;
+  border-radius: var(--radius-s);
 }
 
 .user-menu .selector img {
@@ -126,7 +126,6 @@
   padding: 4px 10px 8px;
 }
 
-/* Like the group labels in Settings */
 .appearance .help {
   padding-bottom: 5px;
   font-size: var(--font-size-s);
@@ -134,7 +133,6 @@
   text-transform: uppercase;
 }
 
-/* Segmented control: the active option sits raised on a recessed track */
 .menu .toggle-button {
   background: var(--segment-background);
   border-radius: var(--radius-s);

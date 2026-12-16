@@ -19,7 +19,6 @@
   position: relative;
 }
 
-/* Vertically centered on the input, inside the wrapper's padding */
 .machinery > .search-wrapper > label,
 .machinery > .search-wrapper > button.clear {
   align-items: center;

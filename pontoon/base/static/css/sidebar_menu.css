@@ -9,21 +9,18 @@
 
 .menu.left-column ul {
   max-height: none;
-  overflow: visible; /* Don't clip the accent bar in the gutter */
+  overflow: visible;
 }
 
-/* No transition: the link color changes instantly, so the background must too */
 .menu.left-column li {
   border-radius: var(--radius-s);
   position: relative;
 }
 
-/* Keep adjacent hovered and selected items apart */
 .menu.left-column li + li {
   margin-top: 2px;
 }
 
-/* Equal space above and below, overriding the gap between items */
 .menu.left-column li.horizontal-separator {
   margin: 6px 0;
 }
@@ -40,7 +37,6 @@
   color: var(--text-color);
 }
 
-/* Accent bar in the gutter, like popup menus and tabs */
 .menu.left-column li.selected::before {
   background: var(--accent-color-alt);
   border-radius: var(--radius-pill);
@@ -85,7 +81,6 @@
   display: block;
 }
 
-/* List items are separate cards */
 .menu.right-column li.notification-item {
   background: var(--card-background);
   border-radius: var(--radius-l);

@@ -3,220 +3,511 @@ body {
   position: relative;
 }
 
-.select {
-  padding-left: 0;
+#admin-form {
+  color: var(--text-secondary-color);
+  font-size: var(--font-size-m);
+}
+
+#heading .columns {
+  display: flex;
+  justify-content: space-between;
+}
+
+#heading .side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 360px;
+}
+
+#heading .side .details {
+  width: 100%;
+}
+
+#heading .actions {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+}
+
+#heading .actions .button {
+  background: var(--button-background-2);
+  border: none;
+  border-radius: var(--radius-s);
+  color: var(--text-secondary-color);
+  font-size: var(--font-size-m);
+  font-weight: 400;
+  height: auto;
+  padding: 7px 12px;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+#heading .actions .button .fas {
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+#heading .actions .button.in-progress {
+  cursor: default;
+}
+
+#heading .actions .button:hover {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
+}
+
+#admin-form .card {
+  margin-bottom: 24px;
+}
+
+#admin-form h3,
+#admin-form h4 {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+#admin-form h3 {
+  margin-bottom: 24px;
+}
+
+#admin-form h4 {
+  border-top: 1px solid var(--main-border-1);
+  color: var(--text-color);
+  font-size: var(--font-size-l);
+  font-weight: bold;
+  margin: 28px 0 16px;
+  padding-top: 24px;
+}
+
+#admin-form .row {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+#admin-form .row.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+#admin-form .row.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+#admin-form .field {
+  margin-bottom: 20px;
+  min-width: 0;
+}
+
+#admin-form .row .field,
+#admin-form .field:last-child {
+  margin-bottom: 0;
+}
+
+#admin-form label:not(.admin-switch, .admin-check-box) {
+  display: block;
+  padding-bottom: 6px;
   text-align: left;
 }
 
-select {
-  background: var(--input-background-1);
-  border: none;
+#admin-form input[type='text'],
+#admin-form input[type='password'],
+#admin-form input[type='url'],
+#admin-form input[type='number'],
+#admin-form input[type='date'],
+#admin-form textarea {
+  background: var(--input-background-2);
+  border: 1px solid var(--main-border-1);
   border-radius: var(--radius-s);
+  box-sizing: border-box;
   color: var(--input-color-1);
-  height: 33px;
+  display: block;
+  float: none;
+  font-size: var(--font-size-m);
+  height: 30px;
+  margin: 0;
+  padding: 0 8px;
+  width: 100%;
 }
 
-h1 {
-  color: var(--text-color);
-  font-size: 48px;
-  letter-spacing: -1px;
-  margin-bottom: 40px;
-  position: relative;
+#admin-form input:focus,
+#admin-form textarea:focus {
+  border-color: var(--control-focus-border);
 }
 
-h1 aside {
-  bottom: 8px;
-  position: absolute;
-  right: 0;
+#admin-form textarea {
+  height: 100px;
+  padding: 6px 8px;
+  resize: vertical;
 }
 
-h1 a {
+#admin-form .search-wrapper {
+  background: var(--input-background-2);
+  border-color: var(--main-border-1);
+}
+
+#admin-form .field-hint a {
   color: var(--accent-color-alt);
-  font-size: 14px;
-  font-weight: 300;
-  letter-spacing: 0;
-  margin-left: 20px;
 }
 
-body > form {
-  color: var(--text-secondary-color);
-  font-size: 14px;
-  padding: 40px 20px 100px;
+#admin-form .errorlist {
+  color: var(--danger-color);
+  font-size: var(--font-size-s);
+  font-style: italic;
+  line-height: 1.5;
+  list-style: none;
+  margin: 5px 0 0;
 }
 
-form > div {
-  margin: 20px 0;
+#admin-form .toggle-button {
+  display: flex;
+}
+
+#admin-form .toggle-button button {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 4px;
+  width: auto;
+}
+
+#admin-form h3 .toggle-button button {
+  flex: none;
+  width: 90px;
+}
+
+#admin-form .general .row {
+  column-gap: 40px;
+  margin-bottom: 16px;
+}
+
+#admin-form .general .row:last-child {
+  margin-bottom: 0;
+}
+
+#admin-form .general .field {
+  align-items: center;
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+}
+
+#admin-form .general .field label {
+  padding-bottom: 0;
   text-align: right;
 }
 
-form > div.controls:last-child {
-  margin-top: 70px;
+#admin-form .general .field .errorlist {
+  grid-column: 2;
 }
 
-form > section > div {
-  margin-top: 20px;
-}
-
-form > div.inline.delete,
-form > section > div.inline.delete {
-  opacity: 0.3;
-}
-
-h3 {
-  font-size: 30px;
-  margin-top: 70px;
-}
-
-h4 {
-  color: var(--text-color);
-  font-size: 18px;
-  font-style: italic;
+.admin-switch {
+  align-items: center;
+  color: var(--text-secondary-color);
+  cursor: pointer;
+  display: inline-grid;
+  font-size: var(--font-size-m);
   font-weight: 300;
-  margin-top: 40px;
+  gap: 8px;
+  grid-template-columns: auto auto;
+  padding: 0;
+  transition: color var(--duration-fast);
 }
 
-label {
-  display: block;
-  padding-bottom: 3px;
+.admin-switch:hover {
+  color: var(--text-color);
+}
+
+.admin-switch .on,
+.admin-switch .off {
+  grid-area: 1 / 2;
   text-align: left;
 }
 
-input[type='text'],
-input[type='password'],
-input[type='url'],
-input[type='number'],
-input[type='date'],
-textarea {
-  display: block;
+.admin-switch .on,
+.admin-switch.enabled .off {
+  visibility: hidden;
+}
+
+.admin-switch.enabled .on {
+  visibility: visible;
+}
+
+#heading .details .admin-switch {
+  float: right;
+  line-height: inherit;
+}
+
+#heading .details .admin-stars {
+  float: right;
   height: 24px;
-  margin-left: -1px;
-  width: 975px;
 }
 
-/* Keep the admin form's own sizing, as tall as its selects */
-input[type='text'],
-input[type='password'],
-input[type='url'],
-input[type='number'],
-input[type='date'] {
-  box-sizing: content-box;
-  padding: 4px 3px 3px;
+#heading .details .admin-switch,
+#heading .details .admin-stars {
+  justify-content: start;
+  width: 80px;
 }
 
-.half label {
-  float: left;
-  width: 490px;
+#heading .details .admin-stars button {
+  font-size: 13px;
+  padding: 0 1px;
 }
 
-.half input {
-  margin-right: 5px;
-  width: 480px;
+#heading .details .admin-switch span {
+  min-width: 4em;
 }
 
-.half input:last-child {
-  margin-right: 0;
-  width: 481px;
+#admin-form .admin-select {
+  display: block;
+  padding-left: 0;
 }
 
-.half .for-name .errorlist {
-  float: left;
+#admin-form .admin-select .selector {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 0 12px;
+  width: 100%;
 }
 
-.half .for-slug .errorlist {
-  float: right;
+#admin-form .admin-select.opened .selector {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
 }
 
-.half .errorlist li {
-  margin: 0;
+#admin-form .admin-select .selector .label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-form .button {
-  float: right;
+#admin-form .admin-select .selector .fas {
+  color: var(--text-tertiary-color);
+  font-size: 10px;
 }
 
-form .controls .button.delete-inline {
-  font-size: 18px;
-  height: 33px;
-  width: 33px;
-  padding: 4px;
+#admin-form .admin-select .menu {
+  bottom: auto;
+  box-sizing: border-box;
+  min-width: 100%;
+  top: calc(30px + var(--menu-offset));
+  z-index: 30;
 }
 
-form .controls .button.manage-resources[disabled] {
+#admin-form .admin-select .menu ul {
+  max-height: 300px;
+  overflow: auto;
+}
+
+#admin-form .admin-select .menu li.selected {
+  color: var(--accent-color);
+}
+
+.admin-stars {
+  align-items: center;
+  display: flex;
+  height: 30px;
+}
+
+.admin-stars button {
+  background: none;
+  border: none;
+  color: var(--inactive-icon-color);
+  cursor: pointer;
+  font-size: 16px;
+  height: 100%;
+  padding: 0 3px;
+  transition: color var(--duration-fast);
+}
+
+.admin-stars button:first-child {
+  padding-left: 0;
+}
+
+.admin-stars button.active,
+.admin-stars:has(button:hover) button {
+  color: var(--accent-color);
+}
+
+.admin-stars button:hover ~ button {
+  color: var(--inactive-icon-color);
+}
+
+#admin-form .checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+
+#admin-form .admin-check-box {
+  align-items: center;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  padding: 0;
+  position: relative;
+  transition: color var(--duration-fast);
+}
+
+#admin-form .admin-check-box:hover {
+  color: var(--text-color);
+}
+
+#admin-form .radios {
+  margin-bottom: 20px;
+}
+
+#admin-form .radios label {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  padding: 4px 0;
+  position: relative;
+  transition: color var(--duration-fast);
+}
+
+#admin-form .radios label:hover {
+  color: var(--text-color);
+}
+
+#admin-form .button {
+  background: var(--button-background-2);
+  border: none;
+  border-radius: var(--radius-s);
+  box-sizing: border-box;
+  color: var(--text-secondary-color);
+  display: inline-block;
+  font-size: var(--font-size-m);
+  font-weight: 400;
+  height: 30px;
+  line-height: 16px;
+  padding: 7px 12px;
+  text-align: center;
+  text-transform: none;
+  transition:
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+#admin-form .button:hover {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
+}
+
+#admin-form .page-title .button {
+  background: var(--button-background-1);
+}
+
+#admin-form .page-title .button:hover {
+  background: var(--hover-background);
+}
+
+#admin-form .form-controls .button.save {
+  background: var(--accent-background);
+  color: var(--fill-text-color);
+}
+
+#admin-form .form-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+#admin-form .form-controls .button {
+  min-width: 120px;
+}
+
+#admin-form .button.delete-inline {
+  font-size: 16px;
+  padding: 0;
+  width: 30px;
+}
+
+#admin-form .button.delete-repo {
+  font-size: 16px;
+  padding: 0;
+  width: 30px;
+}
+
+#admin-form .button.delete-inline:hover,
+#admin-form .button.delete-repo:hover {
+  background: var(--danger-background);
+  color: var(--fill-text-color);
+}
+
+#admin-form .button.manage-resources[disabled] {
   color: var(--disabled-button-color);
   cursor: auto;
 }
 
-form .controls .button.manage-resources[disabled]:hover {
-  background: var(--button-background-1);
+#admin-form .button.manage-resources[disabled]:hover {
+  background: var(--button-background-2);
 }
 
-.controls .button,
-.controls .button {
-  width: 150px;
-}
-
-.admin-project .search-wrapper {
-  background: var(--input-background-1);
-}
-
-.controls .button.sync,
-.controls .button.sync:hover {
-  float: left;
-}
-
-form a:link,
-form a:visited {
-  color: var(--accent-color-alt);
-  float: right;
-  text-transform: uppercase;
-}
-
-#admin-form a.add-inline,
-#admin-form a.add-repo {
-  font-size: 14px;
-  font-style: normal;
-  letter-spacing: 0;
-  margin-top: 17px;
-}
-
-.controls .cancel {
-  margin: 5px 9px;
-}
-
-.controls .save {
-  width: 150px !important;
-}
-
-.controls .checkbox {
-  float: left;
-  margin: -1px 20px 0 0;
-  text-transform: uppercase;
+#admin-form .button.manage-resources.active {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
 }
 
 .locales {
-  margin-top: 40px;
+  margin-bottom: 20px;
 }
 
-.double-list-selector .locale.select .menu {
+.admin-team-selector,
+.locales-pretranslate .multiple-item-selector,
+.locales-toolbar {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* The clearfix would take grid cells */
+.admin-team-selector::before,
+.admin-team-selector::after,
+.locales-pretranslate .multiple-item-selector::before,
+.locales-pretranslate .multiple-item-selector::after {
+  content: none;
+}
+
+.locales-toolbar .checks {
+  margin-bottom: 0;
+}
+
+#admin-form .repo-locale-control .toggle-button button {
+  width: 130px;
+}
+.double-list-selector .locale.select,
+.multiple-item-selector .item.select,
+.multiple-item-selector .item.select.selected {
+  float: none;
+  min-width: 0;
+  width: auto;
+}
+
+.double-list-selector .locale.select .menu,
+.multiple-item-selector .item.select .menu {
   background: transparent;
   border-bottom: 1px solid var(--main-border-1);
-  margin: 2px 0 -4px -1px;
+  box-sizing: border-box;
+  margin: 2px 0 0;
   overflow: auto;
   padding: 10px 0;
-  width: 295px;
+  width: 100%;
 }
 
 .double-list-selector .locale.select .menu ul li {
+  box-sizing: border-box;
   padding-left: 20px;
   padding-right: 20px;
   position: relative;
   width: 100%;
-
-  -moz-box-sizing: border-box;
-  box-sizing: border-box;
 }
 
-/* Arrows sit in the wider padding, clear of the locale code */
 .double-list-selector .locale.select .menu ul li .arrow {
   right: 6px;
 }
@@ -226,12 +517,14 @@ form a:visited {
   left: 6px;
 }
 
-/* Labels centered on the Move all buttons beside them */
-.double-list-selector .locale.select label {
+#admin-form .double-list-selector .locale.select label {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
   line-height: var(--small-button-height);
 }
 
-/* An action, so a small button like Move all in other item selectors */
 .double-list-selector .move-all:link,
 .double-list-selector .move-all:visited {
   background: var(--button-background-2);
@@ -242,7 +535,6 @@ form a:visited {
   height: var(--small-button-height);
   line-height: 16px;
   padding: var(--small-button-padding);
-  text-transform: none;
   transition:
     background var(--duration-fast),
     color var(--duration-fast);
@@ -253,47 +545,9 @@ form a:visited {
   color: var(--text-color);
 }
 
-.double-list-selector .locale.select.selected label {
-  text-align: center;
-}
-
-.double-list-selector .locale.select.selected label .left {
-  float: left;
-}
-
-.double-list-selector .locale.select.readonly label {
-  text-align: right;
-}
-
-.double-list-selector .locale.select.readonly label a {
-  float: left;
-}
-
-.locale.select {
-  float: left;
-  width: auto;
-}
-
-form .locale.select.selected {
-  float: none;
-  margin-right: 49px;
-}
-
-form .locales-pretranslate .locale.select.selected {
-  margin-left: 49px;
-}
-
-form .locales-pretranslate .item.select.selected {
-  float: none;
-  margin: 0 49px;
-}
-
-.locale.select.readonly {
-  float: right;
-}
-
-.locale.select .menu ul {
-  height: 182px; /* 5.5 items, hinting at more */
+.locale.select .menu ul,
+.multiple-item-selector .item.select .menu ul {
+  height: 182px;
   margin-bottom: 0;
 }
 
@@ -302,286 +556,207 @@ form .locales-pretranslate .item.select.selected {
   width: auto;
 }
 
-#id_locales,
-#id_locales_readonly,
-#id_locales_pretranslate {
+#admin-form #id_locales,
+#admin-form #id_locales_readonly,
+#admin-form #id_locales_pretranslate {
   display: none;
 }
 
-.can-be-requested {
-  float: left;
-  width: 295px;
+.locales .errorlist {
+  text-align: center;
 }
 
-.copy-locales {
-  float: left;
-  margin-left: 48px;
-  width: 295px;
+.repository {
+  border-bottom: 1px solid var(--main-border-1);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
 }
 
-.deadline {
-  float: left;
-  width: 150px;
+.repository-empty {
+  display: none;
 }
 
-.priority {
-  float: left;
-  margin-left: 10px;
-  width: 165px;
+#admin-form .repository .field {
+  margin-bottom: 16px;
 }
 
-.contact {
-  float: right;
-  width: 300px;
+.repository .repo-row {
+  align-items: end;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 100px 1fr 30px;
 }
 
-.copy-locales select,
-.priority select,
-.contact select {
-  width: 100%;
+.repository.git .repo-row {
+  grid-template-columns: 100px 1fr 200px 30px;
 }
 
-.deadline input {
-  width: 144px;
+#admin-form .repository .repo-row .field {
+  margin-bottom: 0;
 }
 
-.checkbox label {
-  float: left;
-  padding: 6px 0 0 15px;
-  text-transform: uppercase;
-}
-
-.visibility {
-  position: relative;
-}
-
-.visibility #id_visibility {
-  position: absolute;
-  right: 0;
-  top: 5px;
-}
-
-.repository .delete-wrapper label {
-  display: inline;
-}
-
-.repository .delete-wrapper input[type='checkbox'] {
-  float: right;
-  margin: 2px;
-}
-
-.checkbox label input {
-  float: left;
-  margin-left: -18px;
-  margin-top: 1px;
-}
-
-.repository .type-wrapper {
-  float: left;
-  margin-right: 6px;
-}
-
-.repository .details-wrapper {
-  float: left;
-  width: 552px;
-}
-
-.repository.git .details-wrapper {
-  width: 768px;
-}
-
-.repository .details-wrapper input {
-  width: 916px;
-}
-
-.repository.git .details-wrapper input {
-  width: 763px;
+.repository .repo-row {
+  margin-bottom: 16px;
 }
 
 .repository .branch-wrapper {
   display: none;
-  float: left;
-  margin-left: 6px;
-  width: 138px;
 }
 
 .repository.git .branch-wrapper {
   display: block;
 }
 
-.repository .website-wrapper,
-.repository .prefix-wrapper,
-.repository .repository-toolbar {
-  margin-top: 20px;
+#admin-form .repository .repository-toolbar {
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
 }
 
-.repository .repository-toolbar > section {
-  display: inline-block;
-  float: left;
-}
-
-.repository .repository-toolbar > section.delete-wrapper {
-  float: right;
-}
-
-.inline input[id*='url'] {
-  float: left;
-  width: 603px;
-}
-
-.branch-wrapper input[type='text'] {
-  width: 142px;
-}
-
-.edit section .bottom {
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-.inline[data-count],
-.entity[data-count],
-.repository-empty {
+.repository input[name$='DELETE'] {
   display: none;
+}
+
+.repository.delete {
+  opacity: 0.3;
+}
+
+#admin-form .inline[data-count] {
+  display: none;
+}
+
+#admin-form .inline.delete {
+  opacity: 0.3;
+}
+
+.inline input[id$='DELETE'] {
+  display: none;
+}
+
+.externalresource.inline {
+  align-items: end;
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: 300px 1fr 30px;
+  margin-bottom: 12px;
+}
+
+.externalresource.inline label[for*='name'] {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.externalresource.inline label[for*='url'] {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.externalresource.inline .arrow {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+}
+
+.externalresource.inline input[id*='url'] {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.externalresource.inline .delete-inline {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.externalresource.inline .errorlist {
+  grid-column: 1 / -1;
+}
+
+.externalresource .arrow::after {
+  color: var(--text-secondary-color);
+  content: '▾';
+  pointer-events: none;
+  position: absolute;
+  right: 10px;
+  top: 6px;
 }
 
 .inline input[id*='name']::-webkit-calendar-picker-indicator {
   display: none; /* remove default arrow */
 }
 
-input#id_configuration_file {
-  margin-bottom: 5px;
+.tag.inline {
+  margin-bottom: 12px;
 }
 
-label[for='id_configuration_file'] a {
-  float: none;
-  text-transform: none;
+.tag.inline > div:first-child {
+  align-items: end;
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 170px 30px;
 }
 
-.externalresource .arrow::after {
-  content: '▾';
-  color: var(--text-secondary-color);
-  float: left;
-  margin: 6px 0 0 -20px;
-  pointer-events: none;
+.tag.inline label[for*='name'],
+.tag.inline input[id*='name'] {
+  grid-column: 1;
 }
 
-.inline label[for*='name'] {
-  float: left;
-  width: 325px;
+.tag.inline label[for*='slug'],
+.tag.inline input[id*='slug'] {
+  grid-column: 2;
 }
 
-.inline input[id*='name'] {
-  float: left;
-  width: 321px;
+.tag.inline label[for*='priority'],
+.tag.inline .admin-stars {
+  grid-column: 3;
 }
 
-.inline input[id$='DELETE'],
-.inline input[id$='obsolete'] {
+.tag.inline label {
+  grid-row: 1;
+}
+
+.tag.inline input,
+.tag.inline .admin-stars,
+.tag.inline .button {
+  grid-row: 2;
+}
+
+.tag.inline .button.manage-resources {
+  grid-column: 4;
+}
+
+.tag.inline .button.delete-inline {
+  grid-column: 5;
+}
+
+.tag.inline .multiple-item-selector {
   display: none;
+  gap: 32px;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 20px 0 8px;
 }
 
-.inline label[for*='url'] {
-  float: left;
-  width: 649px;
+.tag.inline .multiple-item-selector.opened {
+  display: grid;
 }
 
-.inline input[id*='name'],
-.inline label[for*='name'] {
-  margin-right: 6px;
+/* The clearfix would take grid cells */
+.tag.inline .multiple-item-selector::before,
+.tag.inline .multiple-item-selector::after {
+  content: none;
 }
 
-textarea {
-  height: 60px;
+#admin-form .tag.inline .button.manage-resources {
+  width: auto;
 }
 
-.subtitle {
-  font-size: 12px;
-  margin-top: 4px;
-  text-transform: uppercase;
-}
-
-.errorlist {
-  color: var(--danger-color);
-  display: inline-block;
-  font-size: 12px;
-  line-height: 14px; /* Strange, but needed to keep controls in line when error occurs */
-  list-style: none;
-  margin-left: 0;
-  margin-top: 2px;
-  text-transform: uppercase;
-}
-
-.errorlist li {
-  display: inline;
-  margin-left: 5px;
-}
-
-.locales .errorlist {
-  margin-top: 10px;
-  text-align: center;
-  width: 100%;
+.tag.inline .form-errors {
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 170px 30px;
 }
 
 .notification {
   display: block;
   margin-left: auto;
   margin-right: auto;
-}
-
-/* Code specific to the manage tags widget */
-.tag.inline label[for*='name'],
-.tag.inline label[for*='slug'],
-.tag.inline label[for*='priority'] {
-  box-sizing: border-box;
-  float: left;
-  width: 242px;
-  margin-right: 6px;
-}
-
-.tag.inline label[for*='priority'] {
-  margin-right: 0;
-}
-
-.tag.inline input[id*='name'],
-.tag.inline input[id*='slug'],
-.tag.inline select[id*='priority'] {
-  box-sizing: border-box;
-  float: left;
-  height: 33px;
-  width: 242px;
-  margin-right: 6px;
-}
-
-.tag.inline .button.manage-resources {
-  float: left;
-  width: 199px;
-  height: 33px;
-}
-
-.tag.inline .multiple-item-selector {
-  display: none;
-  margin: 40px 0;
-}
-
-.tag.inline .multiple-item-selector .item.select .menu {
-  width: 466px;
-}
-
-.tag.inline .multiple-item-selector .item.select .menu input[type='search'] {
-  width: 100%;
-}
-
-.tag.inline .form-errors {
-  clear: both;
-}
-
-.tag.inline .form-errors > div {
-  float: left;
-  width: 242px;
-  clear: both;
-  margin-right: 5px;
-}
-
-.tag.inline .form-errors > div:last-child {
-  margin-right: 0;
 }

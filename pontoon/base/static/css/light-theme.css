@@ -18,14 +18,13 @@ html {
 
   /* Surfaces */
   --header-background: #ffffff;
-  --header-border: #e3e3e3; /* The heading below is white too */
+  --header-border: #e3e3e3;
   --menu-background: #ffffff;
   --hover-background: #efefef;
-  --menu-outline: 0 0 0 1px #dddddd;
+  --menu-outline: 0 0 0 1px rgb(0 0 0 / 0.13), 0 8px 24px rgb(0 0 0 / 0.12);
   --card-background: #ffffff;
   --card-hover-background: #fbfbfb;
   --segment-background: #ececec;
-  /* Track on the page background, inset like the track on a card */
   --segment-page-background: #ececec;
   --segment-active-background: #ffffff;
 

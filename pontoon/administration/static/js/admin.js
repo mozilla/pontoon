@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
     enabledSection.style.display = showingDisabled ? 'block' : 'none';
     disabledSection.style.display = showingDisabled ? 'none' : 'block';
 
-    // The chevron points toward the list the button switches to
     toggleBtn.innerHTML = showingDisabled
       ? 'Disabled projects <span class="fas fa-chevron-right"></span>'
       : '<span class="fas fa-chevron-left"></span> Enabled projects';

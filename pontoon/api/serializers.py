@@ -585,6 +585,22 @@ def undefined_keys_count_field() -> serializers.IntegerField:
     )
 
 
+class UploadedTranslationSerializer(serializers.Serializer):
+    """A translation written by the upload."""
+
+    key = serializers.ListField(
+        child=serializers.CharField(),
+        help_text="Key of the string, in the same format as the `key` field of "
+        "entities.",
+    )
+    id = serializers.IntegerField(help_text="ID of the translation.")
+
+
+def uploaded_translations_field(help_text: str) -> UploadedTranslationSerializer:
+    """Upload response field listing the translations written by the upload."""
+    return UploadedTranslationSerializer(many=True, help_text=help_text)
+
+
 class BadgeUpdateSerializer(serializers.Serializer):
     """A badge level the user reached through the upload."""
 
@@ -609,6 +625,9 @@ class UploadTranslationsResponseSerializer(serializers.Serializer):
     )
     unchanged = serializers.IntegerField(
         help_text="Number of translations identical to the current ones, ignored."
+    )
+    translations = uploaded_translations_field(
+        "Translations added or replaced by the upload, with their IDs."
     )
     undefined_keys = undefined_keys_field()
     undefined_keys_count = undefined_keys_count_field()
@@ -656,6 +675,9 @@ class UploadPretranslationsResponseSerializer(serializers.Serializer):
         help_text="Number of strings left untouched, because they already have an "
         "approved translation, or are marked as fuzzy in the uploaded file."
     )
+    translations = uploaded_translations_field(
+        "Pretranslations created, replaced or converted by the upload, with their IDs."
+    )
     failed_checks = FailedCheckSerializer(
         many=True,
         help_text="Strings left untouched, because the uploaded translation fails "
@@ -683,6 +705,9 @@ class UploadSuggestionsResponseSerializer(serializers.Serializer):
     unchanged = serializers.IntegerField(
         help_text="Number of uploaded translations that the string already has as an "
         "unrejected translation, in any review state, ignored."
+    )
+    translations = uploaded_translations_field(
+        "Suggestions created or restored by the upload, with their IDs."
     )
     failed_checks = FailedCheckSerializer(
         many=True,

@@ -11,7 +11,6 @@
   margin-bottom: 40px;
 }
 
-/* Segmented control, like the theme toggle */
 #insights .controls .period-selector {
   background: var(--segment-background);
   border-radius: var(--radius-s);
@@ -35,7 +34,7 @@
   color: var(--toggle-color-1);
   font-size: var(--font-size-m);
   font-weight: 300;
-  height: 26px; /* With the track padding, as tall as the info button */
+  height: 26px;
   line-height: 26px;
   margin: 0;
   padding: 0 8px;

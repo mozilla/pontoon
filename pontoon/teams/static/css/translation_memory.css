@@ -154,7 +154,7 @@
 
         .actions {
           vertical-align: top;
-          width: 300px; /* Cancel and the delete confirmation on one line */
+          width: 300px;
 
           .button {
             background: var(--button-background-1);
@@ -165,12 +165,10 @@
             }
           }
 
-          /* One width, so the pair doesn't shift when Edit or Delete swaps for Cancel and Save */
           .button:not(.are-you-sure) {
             width: 90px;
           }
 
-          /* Neutral like other buttons; Save (confirm) and Delete keep their colors */
           .button.edit:hover,
           .button.cancel:hover {
             background: var(--hover-background);

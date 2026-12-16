@@ -1,4 +1,3 @@
-/* The whole wrapper is the card, so the controls sit inside it */
 #info-wrapper {
   background: var(--card-background);
   border-radius: var(--radius-l);
@@ -17,7 +16,6 @@
   margin-right: 6px;
 }
 
-/* Recessed into the card, like fields in the Settings sections */
 #info-wrapper .read-write-info textarea {
   background: var(--input-background-2);
   border: 1px solid var(--main-border-1);
@@ -37,7 +35,6 @@
   border-color: var(--control-focus-border);
 }
 
-/* Bottom right, like Use as template on sent messages */
 #info-wrapper .controls {
   margin: 16px 0 0;
   text-align: right;
@@ -52,8 +49,6 @@
   padding: 7px 12px;
 }
 
-/* Without info, Edit sits on the message's line, keeping the message centered
-   like in other empty cards */
 #info-wrapper:has(.no-results:not(.hidden)):has(.read-write-info.hidden)
   .controls {
   margin: 0;

@@ -1,4 +1,3 @@
-/* Two columns, as on the profile page: picture and section menu, then the sections */
 #main .container {
   display: flex;
   gap: 30px;
@@ -12,7 +11,6 @@
   flex: 0 0 690px;
 }
 
-/* The menu stays in view while the sections scroll past */
 #main .left-column .menu.left-column {
   float: none;
   margin-top: 20px;
@@ -73,13 +71,17 @@ form a:visited {
   display: inline-block;
 }
 
+#locale-settings > div,
+#account-settings {
+  text-align: left;
+}
+
 #locale-settings .locale-selector .locale.select {
   width: 295px;
 }
 
 #locale-settings .locale-selector .locale.select .button {
   align-items: center;
-  /* A button, like other dropdowns, not an input; only the height matches the fields */
   background: var(--button-background-2);
   border: none;
   border-radius: var(--radius-s);
@@ -156,7 +158,7 @@ form a:visited {
 
 #main .field {
   color: var(--text-secondary-color);
-  font-size: var(--font-size-m); /* Labels match the field text */
+  font-size: var(--font-size-m);
   margin-bottom: 20px;
   text-align: left;
 }
@@ -170,9 +172,14 @@ form a:visited {
   text-transform: none;
 }
 
-#main .field label {
+#main .field:not(.check-box):has(> label) {
+  font-size: 0;
+}
+
+#main .field label:not(.check-box-wrapper) {
   display: inline-block;
-  margin-right: 25px;
+  font-size: var(--font-size-m);
+  margin-right: 30px;
   padding-top: 6px;
   text-align: right;
   vertical-align: top;
@@ -183,7 +190,7 @@ form a:visited {
   color: var(--text-color);
 }
 
-#main .field input,
+#main .field input:not([type='checkbox']),
 #main .field textarea {
   float: none;
   font-size: var(--font-size-m);
@@ -202,8 +209,8 @@ form a:visited {
 #main .field .help,
 #main .field .verify,
 .errorlist {
-  font-size: var(--font-size-s); /* Below the labels */
-  line-height: 1.5; /* Room for help texts that wrap */
+  font-size: var(--font-size-s);
+  line-height: 1.5;
   margin: 5px 0 0 325px;
 }
 
@@ -235,6 +242,19 @@ form a:visited {
   padding: 0;
 }
 
+#main .check-list .check-box-wrapper {
+  width: 341px;
+}
+
+#main .check-list .check-box .check-box-wrapper input {
+  margin-left: 26px;
+}
+
+#locales .multiple-item-selector .item.select.selected {
+  float: left;
+  margin-left: 31px;
+}
+
 #main .check-list .double-check-box {
   font-size: 0;
 
@@ -255,17 +275,9 @@ form a:visited {
       text-align: center;
       width: 100%;
 
-      .fas {
+      input {
         margin: 0;
       }
-    }
-  }
-
-  .check-box:first-child:not(.enabled) + .check-box {
-    pointer-events: none;
-
-    .fas:before {
-      color: var(--toggle-color-2);
     }
   }
 
@@ -286,7 +298,6 @@ form a:visited {
   margin-bottom: 0;
 }
 
-/* Labels match Choose appearance in the profile menu */
 #main .appearance .theme-field .theme-label,
 #main .group-label {
   color: var(--text-secondary-color);
@@ -338,7 +349,6 @@ form a:visited {
     margin: 0;
     padding: 0;
 
-    /* Nested inside the section card, so recessed rather than raised */
     .token-card {
       background-color: var(--input-background-2);
       padding: 16px;
@@ -362,7 +372,6 @@ form a:visited {
         .right {
           display: flex;
 
-          /* As tall as buttons, content centered, and one width so they align */
           .status {
             align-items: center;
             background: var(--card-background);
@@ -402,7 +411,6 @@ form a:visited {
             }
           }
 
-          /* The icon is the button, so center its glyph in the fixed box */
           .delete-btn {
             align-items: center;
             background: var(--card-background);

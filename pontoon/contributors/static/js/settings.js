@@ -1,5 +1,4 @@
 $(function () {
-  // The sidebar menu scrolls to sections and follows the scroll position
   const menuItems = $('#main .menu.left-column li');
   const sections = $('#main form > section').toArray();
   let followScroll = true;
@@ -304,9 +303,23 @@ $(function () {
     $('.generate-token-btn').prop('disabled', $(this).val().trim() === '');
   });
 
+  function updateEmailCheckbox(notificationCheckbox) {
+    const emailCheckbox = notificationCheckbox.next('.check-box');
+    const enabled = notificationCheckbox.is('.enabled');
+    emailCheckbox.find('input').prop('disabled', !enabled);
+    if (!enabled) {
+      emailCheckbox.removeClass('enabled').find('input').prop('checked', false);
+    }
+  }
+
+  $('.notifications .check-boxes .check-box:first-child').each(function () {
+    updateEmailCheckbox($(this));
+  });
+
   // Handle checkboxes
-  $('.check-box').click(function () {
-    const self = $(this);
+  $('.check-box input').on('change', function () {
+    const input = this;
+    const self = $(this).closest('.check-box');
 
     $.ajax({
       url: '/user/attributes/toggle/',
@@ -314,22 +327,20 @@ $(function () {
       data: {
         csrfmiddlewaretoken: $('body').data('csrf'),
         attribute: self.data('attribute'),
-        value: !self.is('.enabled'),
+        value: input.checked,
       },
       success() {
-        self.toggleClass('enabled');
+        self.toggleClass('enabled', input.checked);
 
-        // If notification type disabled, uncheck email checkbox
-        if (self.parents('.notifications').length && !self.is('.enabled')) {
-          const emailChecbox = self.next('.check-box');
-          if (emailChecbox.length) {
-            emailChecbox.removeClass('enabled');
-          }
+        if (self.parents('.notifications').length && self.is(':first-child')) {
+          updateEmailCheckbox(self);
         }
 
         Pontoon.endLoader('Settings saved.');
       },
       error(request) {
+        input.checked = !input.checked;
+
         if (request.responseText === 'error') {
           Pontoon.endLoader('Oops, something went wrong.', 'error');
         } else {

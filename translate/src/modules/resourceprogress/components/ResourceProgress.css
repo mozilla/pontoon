@@ -95,7 +95,6 @@
   line-height: 15px;
 }
 
-/* Legend: spaced out columns, each under its own colored bar */
 .progress-chart .menu .details {
   display: flex;
   gap: 8px;

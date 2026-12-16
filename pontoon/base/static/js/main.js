@@ -326,7 +326,6 @@ $(function () {
         return false;
       }
 
-      // Separators aren't items, as in arrow key navigation
       if ($(this).is('.horizontal-separator')) {
         $('.menu li.hover').removeClass('hover');
         return;

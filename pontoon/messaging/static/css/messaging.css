@@ -94,7 +94,6 @@
     .errors {
       visibility: hidden;
 
-      /* Like the errors in Settings */
       p {
         color: var(--danger-color);
         font-size: var(--font-size-s);
@@ -111,17 +110,15 @@
         display: none;
         padding-left: 20px;
 
-        /* Like the hints below fields */
         .help {
           color: var(--text-tertiary-color);
           font-size: var(--font-size-s);
           font-style: italic;
           line-height: 1.5;
-          padding: 5px 0 0 27.5px; /* Under the label: the fixed-width icon (17.5px) and the 10px gap */
+          padding: 5px 0 0 26px;
         }
       }
 
-      /* The icon follows the label in the markup; centered on the label */
       .check-box-wrapper {
         align-items: center;
         display: flex;
@@ -130,7 +127,7 @@
         justify-content: flex-end;
         text-align: left;
 
-        .fas {
+        input {
           margin: 0;
         }
       }
@@ -145,14 +142,9 @@
 
           .check-box-wrapper {
             color: var(--text-color);
-            font-size: 16px; /* Below section titles, above field labels */
+            font-size: 16px;
             font-weight: bold;
             width: 100%;
-
-            /* The same size as every other checkbox, aligning the titles with the labels */
-            .fas {
-              font-size: 14px;
-            }
           }
         }
       }
@@ -191,7 +183,6 @@
       box-sizing: border-box;
     }
 
-    /* Same text and inset as the Subject field above */
     textarea {
       font-size: var(--font-size-m);
       height: 300px;
@@ -372,7 +363,6 @@
           }
         }
 
-        /* A button in the card's bottom right corner */
         .use-as-template {
           background: var(--button-background-2);
           border-radius: var(--radius-s);

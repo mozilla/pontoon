@@ -1,14 +1,17 @@
 {% macro button(title="Sign in") %}
   {% if settings.AUTHENTICATION_METHOD == 'django' %}
-    {% set login_url = url('standalone_login') %}
+    {# GET, because a POST would submit an empty login form and show its errors. #}
+    <form action="{{ url('standalone_login') }}" method="get">
+      <input type="hidden" name="next" value="{{ request.get_full_path() }}" />
+      <button type="submit">{{ title }}</button>
+    </form>
   {% else %}
-    {% set login_url = provider_login_url(request) %}
+    <form
+      action="{{ provider_login_url(request) }}?next={{ request.get_full_path()|urlencode }}"
+      method="post"
+    >
+      {% csrf_token %}
+      <button type="submit">{{ title }}</button>
+    </form>
   {% endif %}
-  <form
-    action="{{ login_url }}?next={{ request.get_full_path()|urlencode }}"
-    method="post"
-  >
-    {% csrf_token %}
-    <button type="submit">{{ title }}</button>
-  </form>
 {% endmacro %}

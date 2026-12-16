@@ -63,64 +63,43 @@ $(function () {
     $('#admin-form').submit();
   });
 
-  // Manually Sync project
+  // Manually sync or pretranslate project
+  function runNow(button, action, started, failed) {
+    if (button.is('.in-progress')) {
+      return;
+    }
+    button.addClass('in-progress').find('.fas').addClass('fa-spin');
+
+    const slug = $('#id_slug').val();
+    $.ajax({
+      url: `/admin/projects/${slug}/${action}/`,
+      success: function () {
+        Pontoon.endLoader(started);
+      },
+      error: function () {
+        Pontoon.endLoader(failed, 'error');
+      },
+      complete: function () {
+        setTimeout(function () {
+          button.removeClass('in-progress').find('.fas').removeClass('fa-spin');
+        }, 1000);
+      },
+    });
+  }
+
   $('.sync').click(function (e) {
     e.preventDefault();
-
-    const button = $(this),
-      title = button.html();
-
-    if (button.is('.in-progress')) {
-      return;
-    }
-
-    button.addClass('in-progress').html('Syncing...');
-
-    const slug = $('#id_slug').val();
-    $.ajax({
-      url: `/admin/projects/${slug}/sync/`,
-      success: function () {
-        button.html('Started');
-      },
-      error: function () {
-        button.html('Whoops!');
-      },
-      complete: function () {
-        setTimeout(function () {
-          button.removeClass('in-progress').html(title);
-        }, 2000);
-      },
-    });
+    runNow($(this), 'sync', 'Sync started.', 'Unable to sync the project.');
   });
 
-  // Manually Pretranslate project
   $('.pretranslate').click(function (e) {
     e.preventDefault();
-
-    const button = $(this),
-      title = button.html();
-
-    if (button.is('.in-progress')) {
-      return;
-    }
-
-    button.addClass('in-progress').html('Pretranslating...');
-
-    const slug = $('#id_slug').val();
-    $.ajax({
-      url: `/admin/projects/${slug}/pretranslate/`,
-      success: function () {
-        button.html('Started');
-      },
-      error: function () {
-        button.html('Whoops!');
-      },
-      complete: function () {
-        setTimeout(function () {
-          button.removeClass('in-progress').html(title);
-        }, 2000);
-      },
-    });
+    runNow(
+      $(this),
+      'pretranslate',
+      'Pretranslation started.',
+      'Unable to pretranslate the project.',
+    );
   });
 
   // Suggest slugified name for new projects
@@ -168,15 +147,15 @@ $(function () {
     });
   });
 
-  const setLocalesCheckbox = $('#id_set_locales_from_repo');
+  const setLocalesInput = $('#id_set_locales_from_repo');
   const configFileInput = $('#id_configuration_file');
   function setLocalesUpdate() {
     const configFile = configFileInput.val();
-    const localeSource = configFile ? 'the configuration file' : 'repository';
-    const label = $('#id_set_locales_from_repo + span');
-    label.text(`Read list of locales from ${localeSource}`);
+    $('[data-input=id_set_locales_from_repo] button[value=true]').text(
+      configFile ? 'Configuration file' : 'Repository',
+    );
 
-    const setLocalesFromRepo = setLocalesCheckbox.prop('checked');
+    const setLocalesFromRepo = setLocalesInput.val() === 'true';
     const trDiv = $('#translated_resources_from_repo');
     const locales = $('.locales, .copy-locales');
     if (setLocalesFromRepo) {
@@ -187,9 +166,7 @@ $(function () {
       locales.show();
     }
   }
-  setLocalesCheckbox.data('init', setLocalesCheckbox.prop('checked'));
-  setLocalesCheckbox.on('change', setLocalesUpdate);
-  configFileInput.data('init', configFileInput.val());
+  setLocalesInput.on('change', setLocalesUpdate);
   configFileInput.on('change', setLocalesUpdate);
   setLocalesUpdate();
 
@@ -199,11 +176,10 @@ $(function () {
   $.ajax({
     url: '/admin/get-project-locales/',
     success: function (data) {
-      $('#copy-locales option').each(function () {
-        const project = $(this).text();
-        const locales = data[project];
+      $('.copy-locales li:not(.no-match)').each(function () {
+        const locales = data[$(this).text().trim()];
         if (locales) {
-          $(this).val(JSON.stringify(locales));
+          $(this).data('locales', locales);
         }
       });
     },
@@ -212,12 +188,9 @@ $(function () {
   self.NProgressBind();
 
   // Copy locales from another project
-  $('#copy-locales option').on('click', function () {
-    let projectLocales;
-    try {
-      projectLocales = JSON.parse($(this).val());
-    } catch {
-      // No project selected
+  $('.copy-locales li:not(.no-match)').on('click', function () {
+    const projectLocales = $(this).data('locales');
+    if (!projectLocales) {
       return;
     }
 
@@ -240,6 +213,63 @@ $(function () {
       .replace('ssh://', 'https://');
 
     $(this).parents('.repository').find('.website-wrapper input').val(val);
+  });
+
+  function setInput(widget, value) {
+    const input = widget.data('input');
+    $('#' + input)
+      .val(value)
+      .trigger('change');
+    $(`.admin-switch input[data-input="${input}"]`).each(function () {
+      const on = $(this).attr('data-on') === value;
+      $(this).prop('checked', on).parent().toggleClass('enabled', on);
+    });
+    $(`.admin-toggle[data-input="${input}"] button`).each(function () {
+      $(this).toggleClass('active', $(this).val() === value);
+    });
+    $(`.admin-stars[data-input="${input}"] button`).each(function () {
+      $(this).toggleClass('active', value !== '' && +$(this).val() <= +value);
+    });
+  }
+
+  $('body').on('click', '.admin-toggle button', function (e) {
+    e.preventDefault();
+    setInput($(this).parent(), $(this).val());
+  });
+
+  $('body').on('change', '.admin-switch input', function () {
+    setInput($(this), $(this).attr(this.checked ? 'data-on' : 'data-off'));
+  });
+
+  $('body').on('click', '.admin-select[data-input] li', function () {
+    const select = $(this).parents('.admin-select');
+    $(this).addClass('selected').siblings().removeClass('selected');
+    select.find('.selector .label').text($(this).text().trim());
+    setInput(select, $(this).data('value'));
+  });
+
+  $('body').on('click', '.admin-stars button', function (e) {
+    e.preventDefault();
+    const stars = $(this).parent();
+    const cleared =
+      stars.is('[data-clearable]') &&
+      $(this).is('.active') &&
+      !$(this).next().is('.active');
+    setInput(stars, cleared ? '' : $(this).val());
+  });
+
+  // Mark repository for deletion
+  function markRepoDeleted(button, deleted) {
+    button.next().prop('checked', deleted);
+    button.attr('title', deleted ? 'Undo delete' : 'Delete');
+    button.parents('.repository').toggleClass('delete', deleted);
+  }
+  $('body').on('click', '.delete-repo', function (e) {
+    e.preventDefault();
+    markRepoDeleted($(this), !$(this).next().prop('checked'));
+  });
+  $('.repository .delete-repo').each(function () {
+    markRepoDeleted($(this), $(this).next().prop('checked'));
   });
 
   // Delete inline form item (e.g. external resource)
@@ -278,11 +308,11 @@ $(function () {
       .toggleClass('git', $(element).val() === 'git');
   }
   // On select change
-  $('body').on('change', '.repository .type-wrapper select', function () {
+  $('body').on('change', '.repository .type-wrapper input', function () {
     toggleBranchInput(this);
   });
   // On page load
-  $('.repository .type-wrapper select').each(function () {
+  $('.repository .type-wrapper input').each(function () {
     toggleBranchInput(this);
   });
 
@@ -298,7 +328,7 @@ $(function () {
       '<div class="repository clearfix">' + form + '</div>',
     );
 
-    toggleBranchInput($('.repository:last').find('.type-wrapper select'));
+    toggleBranchInput($('.repository:last').find('.type-wrapper input'));
 
     $totalForms.val(count + 1);
   });
@@ -308,6 +338,9 @@ $(function () {
     e.preventDefault();
 
     $(this).toggleClass('active');
-    $(this).parents('.tag.inline').find('.multiple-item-selector').toggle();
+    $(this)
+      .parents('.tag.inline')
+      .find('.multiple-item-selector')
+      .toggleClass('opened');
   });
 });

@@ -23,7 +23,6 @@ body.top-contributors #heading .legend li .status.fas {
   text-align: right;
 }
 
-/* The period selector is a segmented control, styled like the Settings toggles */
 .submenu.period-selector {
   text-align: right;
 }
@@ -64,7 +63,6 @@ body.top-contributors #heading .legend li .status.fas {
   font-weight: 400;
 }
 
-/* Section titles match the cards on the Insights tab */
 table.contributor-list th:first-child {
   color: var(--text-color);
   font-size: var(--font-size-xl);
@@ -73,7 +71,6 @@ table.contributor-list th:first-child {
   text-transform: none;
 }
 
-/* Keep the cell a table cell, so the row hover is one rounded box */
 table.contributor-list td.contributor {
   display: table-cell;
 }

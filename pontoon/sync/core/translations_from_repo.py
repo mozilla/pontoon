@@ -103,10 +103,12 @@ def build_translation(
 
 def write_db_updates(
     project: Project, updates: Updates, user: User | None, now: datetime
-) -> None:
+) -> list[Translation]:
+    """Write the updates to the database. Return the translations updated or created."""
     updated_and_new_translations = update_db_translations(project, updates, user, now)
     add_failed_checks(updated_and_new_translations)
     add_translation_memory_entries(project, updated_and_new_translations)
+    return updated_and_new_translations
 
 
 def delete_removed_resources(

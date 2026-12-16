@@ -84,7 +84,6 @@
   color: var(--accent-color-alt);
 }
 
-/* Sized like other buttons, spanning the list */
 .request-item {
   display: none;
   background: var(--accent-background);
@@ -168,7 +167,6 @@
   display: block;
 }
 
-/* The checkbox is the row's last visible cell now, so only it gets the rounded end */
 .items.request .item-list td:has(+ td:is(.check, .radio)),
 .items.requesting-pretranslation .item-list td:has(+ td.check) {
   border-radius: 0;
@@ -176,10 +174,9 @@
 
 .item-list td.check,
 .item-list td.radio {
-  color: var(--unchecked-icon-color);
   float: right;
-  font-size: 16px;
   height: 47px;
+  padding-top: 16px;
   text-align: right;
   width: 100%;
 
@@ -187,38 +184,9 @@
   box-sizing: border-box;
 }
 
-.item-list td.radio {
-  color: var(--inactive-control-color);
-}
-
-.item-list td.check:before {
-  content: '';
-  display: block;
-  margin-top: 16px;
-}
-
-.item-list td.check:hover:before,
-.item-list td.check.enabled:before {
-  content: '';
-  color: var(--accent-color);
-}
-
-.item-list td.check.enabled:before {
-  content: '';
-}
-
-.item-list td.check:not(:hover, .enabled):before {
-  font-weight: 400;
-}
-
-.item-list td.radio:before {
-  display: block;
-  margin-top: 16px;
-}
-
-.item-list td.radio:hover:before,
-.item-list td.radio.enabled:before {
-  color: var(--accent-color);
+.item-list td.check:hover input:not(:checked),
+.item-list td.radio:hover input:not(:checked) {
+  border-color: var(--accent-color);
 }
 
 .items.requesting-pretranslation .item-list .deadline,

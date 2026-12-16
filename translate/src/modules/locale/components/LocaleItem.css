@@ -15,7 +15,6 @@
   background-color: var(--hover-background);
 }
 
-/* Accent bar in the menu gutter, as in the rest of the app */
 .locale-menu-dropdown li:hover::before {
   background: var(--accent-color-alt);
   border-radius: var(--radius-pill);
