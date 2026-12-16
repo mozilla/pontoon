@@ -264,11 +264,23 @@ $(function () {
           setTimeout(function () {
             container.find('.message.new').removeClass('new');
           }, 1000);
-        } else if (relative_path) {
-          // Convert body content from HTML to markdown
-          const html = $('#compose [name=body]').val();
-          const markdown = converter.makeMarkdown(html);
-          $('#body').val(markdown);
+        } else {
+          container
+            .find('.collapsible input:checked')
+            .closest('.collapsible')
+            .addClass('open')
+            .next('.collapsible-content')
+            .show();
+          container
+            .find('.check-box.transactional')
+            .toggle(container.find('.check-box.email input').is(':checked'));
+
+          if (relative_path) {
+            // Convert body content from HTML to markdown
+            const html = $('#compose [name=body]').val();
+            const markdown = converter.makeMarkdown(html);
+            $('#body').val(markdown);
+          }
         }
       },
       error: function (error) {
@@ -311,20 +323,21 @@ $(function () {
   );
 
   // Toggle check box
-  container.on('click', '.check-box', function () {
-    const self = $(this);
-    const checkbox = self.find('[type=checkbox]')[0];
-
-    checkbox.checked = !checkbox.checked;
-    self.toggleClass('enabled');
+  container.on('change', '.check-box input', function () {
+    const self = $(this).closest('.check-box');
+    self.toggleClass('enabled', this.checked);
 
     // Toggle Transactional check box
     if (self.is('.email')) {
-      $('.check-box.transactional').toggle(self.is('.enabled'));
+      const transactional = $('.check-box.transactional');
+      transactional.toggle(this.checked);
 
       // Disable Transactional check box if Email gets disabled
-      if (!self.is('.enabled')) {
-        $('.check-box.transactional.enabled').click();
+      if (!this.checked) {
+        transactional
+          .removeClass('enabled')
+          .find('input')
+          .prop('checked', false);
       }
     }
   });
@@ -409,9 +422,16 @@ $(function () {
     });
   });
 
-  // Collapse or Expand filters
-  container.on('click', '.collapsible', function () {
-    $(this).next('.collapsible-content').slideToggle();
-    $(this).toggleClass('open');
+  // Expand a filter while it's checked. Not on click: a click on the label
+  // also clicks the check box, so the filter would expand and collapse.
+  container.on('change', '.collapsible input', function () {
+    const collapsible = $(this).closest('.collapsible');
+    const content = collapsible.next('.collapsible-content');
+    if (this.checked) {
+      content.slideDown();
+    } else {
+      content.slideUp();
+    }
+    collapsible.toggleClass('open', this.checked);
   });
 });

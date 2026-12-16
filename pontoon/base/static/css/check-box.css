@@ -8,13 +8,8 @@
     cursor: pointer;
     padding: 4px 0;
 
-    [type='checkbox'] {
-      display: none;
-    }
-
-    .fas {
+    input {
       margin-left: 23px;
-      margin-right: 0;
     }
   }
 
