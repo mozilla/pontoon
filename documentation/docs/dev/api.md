@@ -270,6 +270,7 @@ A successful request returns a summary of the import:
 {
   "updated": 12,
   "unchanged": 3,
+  "translations": [{ "key": ["entity_key"], "id": 123456 }],
   "undefined_keys": [["obsolete_key"]],
   "undefined_keys_count": 1,
   "badge_updates": [{ "name": "Translation Champion", "level": 2 }]
@@ -280,6 +281,10 @@ A successful request returns a summary of the import:
   current approved translation, or approve a matching suggestion.
 - `unchanged`: translations identical to the current approved, pretranslated or fuzzy
   one, ignored.
+- `translations`: translations added or replaced by the upload, including suggestions
+  it approved, which keep their ID.
+  Each entry has the `key` of the string, in the same format as the `key` field of
+  entities, and the `id` of the translation.
 - `undefined_keys`: keys of translations with no matching string in Pontoon, ignored.
   Each key is a list of strings, in the same format as the `key` field of entities.
   Only the first 100 keys are listed.
@@ -352,6 +357,7 @@ A successful request returns a summary of the import:
   "converted": 1,
   "unchanged": 3,
   "skipped": 12,
+  "translations": [{ "key": ["entity_key"], "id": 123456 }],
   "failed_checks": [
     { "key": ["entity_key"], "errors": ["Double space"], "warnings": [] }
   ],
@@ -371,6 +377,10 @@ A successful request returns a summary of the import:
 - `unchanged`: number of translations identical to the current pretranslation, ignored.
 - `skipped`: number of strings left untouched, because they already have an
   approved translation, or are marked as fuzzy in the uploaded file.
+- `translations`: pretranslations created, replaced or converted by the upload.
+  Converted translations keep their ID.
+  Each entry has the `key` of the string, in the same format as the `key` field of
+  entities, and the `id` of the translation.
 - `failed_checks`: number of strings left untouched, because the
   uploaded translation fails quality checks. Each entry has the `key`
   of the string, in the same format as the `key` field of entities,
@@ -424,6 +434,7 @@ A successful request returns a summary of the import:
   "created": 9,
   "restored": 1,
   "unchanged": 4,
+  "translations": [{ "key": ["entity_key"], "id": 123456 }],
   "failed_checks": [
     {
       "key": ["entity_key"],
@@ -443,6 +454,10 @@ A successful request returns a summary of the import:
   unrejected, becoming pending suggestions again.
 - `unchanged`: number of uploaded translations that match existing unrejected
   translations, in any review state, ignored.
+- `translations`: suggestions created or restored by the upload. Restored translations
+  keep their ID.
+  Each entry has the `key` of the string, in the same format as the `key` field of
+  entities, and the `id` of the translation.
 - `failed_checks`: strings left untouched, because the uploaded translation has errors.
   Each entry has the `key` of the string, in the same format as the `key` field of
   entities, and the `errors` and `warnings` reported for it. Only the first 100 keys are

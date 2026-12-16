@@ -525,16 +525,17 @@ def test_upload_translations_response(
         resource_path,
     )
 
+    translation = Translation.objects.get(string="new translation")
+
     assert response.status_code == 200
     assert response.json() == {
         "updated": 1,
         "unchanged": 0,
+        "translations": [{"key": ["test_key"], "id": translation.pk}],
         "undefined_keys": [],
         "undefined_keys_count": 0,
         "badge_updates": [],
     }
-
-    translation = Translation.objects.get(string="new translation")
 
     assert translation.approved
     assert translation.user == upload_translator.user
@@ -565,6 +566,7 @@ def test_upload_translations_unchanged(
     assert second.status_code == 200
     assert second.json()["updated"] == 0
     assert second.json()["unchanged"] == 1
+    assert second.json()["translations"] == []
     assert Translation.objects.filter(string="new translation").count() == 1
 
 
@@ -616,6 +618,9 @@ def test_upload_translations_approves_matching_suggestion(
 
     assert response.status_code == 200
     assert response.json()["updated"] == 1
+    assert response.json()["translations"] == [
+        {"key": ["test_key"], "id": upload_po_translation.pk}
+    ]
 
     assert Translation.objects.filter(entity=upload_po_translation.entity).count() == 1
     upload_po_translation.refresh_from_db()
@@ -623,6 +628,35 @@ def test_upload_translations_approves_matching_suggestion(
     assert ChangedEntityLocale.objects.filter(
         entity=upload_po_translation.entity, locale=project_locale_a.locale
     ).exists()
+
+
+@pytest.mark.django_db
+def test_upload_translations_approves_matching_rejected_translation(
+    upload_translator, project_locale_a, upload_po_translation, resource_path, admin
+):
+    """An upload matching a rejected translation unrejects and approves it in place,
+    and reports its ID."""
+    upload_po_translation.reject(admin)
+
+    response = _upload(
+        _pat_client(upload_translator.user),
+        TRANSLATIONS,
+        project_locale_a,
+        resource_path,
+        contents=f'msgid "test_key"\nmsgstr "{upload_po_translation.string}"',
+    )
+
+    assert response.status_code == 200
+    assert response.json()["updated"] == 1
+    assert response.json()["translations"] == [
+        {"key": ["test_key"], "id": upload_po_translation.pk}
+    ]
+
+    assert Translation.objects.filter(entity=upload_po_translation.entity).count() == 1
+    upload_po_translation.refresh_from_db()
+    assert not upload_po_translation.rejected
+    assert upload_po_translation.approved
+    assert upload_po_translation.active
 
 
 @pytest.mark.django_db
@@ -722,6 +756,8 @@ def test_upload_pretranslations_response(
         contents='msgid "other_key"\nmsgstr "pretranslation"',
     )
 
+    translation = Translation.objects.get(entity=untranslated_entity)
+
     assert response.status_code == 200
     assert response.json() == {
         "created": 1,
@@ -729,14 +765,13 @@ def test_upload_pretranslations_response(
         "converted": 0,
         "unchanged": 0,
         "skipped": 0,
+        "translations": [{"key": ["other_key"], "id": translation.pk}],
         "failed_checks": [],
         "failed_checks_count": 0,
         "undefined_keys": [],
         "undefined_keys_count": 0,
         "badge_updates": [],
     }
-
-    translation = Translation.objects.get(entity=untranslated_entity)
 
     assert translation.pretranslated
     assert translation.user == pretranslator.user
@@ -754,19 +789,20 @@ def test_upload_suggestions_response(
         contents='msgid "other_key"\nmsgstr "a suggestion"',
     )
 
+    translation = Translation.objects.get(entity=untranslated_entity)
+
     assert response.status_code == 200
     assert response.json() == {
         "created": 1,
         "restored": 0,
         "unchanged": 0,
+        "translations": [{"key": ["other_key"], "id": translation.pk}],
         "failed_checks": [],
         "failed_checks_count": 0,
         "undefined_keys": [],
         "undefined_keys_count": 0,
         "badge_updates": [],
     }
-
-    translation = Translation.objects.get(entity=untranslated_entity)
 
     assert not translation.approved
     assert not translation.pretranslated
@@ -792,6 +828,12 @@ def test_upload_unknown_keys_reported(
     assert response.json() == {
         "updated": 1,
         "unchanged": 0,
+        "translations": [
+            {
+                "key": ["test_key"],
+                "id": Translation.objects.get(string="new translation").pk,
+            }
+        ],
         "undefined_keys": [["no_such_key"], ["another_missing"]],
         "undefined_keys_count": 2,
         "badge_updates": [],
@@ -838,6 +880,7 @@ def test_upload_failed_checks_reported(
 
     assert response.status_code == 200
     assert response.json()["created"] == 0
+    assert response.json()["translations"] == []
     assert response.json()["failed_checks"] == [
         {"key": ["test_key"], "errors": ["Test error"], "warnings": ["Test warning"]}
     ]

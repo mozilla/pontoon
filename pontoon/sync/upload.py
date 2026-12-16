@@ -51,11 +51,14 @@ class UploadResult:
     - `unchanged`: translations identical to the current approved, pretranslated or
       fuzzy one
     - `undefined_keys`: keys of translations with no matching entity in Pontoon
+    - `translation_ids`: ids of the translations written by the import, keyed by
+      entity key
     """
 
     updated: int = 0
     unchanged: int = 0
     undefined_keys: list[L10nId] = field(default_factory=list)
+    translation_ids: dict[L10nId, int] = field(default_factory=dict)
 
 
 def parse_uploaded_file(
@@ -147,7 +150,9 @@ def import_uploaded_file(
         now = timezone.now()
         # write_db_updates() removes entries from `updates` as it processes them
         update_keys = list(updates)
-        write_db_updates(project, updates, user, now)
+        keys = {entities[key]: key for key in upload_translations}
+        written = write_db_updates(project, updates, user, now)
+        result.translation_ids = {keys[tx.entity_id]: tx.pk for tx in written}
         update_stats(project)
         ChangedEntityLocale.objects.bulk_create(
             (
@@ -502,6 +507,8 @@ class PretranslationUploadResult:
     - `failed_checks`: keys of the strings left untouched because the uploaded
       translation fails checks, with the errors and warnings reported for each of them
     - `undefined_keys`: keys of translations with no matching entity in Pontoon
+    - `translation_ids`: ids of the pretranslations written by the import, keyed by
+      entity key
     """
 
     created: int = 0
@@ -511,6 +518,7 @@ class PretranslationUploadResult:
     skipped: int = 0
     failed_checks: list[FailedCheck] = field(default_factory=list)
     undefined_keys: list[L10nId] = field(default_factory=list)
+    translation_ids: dict[L10nId, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -672,6 +680,7 @@ def import_uploaded_pretranslations(
         match_fields=("active", "fuzzy", "pretranslated"),
         mark_changed=True,
     )
+    result.translation_ids = {c.key: c.translation.pk for c in applied}
     return result
 
 
@@ -687,6 +696,8 @@ class SuggestionUploadResult:
     - `failed_checks`: keys of the strings left untouched because the uploaded
       translation has errors, with the errors and warnings reported for each of them
     - `undefined_keys`: keys of translations with no matching entity in Pontoon
+    - `translation_ids`: ids of the suggestions created or restored by the import,
+      keyed by entity key
     """
 
     created: int = 0
@@ -694,6 +705,7 @@ class SuggestionUploadResult:
     unchanged: int = 0
     failed_checks: list[FailedCheck] = field(default_factory=list)
     undefined_keys: list[L10nId] = field(default_factory=list)
+    translation_ids: dict[L10nId, int] = field(default_factory=dict)
 
 
 def import_uploaded_suggestions(
@@ -792,4 +804,5 @@ def import_uploaded_suggestions(
         match_fields=("active", "rejected", "unrejected_user", "unrejected_date"),
         mark_changed=False,
     )
+    result.translation_ids = {c.key: c.translation.pk for c in applied}
     return result
