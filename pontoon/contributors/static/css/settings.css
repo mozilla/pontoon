@@ -172,11 +172,11 @@ form a:visited {
   text-transform: none;
 }
 
-#main .field:has(> label) {
+#main .field:not(.check-box):has(> label) {
   font-size: 0;
 }
 
-#main .field label {
+#main .field label:not(.check-box-wrapper) {
   display: inline-block;
   font-size: var(--font-size-m);
   margin-right: 30px;
@@ -190,7 +190,7 @@ form a:visited {
   color: var(--text-color);
 }
 
-#main .field input,
+#main .field input:not([type='checkbox']),
 #main .field textarea {
   float: none;
   font-size: var(--font-size-m);
@@ -243,12 +243,11 @@ form a:visited {
 }
 
 #main .check-list .check-box-wrapper {
-  width: 339px;
+  width: 341px;
 }
 
-#main .check-list .check-box .check-box-wrapper .fas {
+#main .check-list .check-box .check-box-wrapper input {
   margin-left: 26px;
-  width: auto;
 }
 
 #locales .multiple-item-selector .item.select.selected {
@@ -276,17 +275,9 @@ form a:visited {
       text-align: center;
       width: 100%;
 
-      .fas {
+      input {
         margin: 0;
       }
-    }
-  }
-
-  .check-box:first-child:not(.enabled) + .check-box {
-    pointer-events: none;
-
-    .fas:before {
-      color: var(--toggle-color-2);
     }
   }
 

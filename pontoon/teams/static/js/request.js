@@ -101,9 +101,8 @@ var Pontoon = (function (my) {
           },
           complete() {
             $('.items td.check').removeClass('enabled');
-            $('.items td.radio.enabled').toggleClass(
-              'far fas fa-circle fa-dot-circle enabled',
-            );
+            $('.items td.radio').removeClass('enabled');
+            $('.items td:is(.check, .radio) input').prop('checked', false);
             Pontoon.requestItem.toggleItem(true, 'locale-projects');
             $('.controls .request-toggle').show();
             window.scrollTo(0, 0);
@@ -155,6 +154,7 @@ var Pontoon = (function (my) {
           },
           complete() {
             $('.items td.check').removeClass('enabled');
+            $('.items td.check input').prop('checked', false);
             Pontoon.requestItem.toggleItem(true, 'pretranslation');
             $('.controls .request-toggle').show();
             window.scrollTo(0, 0);
@@ -192,35 +192,21 @@ $(function () {
         : 'locale-projects';
 
       $(this).toggleClass('enabled');
+      $(this).find('input').prop('checked', $(this).hasClass('enabled'));
       Pontoon.requestItem.toggleButton(true, type_);
     }
   });
-
-  // Radio button hover behavior
-  container.on(
-    {
-      mouseenter: function () {
-        $(this).toggleClass('fa-circle fa-dot-circle');
-      },
-      mouseleave: function () {
-        $(this).toggleClass('fa-circle fa-dot-circle');
-      },
-    },
-    '.items td.radio:not(.enabled)',
-  );
 
   // Select team
   container.on('click', '.items td.radio', function (e) {
     if ($('.controls .request-toggle').is('.back:visible')) {
       e.stopPropagation();
 
-      $(this)
-        .add('.items td.radio.enabled')
-        .toggleClass('fa far fa-circle fa-dot-circle enabled');
-
-      if ($(this).hasClass('enabled')) {
-        $(this).toggleClass('fa-circle fa-dot-circle');
-      }
+      $('.items td.radio.enabled').not(this).removeClass('enabled');
+      $(this).addClass('enabled');
+      $('.items td.radio input').each(function () {
+        this.checked = $(this).parent().hasClass('enabled');
+      });
 
       Pontoon.requestItem.toggleButton(true, (type = 'locale-projects'));
     }

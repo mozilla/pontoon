@@ -220,8 +220,9 @@ $(function () {
     $('#' + input)
       .val(value)
       .trigger('change');
-    $(`.admin-switch[data-input="${input}"]`).each(function () {
-      $(this).toggleClass('enabled', $(this).attr('data-on') === value);
+    $(`.admin-switch input[data-input="${input}"]`).each(function () {
+      const on = $(this).attr('data-on') === value;
+      $(this).prop('checked', on).parent().toggleClass('enabled', on);
     });
     $(`.admin-toggle[data-input="${input}"] button`).each(function () {
       $(this).toggleClass('active', $(this).val() === value);
@@ -236,10 +237,8 @@ $(function () {
     setInput($(this).parent(), $(this).val());
   });
 
-  $('body').on('click', '.admin-switch', function (e) {
-    e.preventDefault();
-    const enabled = !$(this).is('.enabled');
-    setInput($(this), $(this).attr(enabled ? 'data-on' : 'data-off'));
+  $('body').on('change', '.admin-switch input', function () {
+    setInput($(this), $(this).attr(this.checked ? 'data-on' : 'data-off'));
   });
 
   $('body').on('click', '.admin-select[data-input] li', function () {

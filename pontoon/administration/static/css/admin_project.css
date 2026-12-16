@@ -106,7 +106,7 @@ body {
   margin-bottom: 0;
 }
 
-#admin-form label {
+#admin-form label:not(.admin-switch, .admin-check-box) {
   display: block;
   padding-bottom: 6px;
   text-align: left;
@@ -202,18 +202,14 @@ body {
   grid-column: 2;
 }
 
-/* Switches: a green or red status, flipped by a click */
-
 .admin-switch {
   align-items: center;
-  background: none;
-  border: none;
   color: var(--text-secondary-color);
   cursor: pointer;
   display: inline-grid;
   font-size: var(--font-size-m);
   font-weight: 300;
-  gap: 6px;
+  gap: 8px;
   grid-template-columns: auto auto;
   padding: 0;
   transition: color var(--duration-fast);
@@ -221,16 +217,6 @@ body {
 
 .admin-switch:hover {
   color: var(--text-color);
-}
-
-.admin-switch .fas::before {
-  color: var(--danger-color);
-  content: '\f057';
-}
-
-.admin-switch.enabled .fas::before {
-  color: var(--accent-color);
-  content: '\f058';
 }
 
 .admin-switch .on,
@@ -371,37 +357,6 @@ body {
   color: var(--text-color);
 }
 
-/* Hidden, but still reachable with the keyboard */
-#admin-form .admin-check-box input {
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-  position: absolute;
-  width: 1px;
-}
-
-#admin-form .admin-check-box .fas {
-  order: -1;
-}
-
-#admin-form .admin-check-box .fas:before {
-  color: var(--toggle-color-1);
-  content: '\f0c8';
-  font-weight: normal;
-}
-
-#admin-form .admin-check-box input:checked ~ .fas:before {
-  color: var(--accent-color);
-  content: '\f14a';
-  font-weight: bold;
-}
-
-#admin-form .admin-check-box input:focus-visible ~ .fas {
-  border-radius: var(--radius-xs);
-  outline: 2px solid var(--control-focus-border);
-}
-
-/* Radio buttons, drawn like the check boxes, as circles */
 #admin-form .radios {
   margin-bottom: 20px;
 }
@@ -418,36 +373,6 @@ body {
 
 #admin-form .radios label:hover {
   color: var(--text-color);
-}
-
-/* Hidden, but still reachable with the keyboard */
-#admin-form .radios input {
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-  position: absolute;
-  width: 1px;
-}
-
-/* The width of the check boxes' fixed-width icons, so the labels line up */
-#admin-form .radios label::before {
-  color: var(--toggle-color-1);
-  content: '\f111';
-  font-family: 'Font Awesome 5 Free';
-  font-weight: normal;
-  text-align: center;
-  width: 1.25em;
-}
-
-#admin-form .radios label:has(input:checked)::before {
-  color: var(--accent-color);
-  content: '\f192';
-  font-weight: bold;
-}
-
-#admin-form .radios label:has(input:focus-visible)::before {
-  border-radius: 50%;
-  outline: 2px solid var(--control-focus-border);
 }
 
 #admin-form .button {

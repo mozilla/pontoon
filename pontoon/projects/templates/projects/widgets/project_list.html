@@ -59,7 +59,9 @@
       </td>
     {% endif %}
     {% if request %}
-      <td class="check fas fa-fw"></td>
+      <td class="check">
+        <input type="checkbox" aria-label="Request {{ project.name }}" />
+      </td>
     {% endif %}
   </tr>
 {% endmacro %}

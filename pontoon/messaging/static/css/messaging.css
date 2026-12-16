@@ -115,11 +115,10 @@
           font-size: var(--font-size-s);
           font-style: italic;
           line-height: 1.5;
-          padding: 5px 0 0 27.5px; /* Under the label: the fixed-width icon (17.5px) and the 10px gap */
+          padding: 5px 0 0 26px;
         }
       }
 
-      /* The icon follows the label in the markup; centered on the label */
       .check-box-wrapper {
         align-items: center;
         display: flex;
@@ -128,7 +127,7 @@
         justify-content: flex-end;
         text-align: left;
 
-        .fas {
+        input {
           margin: 0;
         }
       }
@@ -146,11 +145,6 @@
             font-size: 16px;
             font-weight: bold;
             width: 100%;
-
-            /* The same size as every other checkbox, aligning the titles with the labels */
-            .fas {
-              font-size: 14px;
-            }
           }
         }
       }

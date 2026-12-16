@@ -1381,20 +1381,73 @@ body > form,
   user-select: none;
 }
 
-.check-box .fas {
-  margin-right: 6px;
+input[type='checkbox'],
+input[type='radio'] {
+  appearance: none;
+  background: transparent;
+  border: 1.5px solid var(--toggle-color-1);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-block;
+  flex-shrink: 0;
+  height: 16px;
+  margin: 0;
+  position: relative;
+  transition:
+    background var(--duration-fast),
+    border-color var(--duration-fast);
+  vertical-align: middle;
+  width: 16px;
 }
 
-.check-box .fas:before {
-  color: var(--toggle-color-1);
-  content: '';
-  font-weight: normal;
+input[type='checkbox'] {
+  border-radius: var(--radius-xs);
 }
 
-.check-box.enabled .fas:before {
-  color: var(--accent-color);
-  content: '';
-  font-weight: bold;
+input[type='radio'] {
+  border-radius: 50%;
+}
+
+input[type='checkbox']:checked,
+input[type='radio']:checked {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+input[type='checkbox']:checked::before,
+input[type='radio']:checked::before {
+  content: '';
+  left: 50%;
+  position: absolute;
+  top: 50%;
+}
+
+input[type='checkbox']:checked::before {
+  border: solid var(--fill-text-color);
+  border-width: 0 0 2px 2px;
+  height: 4px;
+  transform: translate(-50%, -75%) rotate(-45deg);
+  width: 8px;
+}
+
+input[type='radio']:checked::before {
+  background: var(--fill-text-color);
+  border-radius: 50%;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  width: 6px;
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline: 2px solid var(--control-focus-border);
+  outline-offset: 2px;
+}
+
+input[type='checkbox']:disabled,
+input[type='radio']:disabled {
+  cursor: default;
+  opacity: 0.4;
 }
 
 .tabs nav ul li {

@@ -6,7 +6,6 @@
   >
     {{ field }}
     <span>{{ label or field.label }}</span>
-    <i class="fas fa-fw"></i>
   </label>
 {% endmacro %}
 
@@ -46,17 +45,19 @@
 
 {% macro switch(field, values=('true', 'false'), labels=('Enabled', 'Disabled'), form=None, with_input=True) %}
   {% set current = _current(field) %}
-  <button
-    type="button"
+  <label
     class="admin-switch{% if current == values[0] %}{{ ' enabled' }}{% endif %}"
-    data-input="{{ field.auto_id }}"
-    data-on="{{ values[0] }}"
-    data-off="{{ values[1] }}"
   >
-    <i class="fas"></i>
+    <input
+      type="checkbox"
+      data-input="{{ field.auto_id }}"
+      data-on="{{ values[0] }}"
+      data-off="{{ values[1] }}"
+      {% if current == values[0] %}checked{% endif %}
+    />
     <span class="on">{{ labels[0] }}</span>
     <span class="off">{{ labels[1] }}</span>
-  </button>
+  </label>
   {% if with_input %}{{ _input(field, current, form) }}{% endif %}
 {% endmacro %}
 
