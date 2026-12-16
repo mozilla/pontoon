@@ -1056,8 +1056,8 @@ class UploadView(APIView):
         """Response field reporting the IDs of the translations written by the import."""
         return {
             "translations": [
-                {"key": list(key), "id": id}
-                for key, id in result.translation_ids.items()
+                {"key": list(key), "id": pk}
+                for key, pk in result.translation_ids.items()
             ]
         }
 
