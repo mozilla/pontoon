@@ -1,4 +1,56 @@
 $(function () {
+  const menuItems = $('#main .menu.left-column li');
+  const sections = $('#main form > section').toArray();
+  let followScroll = true;
+
+  function select(id) {
+    menuItems.each(function () {
+      $(this).toggleClass('selected', this.firstElementChild.hash === `#${id}`);
+    });
+  }
+
+  menuItems.find('a').on('click', function (e) {
+    e.preventDefault();
+    const id = this.hash.slice(1);
+    select(id);
+    history.replaceState(null, '', this.hash);
+
+    // A section near the bottom can't scroll to the top, so don't let the
+    // scroll position move the selection until this scroll is over
+    followScroll = false;
+    $(window).one('scrollend', () => (followScroll = true));
+    setTimeout(() => (followScroll = true), 1000);
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    document
+      .getElementById(id)
+      .scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  function followSections() {
+    if (!followScroll) {
+      return;
+    }
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 100) {
+        current = section;
+      }
+    }
+    select(atBottom ? sections.at(-1).id : current.id);
+  }
+
+  $(window).on('scroll', followSections);
+  if (window.location.hash) {
+    select(window.location.hash.slice(1));
+  } else {
+    followSections();
+  }
+
   $('.field .input')
     .unbind('keydown.pontoon')
     .bind('keydown.pontoon', function (e) {
@@ -256,9 +308,31 @@ $(function () {
     $('.generate-token-btn').prop('disabled', $(this).val().trim() === '');
   });
 
+  function updateEmailCheckbox(notificationCheckbox) {
+    const emailCheckbox = notificationCheckbox.next('.check-box');
+    const enabled = notificationCheckbox.is('.enabled');
+    emailCheckbox.find('input').prop('disabled', !enabled);
+    if (!enabled) {
+      emailCheckbox.removeClass('enabled').find('input').prop('checked', false);
+    }
+  }
+
+  $('.notifications .check-boxes .check-box:first-child').each(function () {
+    updateEmailCheckbox($(this));
+  });
+
   // Handle checkboxes
-  $('.check-box').click(function () {
-    const self = $(this);
+  $('.check-box input').on('click', function (e) {
+    if ($(this).data('saving')) {
+      e.preventDefault();
+    }
+  });
+
+  $('.check-box input').on('change', function () {
+    const input = this;
+    const self = $(this).closest('.check-box');
+    const value = input.checked;
+    $(input).data('saving', true);
 
     $.ajax({
       url: '/user/attributes/toggle/',
@@ -266,27 +340,28 @@ $(function () {
       data: {
         csrfmiddlewaretoken: $('body').data('csrf'),
         attribute: self.data('attribute'),
-        value: !self.is('.enabled'),
+        value: value,
       },
       success() {
-        self.toggleClass('enabled');
+        self.toggleClass('enabled', value);
 
-        // If notification type disabled, uncheck email checkbox
-        if (self.parents('.notifications').length && !self.is('.enabled')) {
-          const emailChecbox = self.next('.check-box');
-          if (emailChecbox.length) {
-            emailChecbox.removeClass('enabled');
-          }
+        if (self.parents('.notifications').length && self.is(':first-child')) {
+          updateEmailCheckbox(self);
         }
 
         Pontoon.endLoader('Settings saved.');
       },
       error(request) {
+        input.checked = !value;
+
         if (request.responseText === 'error') {
           Pontoon.endLoader('Oops, something went wrong.', 'error');
         } else {
           Pontoon.endLoader(request.responseText, 'error');
         }
+      },
+      complete() {
+        $(input).data('saving', false);
       },
     });
   });

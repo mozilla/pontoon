@@ -7,14 +7,9 @@
 
 body > header {
   background: transparent;
-  border-color: transparent;
   position: fixed;
   width: 100%;
   z-index: 10;
-}
-
-body > header.menu-opened {
-  border-color: var(--main-border-1);
 }
 
 #main {
@@ -71,7 +66,7 @@ h2 {
   background-color: var(--hero-button-background);
   color: var(--hero-button-color);
   display: flex;
-  border-radius: 3px;
+  border-radius: var(--radius-s);
   width: 240px;
   height: 40px;
   justify-content: center;
@@ -179,11 +174,6 @@ nav#sections ul li:hover a span {
 
 body.addon-promotion-active #edit-homepage .select {
   top: calc(var(--header-height) + 54px);
-}
-
-#edit-homepage .button {
-  background: var(--accent-background);
-  color: var(--hero-button-color);
 }
 
 #edit-homepage .fas {
@@ -320,7 +310,7 @@ body.addon-promotion-active #edit-homepage .select {
 
 #section-4 .box {
   border: 2px solid var(--main-border-1);
-  border-radius: 3px;
+  border-radius: var(--radius-m);
   margin-left: 20px;
   padding: 10px;
   padding-top: 18px;
@@ -350,7 +340,7 @@ body.addon-promotion-active #edit-homepage .select {
 
 #section-5 img {
   border: 2px solid var(--main-border-1);
-  border-radius: 3px;
+  border-radius: var(--radius-xs);
   width: 436px;
 }
 

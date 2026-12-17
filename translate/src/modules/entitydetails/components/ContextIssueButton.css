@@ -1,7 +1,7 @@
 .context-issue-button {
   background: var(--button-background-1);
   border: 1px solid var(--button-border);
-  border-radius: 4px;
+  border-radius: var(--radius-s);
   color: var(--translation-soft-color);
   float: right;
   font-size: 11px;

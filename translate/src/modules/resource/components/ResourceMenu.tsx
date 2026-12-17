@@ -236,7 +236,7 @@ export function ResourceMenu({
         title={resource}
       >
         <span>{resourceName}</span>
-        <span className='icon fas fa-caret-down'></span>
+        <span className='icon fas fa-chevron-down'></span>
       </div>
 
       {visible && (

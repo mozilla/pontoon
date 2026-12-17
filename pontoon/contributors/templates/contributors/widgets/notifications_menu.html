@@ -1,3 +1,5 @@
+{% import "widgets/timestamp.html" as Timestamp %}
+
 {% macro menu() %}
   {% if user.is_authenticated %}
 
@@ -30,27 +32,6 @@
   {% endif %}
 {% endmacro %}
 
-{% macro notification_time(notification) %}
-
-  {% set exact_time = notification.timestamp|format_datetime() %}
-  {% if notification|is_old_notification %}
-    <time
-      class="old-notification"
-      datetime="{{ notification.timestamp }}"
-      title="{{ exact_time }}"
-    >
-      {{ notification.timestamp|format_datetime("date") }}
-    </time>
-  {% else %}
-    <time
-      class="timeago"
-      datetime="{{ notification.timestamp }}"
-      title="{{ exact_time }}"
-      >{{ notification.timesince() }}</time
-    >
-  {% endif %}
-{% endmacro %}
-
 {% macro list(notifications, no_title="No new notifications.", no_description="Here you’ll see updates for localizations you contribute to.") %}
   <ul class="notification-list">
     {% for notification in notifications %}
@@ -61,6 +42,8 @@
         data-unread="{{ notification.unread|to_json() }}"
       >
         <div class="item-content">
+          {{ Timestamp.timestamp(notification.timestamp) }}
+
           {% set target = notification.target %}
           {% set description = notification.description %}
           {% set has_actor = true %}
@@ -88,8 +71,6 @@
 
           {% if description and (description.startswith("Unreviewed suggestions") or notification.verb == "has reviewed suggestions" or notification.verb == "ignore") %}
             <div class="message report">{{ description|safe }}</div>
-
-            {{ notification_time(notification) }}
           {% elif target and target.resource %}
             <span class="actor {% if not has_actor %}deleted{% endif %}">
               {{ actor_anchor }}
@@ -103,8 +84,6 @@
             </span>
 
             <span class="target"> {{ target.resource.project.name }} </span>
-
-            {{ notification_time(notification) }}
 
             <div class="message trim">{{ description|linkify|safe }}</div>
           {% else %}
@@ -128,8 +107,6 @@
                 >
               </span>
             {% endif %}
-
-            {{ notification_time(notification ) }}
 
             {% set description = notification.description %}
             {% if description %}

@@ -17,8 +17,27 @@ table.table.project-list.hidden {
   font-style: italic;
 }
 
-.table tbody tr:hover {
+.table tbody tr:hover td {
   background: var(--background-hover-1);
+}
+
+.table thead tr {
+  border-bottom: none;
+}
+
+.table thead th {
+  background: linear-gradient(var(--main-border-1), var(--main-border-1))
+    no-repeat left 0 bottom 6px / 100% 1px;
+  padding-bottom: 16px;
+}
+
+.table tbody td:first-child {
+  border-radius: var(--radius-s) 0 0 var(--radius-s);
+}
+
+.table tbody td:last-child,
+.table tbody td:has(+ td:is(.check, .radio):last-child) {
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }
 
 .table th:first-child {
@@ -70,9 +89,12 @@ table.table.project-list.hidden {
 }
 
 .table th.progress button {
+  box-sizing: border-box;
   float: right;
-  margin: -3px -10px -3px 0;
-  padding: 3px 12px;
+  font-size: var(--small-button-font-size);
+  height: var(--small-button-height);
+  margin: -4px -10px -4px 0;
+  padding: var(--small-button-padding);
 }
 
 .table-sort th.unreviewed-status i {
@@ -183,7 +205,7 @@ table.table.project-list.hidden {
 .table .latest-activity .tooltip {
   display: block;
   background: var(--tooltip-background);
-  border-radius: 10px;
+  border-radius: var(--radius-m);
   bottom: 30px;
   color: var(--tooltip-color);
   left: -100px;
@@ -268,16 +290,16 @@ table.table.project-list.hidden {
 }
 
 .table .progress .chart-wrapper .chart {
-  display: table;
+  border-radius: var(--radius-pill);
+  display: flex;
   font-size: 0;
   height: 3px;
   margin-top: 2px;
-  table-layout: fixed;
+  overflow: hidden;
   width: 295px;
 }
 
 .table .progress .chart-wrapper .chart span {
-  display: table-cell;
   height: 100%;
 }
 

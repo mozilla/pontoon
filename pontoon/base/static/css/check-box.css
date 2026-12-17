@@ -8,13 +8,8 @@
     cursor: pointer;
     padding: 4px 0;
 
-    [type='checkbox'] {
-      display: none;
-    }
-
-    .fas {
+    input {
       margin-left: 23px;
-      margin-right: 0;
     }
   }
 
@@ -25,7 +20,7 @@
   .check-box-wrapper {
     color: var(--text-secondary-color);
     display: table;
-    font-size: 16px;
+    font-size: var(--font-size-m);
     font-weight: 300;
     overflow: hidden;
     text-align: right;

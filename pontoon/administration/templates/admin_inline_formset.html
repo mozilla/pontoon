@@ -1,7 +1,9 @@
 {% macro render(title, type, formset) %}
   <h4>
     <span>{{ title }}</span>
-    <a href="#" class="add-inline" data-type="{{ type }}">Add more</a>
+    <a href="#" class="add-inline button" data-type="{{ type }}"
+      >Add resource</a
+    >
   </h4>
 
   {{ formset.management_form }}

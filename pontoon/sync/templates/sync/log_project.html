@@ -1,22 +1,33 @@
 {% extends "base.html" %}
-{% import 'heading.html' as Heading %}
+{% import 'widgets/heading_info.html' as HeadingInfo %}
 {% import 'sync/widgets/pagination.html' as Pagination %}
 
-{% block title %}Sync Log: {{ project_name }}{% endblock %}
+{% block title %}Sync Log · {{ project.name }}{% endblock %}
 
 {% block heading %}
-  {{ Heading.heading(title='Sync Log', subtitle=project_name) }}
+  <section id="heading" class="title-only">
+    <div class="container">
+      <div class="controls">
+        <a
+          class="button"
+          href="{{ url('pontoon.admin.project', project.slug) }}"
+        >
+          <i class="fas fa-wrench"></i>
+          Admin
+        </a>
+      </div>
+
+      <h1>
+        {{ HeadingInfo.heading_item(title=project.name, link=url('pontoon.projects.project', project.slug) if project_available else request.path) }}
+        {{ HeadingInfo.heading_item(title='Sync Log', link=url('pontoon.sync.log'), class='small') }}
+      </h1>
+    </div>
+  </section>
 {% endblock %}
 
 {% block bottom %}
   <section id="main">
     <div class="container">
-      <menu class="controls clearfix">
-        <a class="button small view-toggle" href="{{ url('pontoon.sync.log') }}"
-          ><span class="fas fa-chevron-left"></span> Sync Log</a
-        >
-      </menu>
-
       <table class="table table-sort log-list item-list project-sync-log">
         <thead>
           <tr>
@@ -35,19 +46,19 @@
                 <time
                   {% if sync.start_time %}
                     datetime="{{ sync.start_time.isoformat() }}"
-                    title='{{ sync.start_time|date("Y-m-d H:i:s") }} UTC'
+                    data-tooltip="{{ sync.start_time|date('Y-m-d H:i:s') ~ ' UTC' }}"
                   {% endif %}
                   >{{ sync.start_time|naturaltime or "―" }}</time
                 >
               </td>
               <td
                 class="duration"
-                title="{% if sync.end_time %}
-                  End: {{ sync.end_time|date("Y-m-d H:i:s") }} UTC
-                {% endif %}"
                 data-sort="{{ format_sync_duration(sync.start_time, sync.end_time, ms=True) }}"
               >
-                {{ format_sync_duration(sync.start_time, sync.end_time) }}
+                <span
+                  {% if sync.end_time %}data-tooltip="{{ 'End: ' ~ sync.end_time|date('Y-m-d H:i:s') ~ ' UTC' }}"{% endif %}
+                  >{{ format_sync_duration(sync.start_time, sync.end_time) }}</span
+                >
               </td>
             </tr>
             {% if sync.error %}

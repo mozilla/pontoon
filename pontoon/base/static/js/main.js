@@ -50,7 +50,11 @@ var Pontoon = (function (my) {
           );
 
           unreadNotifications.animate(
-            { backgroundColor: 'transparent' },
+            {
+              backgroundColor: getComputedStyle(document.body)
+                .getPropertyValue('--card-background')
+                .trim(),
+            },
             1000,
             function () {
               // Remove inline style and unread mark to make hover work again
@@ -324,6 +328,11 @@ $(function () {
       // Ignore on nested menus
       if ($(this).parents('li').length) {
         return false;
+      }
+
+      if ($(this).is('.horizontal-separator')) {
+        $('.menu li.hover').removeClass('hover');
+        return;
       }
 
       $('.menu li.hover').removeClass('hover');

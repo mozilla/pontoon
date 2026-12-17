@@ -6,6 +6,7 @@
 
 .screenshots img {
   border: 1px solid var(--translation-border);
+  border-radius: var(--radius-s);
   cursor: zoom-in;
   max-height: 100px;
   max-width: 150px;
@@ -30,6 +31,7 @@
 }
 
 .lightbox img {
+  border-radius: var(--radius-m);
   max-height: 90%;
   max-width: 90%;
 }

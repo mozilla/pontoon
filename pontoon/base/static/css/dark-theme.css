@@ -9,6 +9,19 @@
   --fill-text-color: #272a2f;
   --moz-logo: url(../img/moz-logo-light.svg);
 
+  /* Surfaces */
+  --header-background: #1f2226;
+  --header-border: transparent;
+  --menu-background: #333941;
+  --hover-background: #3f4752;
+  --menu-outline:
+    0 0 0 1px rgb(255 255 255 / 0.12), 0 8px 24px rgb(0 0 0 / 0.4);
+  --card-background: #333941;
+  --card-hover-background: #3a414b;
+  --segment-background: #272a2f;
+  --segment-page-background: #1f2226;
+  --segment-active-background: #3f4752;
+
   /* Text */
   --text-color: #ffffff;
   --text-soft-color: #cccccc;
@@ -45,8 +58,7 @@
   --input-color-1: #aaaaaa;
   --input-color-2: #ffffff;
   --sync-error-message-color: #ffffff;
-  --toggle-color-1: #666666;
-  --toggle-color-2: #333941;
+  --toggle-color-1: #999999;
   --icon-background-1: #3f4752;
   --avatar-border: #4d5967;
 
@@ -64,13 +76,10 @@
 
   /* Popups */
   --popup-shadow: #000000dd;
-  --popup-border: #333941;
-  --popup-secondary-color: #aaaaaa;
   --popup-link-color: #ff3366;
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #3f4752;
-  --unchecked-icon-color: #3f4752;
   --inactive-icon-color-2: #4d5967;
   --inactive-control-color: #4d5967;
   --inactive-control-hover-color: #999999;
@@ -143,7 +152,6 @@
   /* Notifications */
   --notification-badge-background: #ff507b;
   --notification-link-color: #ff3366;
-  --notification-unread-background: #333941;
   --addon-promotion-background: #ff507b;
   --addon-promotion-border: #333941;
 

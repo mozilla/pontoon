@@ -107,8 +107,8 @@ $(function () {
       'match-whole-word-enabled': 'search_match_whole_word',
     };
 
-    $('.check-box.enabled').each(function () {
-      const attr = $(this).data('attribute');
+    $('.check-box input:checked').each(function () {
+      const attr = $(this).closest('.check-box').data('attribute');
       const param = checkboxParamMap[attr];
       if (param) {
         url.searchParams.set(param, 'true');
@@ -122,11 +122,6 @@ $(function () {
 
   $('#search-menu .search.button').click(function () {
     $('.search-input').trigger('enterKey');
-  });
-
-  $('.check-box').click(function () {
-    const self = $(this);
-    self.toggleClass('enabled');
   });
 
   $(window).on('scroll', function () {

@@ -371,6 +371,7 @@ TEMPLATES = [
                 r"""
                 ^(?!(
                     admin|
+                    debug_toolbar|
                     registration|
                     account|
                     socialaccount|
@@ -429,6 +430,7 @@ GUARDIAN_RAISE_403 = True
 PIPELINE_CSS = {
     "base": {
         "source_filenames": (
+            "css/tokens.css",
             "css/dark-theme.css",
             "css/light-theme.css",
             "css/fontawesome-all.css",
@@ -441,6 +443,7 @@ PIPELINE_CSS = {
     },
     "translate": {
         "source_filenames": (
+            "css/tokens.css",
             "translate.css",
             "css/dark-theme.css",
             "css/light-theme.css",
@@ -458,6 +461,7 @@ PIPELINE_CSS = {
         "source_filenames": (
             "css/double_list_selector.css",
             "css/multiple_item_selector.css",
+            "css/heading_info.css",
             "css/admin_project.css",
         ),
         "output_filename": "css/admin_project.min.css",
@@ -530,6 +534,7 @@ PIPELINE_CSS = {
     },
     "sync_log": {
         "source_filenames": (
+            "css/heading_info.css",
             "css/table.css",
             "css/sync_log.css",
         ),
@@ -549,6 +554,7 @@ PIPELINE_CSS = {
             "css/contributor.css",
             "css/team_selector.css",
             "css/check-box.css",
+            "css/sidebar_menu.css",
             "css/settings.css",
         ),
         "output_filename": "css/settings.min.css",

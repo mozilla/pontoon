@@ -43,7 +43,8 @@ $(function () {
           .find('.info')
           .html(data)
           .toggle(data !== '');
-        container.find('.no-results').toggle(data === '');
+        // Not .toggle(): the .hidden class it starts with hides it with !important
+        container.find('.no-results').toggleClass('hidden', data !== '');
         toggleWidgets();
         Pontoon.endLoader('Team info saved.');
       },

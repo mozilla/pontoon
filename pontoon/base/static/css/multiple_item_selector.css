@@ -37,7 +37,7 @@
       }
 
       ul {
-        height: 170px;
+        height: 182px;
         margin-bottom: 0;
 
         li span.code {
@@ -59,16 +59,33 @@
   }
 
   label {
+    color: var(--text-secondary-color);
     display: block;
+    line-height: var(--small-button-height);
     padding-bottom: 3px;
     text-align: left;
   }
 
-  a:link,
-  a:visited {
-    color: var(--accent-color-alt);
+  .move-all:link,
+  .move-all:visited {
+    background: var(--button-background-2);
+    border-radius: var(--radius-s);
+    box-sizing: border-box;
+    color: var(--text-secondary-color);
     float: right;
-    text-transform: uppercase;
+    font-size: var(--small-button-font-size);
+    height: var(--small-button-height);
+    line-height: 16px;
+    padding: var(--small-button-padding);
+    text-transform: none;
+    transition:
+      background var(--duration-fast),
+      color var(--duration-fast);
+  }
+
+  .move-all:hover {
+    background: var(--button-background-highlight-2);
+    color: var(--text-color);
   }
 
   select {

@@ -17,6 +17,21 @@ ul {
   font-size: 32px;
 }
 
+#heading.title-only .container {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+#heading.title-only h1 {
+  padding-bottom: 0;
+}
+
+#heading.title-only .controls {
+  margin: 0;
+  order: 1;
+}
+
 #heading h1 .small {
   color: var(--accent-color-alt);
   font-weight: 300;
@@ -190,4 +205,20 @@ ul {
 
 #heading .non-plottable .unreviewed.pending .status.fas:before {
   color: var(--status-unreviewed-color);
+}
+
+#heading .controls {
+  display: flex;
+  float: right;
+  gap: 10px;
+}
+
+#heading .controls .button {
+  background: var(--button-background-2);
+  color: var(--text-secondary-color);
+}
+
+#heading .controls .button:hover {
+  background: var(--button-background-highlight-2);
+  color: var(--text-color);
 }

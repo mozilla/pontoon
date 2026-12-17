@@ -1,11 +1,12 @@
 .resource-menu .menu li.no-results,
 .resource-menu .menu li a {
+  border-radius: var(--radius-s);
   display: block;
-  padding: 2px 4px;
+  padding: 5px 10px;
 }
 
 .resource-menu .menu li a:hover {
-  background: var(--highlight-background);
+  background: var(--hover-background);
   color: var(--translation-color);
 }
 

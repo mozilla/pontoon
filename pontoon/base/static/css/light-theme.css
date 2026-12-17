@@ -16,6 +16,18 @@ html {
   --fill-text-color: #2a2a2a;
   --moz-logo: url(../img/moz-logo.svg);
 
+  /* Surfaces */
+  --header-background: #f6f6f6;
+  --header-border: #e3e3e3;
+  --menu-background: #ffffff;
+  --hover-background: #efefef;
+  --menu-outline: 0 0 0 1px rgb(0 0 0 / 0.13), 0 8px 24px rgb(0 0 0 / 0.12);
+  --card-background: #ffffff;
+  --card-hover-background: #fbfbfb;
+  --segment-background: #ececec;
+  --segment-page-background: #ececec;
+  --segment-active-background: #ffffff;
+
   /* Text */
   --text-color: #2a2a2a;
   --text-soft-color: #555555;
@@ -53,7 +65,6 @@ html {
   --input-color-2: #000000;
   --sync-error-message-color: #000000;
   --toggle-color-1: #686868;
-  --toggle-color-2: #d0d0d0;
   --icon-background-1: #d0d0d0;
   --avatar-border: #bbbbbb;
 
@@ -71,13 +82,10 @@ html {
 
   /* Popups */
   --popup-shadow: #000000dd;
-  --popup-border: #d8d8d8;
-  --popup-secondary-color: #686868;
   --popup-link-color: #df0951;
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #d0d0d0;
-  --unchecked-icon-color: #686868;
   --inactive-icon-color-2: #d0d0d0;
   --inactive-control-color: #686868;
   --inactive-control-hover-color: #555555;
@@ -150,7 +158,6 @@ html {
   /* Notifications */
   --notification-badge-background: #ff507b;
   --notification-link-color: #df0951;
-  --notification-unread-background: #ffffff;
   --addon-promotion-background: #ff507b;
   --addon-promotion-border: #ffffff;
 
@@ -161,7 +168,7 @@ html {
   --translation-border: #bbbbbb;
   --translation-border-2: #e8e8e8;
   --translation-control-border: #8c8c8c;
-  --translation-input-border: #8c8c8c;
+  --translation-input-border: #dddddd;
   --translation-color: #2a2a2a;
   --translation-soft-color: #555555;
   --translation-secondary-color: #686868;
