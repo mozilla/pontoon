@@ -322,11 +322,17 @@ $(function () {
   });
 
   // Handle checkboxes
+  $('.check-box input').on('click', function (e) {
+    if ($(this).data('saving')) {
+      e.preventDefault();
+    }
+  });
+
   $('.check-box input').on('change', function () {
     const input = this;
     const self = $(this).closest('.check-box');
     const value = input.checked;
-    input.disabled = true;
+    $(input).data('saving', true);
 
     $.ajax({
       url: '/user/attributes/toggle/',
@@ -355,11 +361,7 @@ $(function () {
         }
       },
       complete() {
-        input.disabled = false;
-
-        if (self.parents('.notifications').length && !self.is(':first-child')) {
-          updateEmailCheckbox(self.prev('.check-box'));
-        }
+        $(input).data('saving', false);
       },
     });
   });
