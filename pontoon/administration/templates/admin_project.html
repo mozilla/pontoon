@@ -21,7 +21,7 @@
     <div class="container clearfix">
       <h1>
         {% if pk %}
-          {{ HeadingInfo.heading_item(title=saved_project.name, link=url('pontoon.projects.project', saved_project.slug)) }}
+          {{ HeadingInfo.heading_item(title=saved_project.name, link=url('pontoon.projects.project', saved_project.slug) if saved_project_available else request.path) }}
         {% else %}
           {{ HeadingInfo.heading_item(title='New project', link=request.path) }}
         {% endif %}
