@@ -84,6 +84,38 @@ describe('<EntitiesList>', () => {
     expect(queryByTestId('skeleton-loader')).not.toBeInTheDocument();
   });
 
+  it('shows a loading animation above the entities if earlier pages are not loaded', () => {
+    const store = createReduxStore();
+    store.dispatch({
+      type: EntitiesActions.RECEIVE_ENTITIES,
+      entities: ENTITIES,
+      hasMore: false,
+      page: 3,
+    });
+    const { container, getAllByTestId } = mountComponentWithStore(
+      EntitiesList,
+      store,
+    );
+
+    expect(getAllByTestId('skeleton-loader')).toHaveLength(1);
+    expect(container.querySelector('.entities').firstElementChild).toBe(
+      getAllByTestId('skeleton-loader')[0],
+    );
+  });
+
+  it("doesn't display a loading animation above the first page", () => {
+    const store = createReduxStore();
+    store.dispatch({
+      type: EntitiesActions.RECEIVE_ENTITIES,
+      entities: ENTITIES,
+      hasMore: false,
+      page: 1,
+    });
+    const { queryByTestId } = mountComponentWithStore(EntitiesList, store);
+
+    expect(queryByTestId('skeleton-loader')).not.toBeInTheDocument();
+  });
+
   // FIXME: https://github.com/mozilla/pontoon/issues/3883
   it.skip('shows a loading animation when entities are being fetched from the server', () => {
     const store = createReduxStore();

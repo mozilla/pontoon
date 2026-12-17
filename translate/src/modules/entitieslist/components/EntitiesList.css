@@ -1,6 +1,7 @@
 .entities {
   height: calc(100% - 53px);
   overflow-y: auto;
+  overflow-anchor: none;
   position: relative;
   width: 100%;
 }

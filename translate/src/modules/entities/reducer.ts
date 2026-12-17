@@ -23,9 +23,20 @@ type EntitiesState = {
   readonly fetching: boolean;
   readonly fetchCount: number;
   readonly hasMore: boolean;
-  readonly page: number;
+  readonly firstPage: number;
+  readonly lastPage: number;
   readonly requestedEntityLocation: RequestedEntityLocation | null;
 };
+
+function addPage(
+  entities: Entity[],
+  page: Entity[],
+  before: boolean,
+): Entity[] {
+  const known = new Set(entities.map((entity) => entity.pk));
+  const added = page.filter((entity) => !known.has(entity.pk));
+  return before ? [...added, ...entities] : [...entities, ...added];
+}
 
 function updateEntityTranslation(
   state: EntitiesState,
@@ -80,7 +91,8 @@ const initial: EntitiesState = {
   fetching: false,
   fetchCount: 0,
   hasMore: true,
-  page: 1,
+  firstPage: 0,
+  lastPage: 0,
   requestedEntityLocation: null,
 };
 
@@ -89,22 +101,28 @@ export function reducer(
   action: Action,
 ): EntitiesState {
   switch (action.type) {
-    case RECEIVE_ENTITIES:
+    case RECEIVE_ENTITIES: {
+      const before = action.page < state.firstPage;
       return {
         ...state,
-        entities: [...state.entities, ...action.entities],
+        entities: addPage(state.entities, action.entities, before),
         fetching: false,
         fetchCount: state.fetchCount + 1,
-        hasMore: action.hasMore,
-        page: state.page + 1,
+        ...(before
+          ? { firstPage: action.page }
+          : {
+              firstPage: state.firstPage || action.page,
+              lastPage: action.page,
+              hasMore: action.hasMore,
+            }),
         requestedEntityLocation:
           action.requestedEntityLocation ?? state.requestedEntityLocation,
       };
+    }
     case REQUEST_ENTITIES:
       return {
         ...state,
         fetching: true,
-        hasMore: false,
       };
     case RESET_ENTITIES:
       return {
@@ -112,7 +130,8 @@ export function reducer(
         entities: [],
         fetching: false,
         hasMore: true,
-        page: 1,
+        firstPage: 0,
+        lastPage: 0,
         requestedEntityLocation: null,
       };
     case UPDATE_ENTITIES:
