@@ -778,7 +778,6 @@ body.addon-promotion-active #addon-promotion {
 
 body > header {
   background: var(--header-background);
-  box-shadow: inset 0 -1px 0 var(--header-border);
   height: 60px;
   transition: margin-top 0.3s;
 }

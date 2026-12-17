@@ -17,7 +17,7 @@ html {
   --moz-logo: url(../img/moz-logo.svg);
 
   /* Surfaces */
-  --header-background: #ffffff;
+  --header-background: #f6f6f6;
   --header-border: #e3e3e3;
   --menu-background: #ffffff;
   --hover-background: #efefef;
