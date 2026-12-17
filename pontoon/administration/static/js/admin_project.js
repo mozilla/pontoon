@@ -241,12 +241,16 @@ $(function () {
     setInput($(this), $(this).attr(this.checked ? 'data-on' : 'data-off'));
   });
 
-  $('body').on('click', '.admin-select[data-input] li', function () {
-    const select = $(this).parents('.admin-select');
-    $(this).addClass('selected').siblings().removeClass('selected');
-    select.find('.selector .label').text($(this).text().trim());
-    setInput(select, $(this).data('value'));
-  });
+  $('body').on(
+    'click',
+    '.admin-select[data-input] li[data-value]',
+    function () {
+      const select = $(this).parents('.admin-select');
+      $(this).addClass('selected').siblings().removeClass('selected');
+      select.find('.selector .label').text($(this).text().trim());
+      setInput(select, $(this).data('value'));
+    },
+  );
 
   $('body').on('click', '.admin-stars button', function (e) {
     e.preventDefault();
