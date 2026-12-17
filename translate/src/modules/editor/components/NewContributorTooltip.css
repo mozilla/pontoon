@@ -1,8 +1,10 @@
 .new-contributor-tooltip {
-  background: var(--popup-background-2);
-  border: 1px solid var(--popup-border);
+  animation: menu-in var(--duration-medium) var(--ease-out);
+  background: var(--menu-background);
   border-radius: var(--radius-m);
-  box-shadow: 0 0 20px -2px var(--popup-shadow);
+  box-shadow:
+    var(--menu-outline),
+    0 0 20px -2px var(--popup-shadow);
   box-sizing: border-box;
   left: 0;
   margin: -50px auto;
