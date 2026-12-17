@@ -50,7 +50,11 @@ var Pontoon = (function (my) {
           );
 
           unreadNotifications.animate(
-            { backgroundColor: 'transparent' },
+            {
+              backgroundColor: getComputedStyle(document.body)
+                .getPropertyValue('--card-background')
+                .trim(),
+            },
             1000,
             function () {
               // Remove inline style and unread mark to make hover work again

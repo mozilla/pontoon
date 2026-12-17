@@ -923,11 +923,12 @@ header .right .select .menu {
   padding: 0;
 }
 
-.notifications:not(#notifications)
+#notifications .menu li.notification-item[data-unread='true'],
+.notifications
   .menu
   ul.notification-list
   li.notification-item[data-unread='true'] {
-  background: var(--notification-unread-background);
+  background: var(--highlight-background);
 }
 
 .notifications .menu li.notification-item span {
