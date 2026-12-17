@@ -2,11 +2,15 @@ import pytest
 
 from django.utils import timezone
 
-from pontoon.base.get_entities import get_entities_for_project_locale
-from pontoon.base.models import TranslatedResource
+from pontoon.base.get_entities import (
+    get_entities_for_project_locale,
+    get_entity_index,
+)
+from pontoon.base.models import Project, TranslatedResource
 from pontoon.test.factories import (
     EntityFactory,
     ProjectLocaleFactory,
+    ResourceFactory,
     TranslationFactory,
 )
 
@@ -108,3 +112,26 @@ def test_self_reviewed_strings_shown_without_review_filters(
     )
 
     assert list(matches) == [entities["self"]]
+
+
+@pytest.mark.django_db
+def test_get_entity_index(user_a, locale_a, project_a, project_b):
+    """The index of an entity is its position in its given list."""
+    entities = []
+    for project in (project_b, project_a):
+        resource = ResourceFactory.create(project=project)
+        TranslatedResource.objects.create(resource=resource, locale=locale_a)
+        entities += EntityFactory.create_batch(size=3, resource=resource, order=0)
+
+    all_projects = Project(slug="all-projects")
+    listed = list(get_entities_for_project_locale(user_a, all_projects, locale_a))
+    # Sorted by project name, then by pk among entities with the same order
+    assert listed == entities[3:] + entities[:3]
+
+    for project in (project_a, all_projects):
+        qs = get_entities_for_project_locale(user_a, project, locale_a)
+        listed = list(qs)
+        for entity in entities:
+            index = listed.index(entity) if entity in listed else None
+            assert get_entity_index(qs, project, entity.pk) == (index, len(listed))
+        assert get_entity_index(qs, project, 0) == (None, len(listed))
