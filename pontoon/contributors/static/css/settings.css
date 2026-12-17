@@ -199,11 +199,8 @@ form a:visited {
 }
 
 #main .field textarea {
-  padding: 6px 8px;
-}
-
-#main .field textarea {
   height: 142px;
+  padding: 6px 8px;
 }
 
 #main .field .help,

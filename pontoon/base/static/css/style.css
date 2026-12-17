@@ -373,14 +373,11 @@ time {
   border-radius: var(--radius-s);
   line-height: 17px;
   padding: var(--menu-item-padding);
+  position: relative;
 }
 
 .select .menu:not(.permanent) li.hover {
   background: var(--hover-background);
-}
-
-.select .menu:not(.permanent) li {
-  position: relative;
 }
 
 .select .menu:not(.permanent) ul {
