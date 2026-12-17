@@ -859,7 +859,7 @@ header .right .select .menu {
 
 #notifications .button .badge {
   background: var(--notification-badge-background);
-  border: 3px solid var(--background-1);
+  border: 3px solid var(--header-background);
   border-radius: var(--radius-pill);
   color: var(--fill-text-color);
   display: none;
