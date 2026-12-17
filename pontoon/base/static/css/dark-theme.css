@@ -59,7 +59,6 @@
   --input-color-2: #ffffff;
   --sync-error-message-color: #ffffff;
   --toggle-color-1: #999999;
-  --toggle-color-2: #333941;
   --icon-background-1: #3f4752;
   --avatar-border: #4d5967;
 
@@ -77,13 +76,10 @@
 
   /* Popups */
   --popup-shadow: #000000dd;
-  --popup-border: #333941;
-  --popup-secondary-color: #aaaaaa;
   --popup-link-color: #ff3366;
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #3f4752;
-  --unchecked-icon-color: #3f4752;
   --inactive-icon-color-2: #4d5967;
   --inactive-control-color: #4d5967;
   --inactive-control-hover-color: #999999;

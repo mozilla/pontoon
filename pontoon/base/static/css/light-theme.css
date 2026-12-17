@@ -17,7 +17,7 @@ html {
   --moz-logo: url(../img/moz-logo.svg);
 
   /* Surfaces */
-  --header-background: #ffffff;
+  --header-background: #f6f6f6;
   --header-border: #e3e3e3;
   --menu-background: #ffffff;
   --hover-background: #efefef;
@@ -65,7 +65,6 @@ html {
   --input-color-2: #000000;
   --sync-error-message-color: #000000;
   --toggle-color-1: #686868;
-  --toggle-color-2: #d0d0d0;
   --icon-background-1: #d0d0d0;
   --avatar-border: #bbbbbb;
 
@@ -83,13 +82,10 @@ html {
 
   /* Popups */
   --popup-shadow: #000000dd;
-  --popup-border: #d8d8d8;
-  --popup-secondary-color: #686868;
   --popup-link-color: #df0951;
 
   /* Icons, inactive controls and placeholders */
   --inactive-icon-color: #d0d0d0;
-  --unchecked-icon-color: #686868;
   --inactive-icon-color-2: #d0d0d0;
   --inactive-control-color: #686868;
   --inactive-control-hover-color: #555555;

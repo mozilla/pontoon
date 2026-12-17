@@ -145,14 +145,4 @@ $(function () {
     e.preventDefault();
     Sections.goToNext();
   });
-
-  // Show/hide header border on menu open/close
-  $('body > header').on('click', '.selector', function () {
-    if (!$(this).siblings('.menu').is(':visible')) {
-      $('body > header').addClass('menu-opened');
-    }
-  });
-  $('body').bind('click.main', function () {
-    $('body > header').removeClass('menu-opened');
-  });
 });

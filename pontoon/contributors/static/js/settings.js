@@ -20,7 +20,12 @@ $(function () {
     followScroll = false;
     $(window).one('scrollend', () => (followScroll = true));
     setTimeout(() => (followScroll = true), 1000);
-    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    document
+      .getElementById(id)
+      .scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
   function followSections() {

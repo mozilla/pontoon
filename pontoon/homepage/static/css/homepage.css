@@ -7,14 +7,9 @@
 
 body > header {
   background: transparent;
-  border-color: transparent;
   position: fixed;
   width: 100%;
   z-index: 10;
-}
-
-body > header.menu-opened {
-  border-color: var(--main-border-1);
 }
 
 #main {

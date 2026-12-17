@@ -53,8 +53,8 @@ h2 {
   position: absolute;
   bottom: 5px;
   left: 2px;
-  border-bottom-left-radius: calc(var(--radius-l) - 2px);
-  border-bottom-right-radius: calc(var(--radius-l) - 2px);
+  border-bottom-left-radius: calc(var(--radius-m) - 2px);
+  border-bottom-right-radius: calc(var(--radius-m) - 2px);
   background: var(--panel-background);
   color: var(--danger-color);
 }
