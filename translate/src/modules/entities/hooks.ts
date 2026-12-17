@@ -22,10 +22,15 @@ export function useEntityNotFound(): RequestedEntityLocation | null {
 /** Next entity, or `null` if no next entity is available */
 export function useNextEntity(): Entity | null {
   const entities = useAppSelector((state) => state[ENTITIES].entities);
+  const firstPage = useAppSelector((state) => state[ENTITIES].firstPage);
   const { entity } = useContext(EntityView);
 
   const curr = entities.indexOf(entity);
   if (curr === -1 || entities.length < 2) {
+    return null;
+  }
+
+  if (curr === entities.length - 1 && firstPage > 1) {
     return null;
   }
 
@@ -36,10 +41,15 @@ export function useNextEntity(): Entity | null {
 /** Previous entity, or `null` if no previous entity is available */
 export function usePreviousEntity(): Entity | null {
   const entities = useAppSelector((state) => state[ENTITIES].entities);
+  const firstPage = useAppSelector((state) => state[ENTITIES].firstPage);
   const { entity } = useContext(EntityView);
 
   const curr = entities.indexOf(entity);
   if (curr === -1 || entities.length < 2) {
+    return null;
+  }
+
+  if (curr === 0 && firstPage > 1) {
     return null;
   }
 

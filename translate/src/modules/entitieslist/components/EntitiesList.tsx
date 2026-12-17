@@ -1,5 +1,11 @@
 import { Localized } from '@fluent/react';
-import React, { useCallback, useContext, useEffect, useRef } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from 'react';
 import useInfiniteScroll from 'react-infinite-scroll-hook';
 
 import type { Entity as EntityType } from '~/api/entity';
@@ -97,7 +103,8 @@ export function EntitiesList(): React.ReactElement<'div'> {
     fetchCount,
     fetching,
     hasMore,
-    page,
+    firstPage,
+    lastPage,
     requestedEntityLocation,
   } = useEntities();
   const location = useContext(Location);
@@ -261,14 +268,51 @@ export function EntitiesList(): React.ReactElement<'div'> {
   }, []);
 
   // Scroll to selected entity when entity changes
-  // and when entity list loads for the first time
+  useEffect(scrollToSelected, [location.entity]);
+
+  // Jump to the selected entity instead of a smooth scroll
+  // because the previous page loading can cut it.
   const prevEntityCount = usePrevious(entities.length);
-  useEffect(() => {
-    if (!prevEntityCount && entities.length > 0) {
-      scrollToSelected();
+  useLayoutEffect(() => {
+    if (mounted.current && !prevEntityCount && entities.length > 0) {
+      list.current
+        ?.querySelector('li.selected')
+        ?.scrollIntoView?.({ block: 'nearest' });
     }
   }, [entities.length]);
-  useEffect(scrollToSelected, [location.entity]);
+
+  // Need to keep the entities on screen in place.
+  // Hence scroll as far as the formerly first entity moved.
+  const entitiesRef = useRef<HTMLUListElement>(null);
+  const firstEntity = useRef<{ page: number; pk: number; top: number } | null>(
+    null,
+  );
+  useLayoutEffect(() => {
+    const root = list.current;
+    const rows = entitiesRef.current?.children;
+    const prev = firstEntity.current;
+    firstEntity.current = null;
+    if (!root || !rows?.length) {
+      return;
+    }
+
+    const top = (row: Element) =>
+      row.getBoundingClientRect().top -
+      root.getBoundingClientRect().top +
+      root.scrollTop;
+
+    if (prev && firstPage < prev.page) {
+      const row = rows.item(entities.findIndex(({ pk }) => pk === prev.pk));
+      if (row) {
+        root.scrollTop += top(row) - prev.top;
+      }
+    }
+    firstEntity.current = {
+      page: firstPage,
+      pk: entities[0].pk,
+      top: top(rows[0]),
+    };
+  }, [entities, firstPage]);
 
   const { code } = useContext(Locale);
   const getSiblingEntities_ = useCallback(
@@ -307,29 +351,41 @@ export function EntitiesList(): React.ReactElement<'div'> {
 
   const getMoreEntities = useCallback(() => {
     if (!fetching) {
-      // Currently shown entities should be excluded from the next results.
-      dispatch(getEntities(location, page));
+      dispatch(getEntities(location, lastPage ? lastPage + 1 : undefined));
     }
-  }, [dispatch, entities, fetching, location, page]);
+  }, [dispatch, fetching, location, lastPage]);
+
+  const getPreviousEntities = useCallback(() => {
+    if (!fetching) {
+      dispatch(getEntities(location, firstPage - 1));
+    }
+  }, [dispatch, fetching, location, firstPage]);
 
   // Must be after other useEffect() calls, as they are run in order during mount
   useEffect(() => {
     mounted.current = true;
   }, []);
 
-  const hasNextPage = fetching || hasMore;
+  const hasPrevious = firstPage > 1;
 
   const [sentryRef, { rootRef }] = useInfiniteScroll({
     loading: fetching,
-    hasNextPage,
+    hasNextPage: hasMore,
     onLoadMore: getMoreEntities,
     rootMargin: '0px 0px 600px 0px',
   });
+  const [previousSentryRef, { rootRef: previousRootRef }] = useInfiniteScroll({
+    loading: fetching,
+    hasNextPage: hasPrevious,
+    onLoadMore: getPreviousEntities,
+    rootMargin: '600px 0px 0px 0px',
+  });
   useEffect(() => {
     rootRef(list.current);
+    previousRootRef(list.current);
   }, [list.current]);
 
-  if (entities.length === 0 && !hasNextPage) {
+  if (entities.length === 0 && !hasMore) {
     // When there are no results for the current search.
     return (
       <div className='entities unselectable' ref={list}>
@@ -343,7 +399,10 @@ export function EntitiesList(): React.ReactElement<'div'> {
 
   return (
     <div className='entities unselectable' ref={list}>
-      <ul>
+      {hasPrevious && (
+        <SkeletonLoader items={entities} sentryRef={previousSentryRef} />
+      )}
+      <ul ref={entitiesRef}>
         {entities.map((entity) => (
           <Entity
             key={entity.pk}
@@ -358,7 +417,7 @@ export function EntitiesList(): React.ReactElement<'div'> {
           />
         ))}
       </ul>
-      {hasNextPage && <SkeletonLoader items={entities} sentryRef={sentryRef} />}
+      {hasMore && <SkeletonLoader items={entities} sentryRef={sentryRef} />}
       {selectedEntitiesCount === 0 || windowWidth !== 'narrow' ? null : (
         <EntitiesToolbar
           count={selectedEntitiesCount}

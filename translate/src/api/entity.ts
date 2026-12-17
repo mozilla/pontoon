@@ -113,6 +113,7 @@ type EntitiesResponse =
   | {
       entities: Entity[];
       has_next?: boolean;
+      page: number;
       stats: APIStats;
       requested_entity?: RequestedEntityLocation;
     }
@@ -122,18 +123,21 @@ type EntitiesResponse =
  * Return a list of entities for a project and locale.
  *
  * Pass in a `resource` to restrict the list to a specific path.
+ *
+ * Without a `page`, the response has the page with the `location.entity`,
+ * or the first page if that entity is not in the list.
  */
 export async function fetchEntities(
   location: Location & { list: number[] },
 ): Promise<{ entities: Entity[]; stats: APIStats }>;
 export async function fetchEntities(
   location: Location,
-  page: number,
+  page?: number,
 ): Promise<EntitiesResponse>;
 export async function fetchEntities(
   location: Location,
   page?: number,
-): Promise<EntitiesResponse> {
+): Promise<EntitiesResponse | { entities: Entity[]; stats: APIStats }> {
   const payload = buildFetchPayload(location);
   if (page) {
     payload.append('page', String(page));

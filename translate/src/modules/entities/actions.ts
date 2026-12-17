@@ -21,11 +21,12 @@ type RequestAction = {
   type: typeof REQUEST_ENTITIES;
 };
 
-/** Update entities to a new set.  */
+/** Add a page of entities to the list.  */
 type ReceiveAction = {
   type: typeof RECEIVE_ENTITIES;
   entities: Entity[];
   hasMore: boolean;
+  page: number;
   requestedEntityLocation: RequestedEntityLocation | null;
 };
 
@@ -61,9 +62,13 @@ export const updateEntityTranslation = (
   translation: EntityTranslation | undefined,
 ): UpdateAction => ({ type: UPDATE_ENTITIES, entity, translation });
 
-/** Fetch entities and their translation.  */
+/**
+ * Fetch a page of entities and their translation.
+ *
+ * Without a `page`, fetch the page with the entity selected in `location`.
+ */
 export const getEntities =
-  (location: Location, page: number) => async (dispatch: AppDispatch) => {
+  (location: Location, page?: number) => async (dispatch: AppDispatch) => {
     dispatch({ type: REQUEST_ENTITIES });
 
     const content = await fetchEntities(location, page);
@@ -73,6 +78,7 @@ export const getEntities =
         type: RECEIVE_ENTITIES,
         entities: content.entities,
         hasMore: content.has_next,
+        page: content.page,
         requestedEntityLocation: content.requested_entity ?? null,
       });
       dispatch(updateStats(content.stats));

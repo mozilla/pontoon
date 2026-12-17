@@ -5,7 +5,7 @@ from typing import cast
 
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.db.models import BooleanField, F, Q, QuerySet
+from django.db.models import BooleanField, Count, F, Q, QuerySet
 from django.db.models.expressions import RawSQL
 from django.utils.timezone import make_aware
 
@@ -157,11 +157,45 @@ def get_entities_for_project_locale(
             pk__in=set(list(translation_matches) + list(entity_matches))
         )
 
-    order_fields: tuple[str, ...] = ("resource__order", "order")
+    return entities.order_by(*_order_fields(project))
+
+
+def _order_fields(project: Project) -> tuple[str, ...]:
+    """Fields that set the order of the string list."""
+    order_fields: tuple[str, ...] = ("resource__order", "order", "pk")
     if project.slug == "all-projects":
         order_fields = ("resource__project__name",) + order_fields
+    return order_fields
 
-    return entities.order_by(*order_fields)
+
+def get_entity_index(
+    entities: QuerySet[Entity], project: Project, entity_pk: int
+) -> tuple[int | None, int]:
+    """
+    Return an entity's position (or None) and the count of `entities`,
+    from `get_entities_for_project_locale()`.
+    """
+    order_fields = _order_fields(project)
+    sort_key = Entity.objects.filter(pk=entity_pk).values(*order_fields).first()
+    if sort_key is None:
+        return None, entities.count()
+
+    # (a, b, c) < (x, y, z) if a < x or a = x and b < y
+    # or a = x and b = y and c < z
+    before = Q()
+    for i, field in enumerate(order_fields):
+        before |= Q(
+            **{prev: sort_key[prev] for prev in order_fields[:i]},
+            **{f"{field}__lt": sort_key[field]},
+        )
+
+    counts = entities.aggregate(
+        total=Count("pk"),
+        found=Count("pk", filter=Q(pk=entity_pk)),
+        before=Count("pk", filter=before),
+    )
+    index = counts["before"] if counts["found"] else None
+    return index, counts["total"]
 
 
 def _time_and_user_filters(
