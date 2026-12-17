@@ -81,7 +81,7 @@ var Pontoon = (function (my) {
               });
 
               const table = $('<table>', {
-                class: 'buglist striped',
+                class: 'buglist card-table',
                 html:
                   '<thead>' +
                   '<tr>' +

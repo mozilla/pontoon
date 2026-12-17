@@ -243,7 +243,7 @@ td {
   padding: 15px 10px;
 }
 
-table.striped {
+table.card-table {
   background: var(--card-background);
   border-collapse: separate;
   border-radius: var(--radius-l);
@@ -252,19 +252,19 @@ table.striped {
   padding: 8px 18px 18px;
 }
 
-table.striped thead tr {
+table.card-table thead tr {
   border: none;
 }
 
-table.striped tbody tr:hover td {
+table.card-table tbody tr:hover td {
   background: var(--hover-background);
 }
 
-table.striped tbody td:first-child {
+table.card-table tbody td:first-child {
   border-radius: var(--radius-s) 0 0 var(--radius-s);
 }
 
-table.striped tbody td:last-child {
+table.card-table tbody td:last-child {
   border-radius: 0 var(--radius-s) var(--radius-s) 0;
 }
 
