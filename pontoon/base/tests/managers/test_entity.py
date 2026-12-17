@@ -614,17 +614,17 @@ def test_mgr_entity_filter_missing_without_unreviewed(admin, resource_a, locale_
 
 
 @pytest.mark.django_db
-def test_mgr_entity_filter_self_reviewed(admin, resource_a, locale_a, user_a, user_b):
+def test_mgr_entity_filter_self_approved(admin, resource_a, locale_a, user_a, user_b):
     entities = [
         EntityFactory.create(
             resource=resource_a,
             string=f"testentity{i}",
         )
-        for i in range(0, 5)
+        for i in range(0, 6)
     ]
     now = timezone.now()
 
-    # Approved by its own author: a self-review.
+    # Approved by its own author: a self-approval.
     TranslationFactory.create(
         locale=locale_a,
         entity=entities[0],
@@ -633,7 +633,7 @@ def test_mgr_entity_filter_self_reviewed(admin, resource_a, locale_a, user_a, us
         approved_user=user_a,
         approved_date=now,
     )
-    # Rejected by its own author: also a self-review.
+    # Rejected by its own author: not self-approved.
     TranslationFactory.create(
         locale=locale_a,
         entity=entities[1],
@@ -664,15 +664,27 @@ def test_mgr_entity_filter_self_reviewed(admin, resource_a, locale_a, user_a, us
         entity=entities[4],
         user=user_a,
     )
+    # Self-approved, then unapproved (unapprove() leaves approved_user set).
+    unapproved = TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[5],
+        user=user_a,
+        approved=True,
+        approved_user=user_a,
+        approved_date=now,
+    )
+    unapproved.unapprove(user_b)
+    assert not unapproved.approved
+    assert unapproved.approved_user == user_a
 
     assert set(
         get_entities_for_project_locale(
             admin,
             resource_a.project,
             locale_a,
-            extra="self-reviewed",
+            extra="self-approved",
         )
-    ) == {entities[0], entities[1]}
+    ) == {entities[0]}
 
 
 @pytest.mark.django_db
