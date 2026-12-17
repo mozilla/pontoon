@@ -13,7 +13,10 @@
       <h1>Sign in to Pontoon</h1>
       <form action="{% provider_login_url provider %}" method="post">
         {% csrf_token %}
-        <button type="submit">Sign in with {{ provider.name }}</button>
+        <button type="submit">
+          Sign in with
+          {% if provider.id == "fxa" %}Mozilla account{% else %}{{ provider.name }}{% endif %}
+        </button>
       </form>
     {% endif %}
   {% endfor %}

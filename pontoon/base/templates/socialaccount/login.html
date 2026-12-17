@@ -1,0 +1,12 @@
+{% extends "allauth/layouts/base.html" %}
+
+{% block content %}
+  <h1>Sign in to Pontoon</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">
+      Continue with
+      {% if provider.id == "fxa" %}Mozilla account{% else %}{{ provider.name }}{% endif %}
+    </button>
+  </form>
+{% endblock %}
