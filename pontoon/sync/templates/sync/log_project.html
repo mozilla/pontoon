@@ -18,7 +18,7 @@
       </div>
 
       <h1>
-        {{ HeadingInfo.heading_item(title=project.name, link=url('pontoon.projects.project', project.slug)) }}
+        {{ HeadingInfo.heading_item(title=project.name, link=url('pontoon.projects.project', project.slug) if project_available else request.path) }}
         {{ HeadingInfo.heading_item(title='Sync Log', link=url('pontoon.sync.log'), class='small') }}
       </h1>
     </div>
