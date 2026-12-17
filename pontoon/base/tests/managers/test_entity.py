@@ -688,6 +688,104 @@ def test_mgr_entity_filter_self_approved(admin, resource_a, locale_a, user_a, us
 
 
 @pytest.mark.django_db
+def test_mgr_entity_filter_self_approved_with_author(
+    admin, resource_a, locale_a, user_a, user_b
+):
+    entities = [
+        EntityFactory.create(
+            resource=resource_a,
+            string=f"testselfapprovedauthor{i}",
+        )
+        for i in range(0, 3)
+    ]
+    now = timezone.now()
+
+    # Entity 0: user_a self-approved.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[0],
+        user=user_a,
+        approved=True,
+        approved_user=user_a,
+        approved_date=now,
+    )
+    # Entity 1: user_a's suggestion was rejected, while user_b self-approved theirs.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[1],
+        user=user_a,
+        rejected=True,
+        rejected_user=user_b,
+    )
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[1],
+        user=user_b,
+        approved=True,
+        approved_user=user_b,
+        approved_date=now,
+    )
+    # Entity 2: imported translation (no author) approved by user_a.
+    TranslationFactory.create(
+        locale=locale_a,
+        entity=entities[2],
+        user=None,
+        approved=True,
+        approved_user=user_a,
+        approved_date=now,
+    )
+
+    assert set(
+        get_entities_for_project_locale(
+            admin,
+            resource_a.project,
+            locale_a,
+            author=user_a.email,
+            extra="self-approved",
+        )
+    ) == {entities[0]}
+    assert set(
+        get_entities_for_project_locale(
+            admin,
+            resource_a.project,
+            locale_a,
+            author=user_b.email,
+            extra="self-approved",
+        )
+    ) == {entities[1]}
+    assert set(
+        get_entities_for_project_locale(
+            admin,
+            resource_a.project,
+            locale_a,
+            author=f"{user_a.email},{user_b.email}",
+            extra="self-approved",
+        )
+    ) == {entities[0], entities[1]}
+    assert (
+        list(
+            get_entities_for_project_locale(
+                admin,
+                resource_a.project,
+                locale_a,
+                author="imported",
+                extra="self-approved",
+            )
+        )
+        == []
+    )
+    assert set(
+        get_entities_for_project_locale(
+            admin,
+            resource_a.project,
+            locale_a,
+            author="not-an-email",
+            extra="self-approved",
+        )
+    ) == {entities[0], entities[1]}
+
+
+@pytest.mark.django_db
 def test_mgr_entity_filter_combined(admin, resource_a, locale_a, user_a):
     """
     All filters should be joined by AND instead of OR.

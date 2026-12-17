@@ -77,7 +77,7 @@ def get_entities_for_project_locale(
     if status and (status_query := _status_filter(project, locale, status)):
         post_filter &= status_query
 
-    if extra and (extra_query := _extra_filter(locale, extra)):
+    if extra and (extra_query := _extra_filter(locale, extra, author)):
         post_filter &= extra_query
 
     if tag:
@@ -190,15 +190,8 @@ def _time_and_user_filters(
             | Q(translation__rejected_date__range=range)
         )
 
-    if author:
-        emails = author.split(",")
-        query = Q(translation__user__isnull=True) if "imported" in emails else Q()
-
-        emails = [e for e in emails if _is_email(e)]
-        if emails:
-            query |= Q(translation__user__email__in=emails)
-        if query:
-            yield query & Q(translation__locale=locale)
+    if author and (author_query := _author_filter(author, "translation__")):
+        yield author_query & Q(translation__locale=locale)
 
     if reviewer:
         emails = [e for e in reviewer.split(",") if _is_email(e)]
@@ -230,6 +223,16 @@ def _parse_time_interval(interval: str) -> tuple[datetime, datetime]:
 
 def _parse_timestamp(timestamp: str) -> datetime:
     return make_aware(datetime.strptime(timestamp, "%Y%m%d%H%M"), timezone=UTC)
+
+
+def _author_filter(author: str, prefix: str = "") -> Q:
+    emails = author.split(",")
+    query = Q(**{f"{prefix}user__isnull": True}) if "imported" in emails else Q()
+
+    emails = [e for e in emails if _is_email(e)]
+    if emails:
+        query |= Q(**{f"{prefix}user__email__in": emails})
+    return query
 
 
 def _is_email(email: str) -> bool:
@@ -269,7 +272,7 @@ def _status_filter(project: Project, locale: Locale, status: str) -> Q:
     return query
 
 
-def _extra_filter(locale: Locale, extra: str) -> Q:
+def _extra_filter(locale: Locale, extra: str, author: str | None = None) -> Q:
     """Apply a combination of filters based on the list of extras the user sent."""
     query = Q()
     for e in extra.split(","):
@@ -305,6 +308,8 @@ def _extra_filter(locale: Locale, extra: str) -> Q:
                 # author; `approved=True` is required because `unapprove()` does
                 # not clear `approved_user`.
                 q = Q(approved=True, approved_user=F("user"))
+                if author and (author_query := _author_filter(author)):
+                    q &= author_query
             case "missing-without-unreviewed":
                 q = Q(approved=True) | Q(pretranslated=True) | Q(rejected=False)
                 query |= ~_query(None, locale, q)
@@ -328,6 +333,7 @@ def get_mismatched_filters(
     project: Project,
     status: str | None,
     extra: str | None,
+    author: str | None = None,
 ) -> list[str]:
     """Return active status/extra filter slugs a single entity does not match."""
     mismatched = []
@@ -336,7 +342,7 @@ def get_mismatched_filters(
         if query and not Entity.objects.filter(query, pk=entity_pk).exists():
             mismatched.append(slug)
     for slug in filter(None, (extra or "").split(",")):
-        query = _extra_filter(locale, slug)
+        query = _extra_filter(locale, slug, author)
         if query and not Entity.objects.filter(query, pk=entity_pk).exists():
             mismatched.append(slug)
     return mismatched

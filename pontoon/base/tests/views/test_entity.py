@@ -2,6 +2,8 @@ import json
 
 import pytest
 
+from django.utils import timezone
+
 from pontoon.base.models import TranslatedResource
 from pontoon.test.factories import (
     EntityFactory,
@@ -140,3 +142,49 @@ def test_entities_not_matching_string_reports_location(member, entity_a, locale_
     data = json.loads(response.content)
     assert entity_a.pk in [e["pk"] for e in data["entities"]]
     assert "requested_entity" not in data
+
+
+@pytest.mark.django_db
+def test_entities_self_approved_author_mismatch_reports_filter(
+    member, entity_a, locale_a, user_a, user_b
+):
+    ProjectLocaleFactory.create(project=entity_a.resource.project, locale=locale_a)
+    TranslatedResource.objects.create(resource=entity_a.resource, locale=locale_a)
+    entity_a.resource.total_strings = 1
+    entity_a.resource.save()
+
+    now = timezone.now()
+    TranslationFactory.create(
+        entity=entity_a,
+        locale=locale_a,
+        user=user_a,
+        rejected=True,
+        rejected_user=user_b,
+    )
+    TranslationFactory.create(
+        entity=entity_a,
+        locale=locale_a,
+        user=user_b,
+        approved=True,
+        approved_user=user_b,
+        approved_date=now,
+    )
+
+    response = member.client.post(
+        "/get-entities/",
+        {
+            "project": entity_a.resource.project.slug,
+            "locale": locale_a.code,
+            "paths[]": [entity_a.resource.path],
+            "author": user_a.email,
+            "extra": "self-approved",
+            "entity": entity_a.pk,
+            "page": 1,
+            "limit": 50,
+        },
+        HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+    )
+
+    data = json.loads(response.content)
+    assert data["entities"] == []
+    assert data["requested_entity"]["filters"] == ["self-approved"]
