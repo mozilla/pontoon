@@ -56,7 +56,7 @@
   border-radius: var(--radius-m);
   right: 0;
   max-width: 570px;
-  box-shadow: 0 0 0 1px var(--tooltip-outline);
+  box-shadow: inset 0 0 0 1px var(--tooltip-outline);
 }
 
 #insights h3 .tooltip ul {
