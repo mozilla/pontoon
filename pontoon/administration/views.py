@@ -314,6 +314,7 @@ def manage_project(request, slug=None, template="admin_project.html"):
         "saved_project": Project.objects.only("name", "slug").get(pk=pk)
         if pk
         else None,
+        "saved_project_available": Project.objects.available().filter(pk=pk).exists(),
         "last_sync": Sync.objects.filter(project_id=pk).order_by("-start_time").first()
         if pk
         else None,
