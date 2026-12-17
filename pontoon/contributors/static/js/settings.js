@@ -325,6 +325,8 @@ $(function () {
   $('.check-box input').on('change', function () {
     const input = this;
     const self = $(this).closest('.check-box');
+    const value = input.checked;
+    input.disabled = true;
 
     $.ajax({
       url: '/user/attributes/toggle/',
@@ -332,10 +334,10 @@ $(function () {
       data: {
         csrfmiddlewaretoken: $('body').data('csrf'),
         attribute: self.data('attribute'),
-        value: input.checked,
+        value: value,
       },
       success() {
-        self.toggleClass('enabled', input.checked);
+        self.toggleClass('enabled', value);
 
         if (self.parents('.notifications').length && self.is(':first-child')) {
           updateEmailCheckbox(self);
@@ -344,12 +346,19 @@ $(function () {
         Pontoon.endLoader('Settings saved.');
       },
       error(request) {
-        input.checked = !input.checked;
+        input.checked = !value;
 
         if (request.responseText === 'error') {
           Pontoon.endLoader('Oops, something went wrong.', 'error');
         } else {
           Pontoon.endLoader(request.responseText, 'error');
+        }
+      },
+      complete() {
+        input.disabled = false;
+
+        if (self.parents('.notifications').length && !self.is(':first-child')) {
+          updateEmailCheckbox(self.prev('.check-box'));
         }
       },
     });
