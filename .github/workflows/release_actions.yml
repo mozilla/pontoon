@@ -81,7 +81,7 @@ jobs:
     permissions:
       actions: read
       contents: write
-    uses: mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@7b5867a9d553fdf3b0a1a2d447ce59be1321485a # v1.6
+    uses: mozilla/ssdlc-actions/.github/workflows/ssdlc-sbom.yml@6b054c77d84f18fe235251d4cbf00342eb215af0 # v1.7
     with:
       ref: ${{ needs.release.outputs.sha }}
       sbom_name: ${{ needs.release.outputs.version }}
