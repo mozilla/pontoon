@@ -11,4 +11,4 @@ jobs:
   code-security-analysis:
     permissions:
       security-events: write
-    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@7b5867a9d553fdf3b0a1a2d447ce59be1321485a # v1.6
+    uses: mozilla/ssdlc-actions/.github/workflows/code-security-analysis-public-repo.yml@6b054c77d84f18fe235251d4cbf00342eb215af0 # v1.7
