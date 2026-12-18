@@ -133,16 +133,18 @@ export async function fetchEntities(
 export async function fetchEntities(
   location: Location,
   page?: number,
+  signal?: AbortSignal,
 ): Promise<EntitiesResponse>;
 export async function fetchEntities(
   location: Location,
   page?: number,
+  signal?: AbortSignal,
 ): Promise<EntitiesResponse | { entities: Entity[]; stats: APIStats }> {
   const payload = buildFetchPayload(location);
   if (page) {
     payload.append('page', String(page));
   }
-  return await POST('/get-entities/', payload);
+  return await POST('/get-entities/', payload, { signal });
 }
 
 export async function fetchEntityIds(location: Location): Promise<number[]> {
@@ -202,9 +204,10 @@ function buildFetchPayload(
 export async function fetchSiblingEntities(
   entity: number,
   locale: string,
+  signal?: AbortSignal,
 ): Promise<EntitySiblings> {
   const search = new URLSearchParams({ entity: String(entity), locale });
-  return GET('/get-sibling-entities/', search);
+  return GET('/get-sibling-entities/', search, { signal });
 }
 
 export async function fetchEntityHistory(

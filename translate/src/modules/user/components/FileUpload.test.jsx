@@ -8,7 +8,7 @@ import * as Upload from '~/api/upload';
 import { ShowBadgeTooltip } from '~/context/BadgeTooltip';
 import { ShowNotification } from '~/context/Notification';
 import { UnsavedActions, UnsavedChanges } from '~/context/UnsavedChanges';
-import { RESET_ENTITIES } from '~/modules/entities/actions';
+import * as EntitiesActions from '~/modules/entities/actions';
 import { createReduxStore } from '~/test/store';
 import { MockLocalizationProvider } from '~/test/utils';
 
@@ -31,7 +31,7 @@ function mountFileUpload({ hasUnsavedChanges = false, confirm = true } = {}) {
   const showNotification = vi.fn();
   const showBadgeTooltip = vi.fn();
   const store = createReduxStore();
-  const dispatch = vi.spyOn(store, 'dispatch');
+  const resetEntities = vi.spyOn(EntitiesActions, 'resetEntities');
 
   const setUnsavedChanges = vi.fn();
   const actions = {
@@ -70,8 +70,8 @@ function mountFileUpload({ hasUnsavedChanges = false, confirm = true } = {}) {
     });
 
   return {
-    dispatch,
     input,
+    resetEntities,
     select,
     setUnsavedChanges,
     showBadgeTooltip,
@@ -112,14 +112,14 @@ describe('<FileUpload>', () => {
       status: 200,
       result: { updated: 2, unchanged: 1, undefined_keys_count: 0 },
     });
-    const { dispatch, select, showNotification } = mountFileUpload();
+    const { resetEntities, select, showNotification } = mountFileUpload();
 
     select();
 
     const message = await notification(showNotification);
     expect(message.type).toBe('success');
     expect(message.content.props.id).toBe('user-FileUpload--upload-summary');
-    expect(dispatch).toHaveBeenCalledWith({ type: RESET_ENTITIES });
+    expect(resetEntities).toHaveBeenCalled();
   });
 
   it('reports the keys that were not found', async () => {
@@ -143,13 +143,13 @@ describe('<FileUpload>', () => {
       status: 200,
       result: { updated: 0, unchanged: 4, undefined_keys_count: 0 },
     });
-    const { dispatch, select, showNotification } = mountFileUpload();
+    const { resetEntities, select, showNotification } = mountFileUpload();
 
     select();
 
     const message = await notification(showNotification);
     expect(message.type).toBe('info');
-    expect(dispatch).not.toHaveBeenCalledWith({ type: RESET_ENTITIES });
+    expect(resetEntities).not.toHaveBeenCalled();
   });
 
   it('shows a tooltip for a badge level reached through the upload', async () => {
@@ -180,14 +180,14 @@ describe('<FileUpload>', () => {
     [500, 'user-FileUpload--upload-error'],
   ])('reports a %i response', async (status, id) => {
     vi.spyOn(Upload, 'uploadTranslations').mockResolvedValue({ status });
-    const { dispatch, select, showNotification } = mountFileUpload();
+    const { resetEntities, select, showNotification } = mountFileUpload();
 
     select();
 
     const message = await notification(showNotification);
     expect(message.type).toBe('error');
     expect(message.content.props.id).toBe(id);
-    expect(dispatch).not.toHaveBeenCalledWith({ type: RESET_ENTITIES });
+    expect(resetEntities).not.toHaveBeenCalled();
   });
 
   it('shows progress while the upload is running', async () => {
@@ -234,13 +234,13 @@ describe('<FileUpload>', () => {
       status: 200,
       result: { updated: 2, unchanged: 1, undefined_keys_count: 0 },
     });
-    const { dispatch, select, setUnsavedChanges, showNotification } =
+    const { resetEntities, select, setUnsavedChanges, showNotification } =
       mountFileUpload({ hasUnsavedChanges: true });
 
     select();
 
     await notification(showNotification);
-    expect(dispatch).toHaveBeenCalledWith({ type: RESET_ENTITIES });
+    expect(resetEntities).toHaveBeenCalled();
     expect(setUnsavedChanges).toHaveBeenCalledTimes(1);
   });
 
