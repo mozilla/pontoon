@@ -241,9 +241,6 @@ describe('<MachineryProvider> paid services for read-only strings', () => {
     mount(multiFieldEntity(true), { localeOverrides });
 
     await waitFor(() => expect(api.fetchTranslationMemory).toHaveBeenCalled());
-    // Let a Google Translate response, if any, trigger the LLM request.
-    await new Promise((resolve) => setTimeout(resolve, 0));
-
     expect(api.fetchGoogleTranslation).not.toHaveBeenCalled();
     expect(api.fetchMicrosoftTranslation).not.toHaveBeenCalled();
     expect(api.fetchOpenAITranslation).not.toHaveBeenCalled();
@@ -256,6 +253,7 @@ describe('<MachineryProvider> paid services for read-only strings', () => {
     await waitFor(() => expect(api.fetchGoogleTranslation).toHaveBeenCalled());
     expect(api.fetchGoogleTranslation.mock.calls[0][0]).toBe('Search');
     expect(api.fetchMicrosoftTranslation.mock.calls[0][0]).toBe('Search');
+    expect(api.fetchOpenAITranslation).not.toHaveBeenCalled();
   });
 });
 
