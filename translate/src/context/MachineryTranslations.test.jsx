@@ -59,11 +59,11 @@ function Consumer() {
   );
 }
 
-const mount = (entity) =>
+const mount = (entity, { query = '', localeOverrides = {} } = {}) =>
   render(
-    <Locale.Provider value={locale}>
+    <Locale.Provider value={{ ...locale, ...localeOverrides }}>
       <EntityView.Provider value={{ entity }}>
-        <SearchData.Provider value={{ query: '' }}>
+        <SearchData.Provider value={{ query }}>
           <MachineryProvider>
             <Consumer />
           </MachineryProvider>
@@ -199,6 +199,63 @@ describe('<MachineryProvider> automatic LLM suggestions', () => {
         'translation-memory,google-translate,openai-chatgpt',
       ),
     );
+  });
+});
+
+describe('<MachineryProvider> paid services for read-only strings', () => {
+  // More than one field, so that composed suggestions are requested as well.
+  const multiFieldEntity = (readonly) => ({
+    ...entityOf(undefined),
+    properties: { title: ['World'] },
+    readonly,
+  });
+  const localeOverrides = { msTranslatorCode: 'es' };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    setRootFlags({ enabled: true });
+    document.getElementById('root').dataset.isMicrosoftTranslatorSupported =
+      'true';
+    api.fetchTranslationMemory.mockResolvedValue([]);
+    api.fetchGoogleTranslation.mockResolvedValue(GT_RESULT);
+    api.fetchOpenAITranslation.mockResolvedValue([]);
+  });
+
+  const composedSources = () =>
+    api.fetchComposedMachinery.mock.calls.map(([, , source]) => source);
+
+  it('requests them for an editable string', async () => {
+    mount(multiFieldEntity(false), { localeOverrides });
+
+    await waitFor(() => expect(api.fetchOpenAITranslation).toHaveBeenCalled());
+    expect(api.fetchGoogleTranslation).toHaveBeenCalled();
+    expect(api.fetchMicrosoftTranslation).toHaveBeenCalled();
+    expect(composedSources()).toEqual([
+      'translation-memory',
+      'google-translate',
+      'microsoft-translator',
+    ]);
+  });
+
+  it('only requests Translation Memory for a read-only string', async () => {
+    mount(multiFieldEntity(true), { localeOverrides });
+
+    await waitFor(() => expect(api.fetchTranslationMemory).toHaveBeenCalled());
+    // Let a Google Translate response, if any, trigger the LLM request.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(api.fetchGoogleTranslation).not.toHaveBeenCalled();
+    expect(api.fetchMicrosoftTranslation).not.toHaveBeenCalled();
+    expect(api.fetchOpenAITranslation).not.toHaveBeenCalled();
+    expect(composedSources()).toEqual(['translation-memory']);
+  });
+
+  it('keeps Concordance search working for a read-only string', async () => {
+    mount(multiFieldEntity(true), { query: 'Search', localeOverrides });
+
+    await waitFor(() => expect(api.fetchGoogleTranslation).toHaveBeenCalled());
+    expect(api.fetchGoogleTranslation.mock.calls[0][0]).toBe('Search');
+    expect(api.fetchMicrosoftTranslation.mock.calls[0][0]).toBe('Search');
   });
 });
 

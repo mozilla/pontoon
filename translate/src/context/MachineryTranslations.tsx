@@ -219,8 +219,10 @@ export function MachineryProvider({
         );
       }
 
-      // Only make requests to paid services if user is authenticated
-      if (isAuthenticated) {
+      // Only make requests to paid services if user is authenticated and can
+      // use the results: read-only strings cannot be translated, but Concordance
+      // search is an explicit request that is unrelated to the string.
+      if (isAuthenticated && (!entity.readonly || query)) {
         const root = document.getElementById('root');
 
         const isGoogleTranslateSupported =
