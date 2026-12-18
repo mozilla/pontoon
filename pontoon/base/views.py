@@ -318,6 +318,7 @@ def _get_paginated_entities(
                     project,
                     cleaned_data.get("status"),
                     cleaned_data.get("extra"),
+                    cleaned_data.get("author"),
                 ),
             }
 
