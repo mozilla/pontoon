@@ -55,7 +55,13 @@ export type Action =
   | ResetAction
   | UpdateAction;
 
-export const resetEntities = (): ResetAction => ({ type: RESET_ENTITIES });
+let listRequests = new AbortController();
+
+export const resetEntities = () => (dispatch: AppDispatch) => {
+  listRequests.abort();
+  listRequests = new AbortController();
+  dispatch({ type: RESET_ENTITIES });
+};
 
 export const updateEntityTranslation = (
   entity: number,
@@ -69,9 +75,14 @@ export const updateEntityTranslation = (
  */
 export const getEntities =
   (location: Location, page?: number) => async (dispatch: AppDispatch) => {
+    const { signal } = listRequests;
     dispatch({ type: REQUEST_ENTITIES });
 
-    const content = await fetchEntities(location, page);
+    const content = await fetchEntities(location, page, signal);
+
+    if (signal.aborted) {
+      return;
+    }
 
     if (content.entities) {
       dispatch({
@@ -87,7 +98,13 @@ export const getEntities =
 
 export const getSiblingEntities =
   (entity: number, locale: string) => async (dispatch: AppDispatch) => {
-    const siblings = await fetchSiblingEntities(entity, locale);
+    const { signal } = listRequests;
+    const siblings = await fetchSiblingEntities(entity, locale, signal);
+
+    if (signal.aborted) {
+      return;
+    }
+
     if (siblings) {
       dispatch({ type: RECEIVE_ENTITY_SIBLINGS, siblings, entity });
     }

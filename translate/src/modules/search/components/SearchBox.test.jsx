@@ -173,7 +173,7 @@ describe('<SearchBoxBase>', () => {
     const push = vi.fn();
     const wrapper = mount(
       <WrapSearchBoxBase
-        dispatch={(a) => (typeof a === 'function' ? a() : {})}
+        dispatch={(a) => (typeof a === 'function' ? a(() => {}) : {})}
         parameters={{ push }}
         project={PROJECT}
         searchAndFilters={SEARCH_AND_FILTERS}
@@ -207,7 +207,7 @@ describe('<SearchBoxBase>', () => {
     const push = vi.fn();
     const wrapper = mount(
       <WrapSearchBoxBase
-        dispatch={(a) => (typeof a === 'function' ? a() : {})}
+        dispatch={(a) => (typeof a === 'function' ? a(() => {}) : {})}
         parameters={{
           push,
           // URL-only filters with no representation in the panel, e.g. coming
@@ -239,7 +239,7 @@ describe('<SearchBoxBase>', () => {
     const push = vi.fn();
     const wrapper = mount(
       <WrapSearchBoxBase
-        dispatch={(a) => (typeof a === 'function' ? a() : {})}
+        dispatch={(a) => (typeof a === 'function' ? a(() => {}) : {})}
         parameters={{ push }}
         project={PROJECT}
         searchAndFilters={SEARCH_AND_FILTERS}
@@ -382,7 +382,7 @@ describe('<SearchBoxBase>', () => {
     const push = vi.fn();
     const wrapper = mount(
       <WrapSearchBoxBase
-        dispatch={(a) => (typeof a === 'function' ? a() : {})}
+        dispatch={(a) => (typeof a === 'function' ? a(() => {}) : {})}
         parameters={{ push, search: '' }}
         project={PROJECT}
         searchAndFilters={SEARCH_AND_FILTERS}
@@ -417,7 +417,7 @@ describe('<SearchBoxBase>', () => {
     const push = vi.fn();
     const wrapper = mount(
       <WrapSearchBoxBase
-        dispatch={(a) => (typeof a === 'function' ? a() : {})}
+        dispatch={(a) => (typeof a === 'function' ? a(() => {}) : {})}
         parameters={{ push, search: '', search_identifiers: true }}
         project={PROJECT}
         searchAndFilters={SEARCH_AND_FILTERS}
