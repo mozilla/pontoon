@@ -179,7 +179,6 @@ def test_entities_self_approved_author_mismatch_reports_filter(
             "author": user_a.email,
             "extra": "self-approved",
             "entity": entity_a.pk,
-            "page": 1,
             "limit": 50,
         },
         HTTP_X_REQUESTED_WITH="XMLHttpRequest",
