@@ -536,6 +536,10 @@ class PretranslationResponseSerializer(serializers.Serializer):
     )
 
 
+# Comments are read by people, so anything longer is most likely a runaway client.
+COMMENT_MAX_LENGTH = 5000
+
+
 class TranslationCommentRequestSerializer(serializers.Serializer):
     """Fields of a request adding a comment to a translation."""
 
@@ -544,8 +548,9 @@ class TranslationCommentRequestSerializer(serializers.Serializer):
         "`translation_pk` field of the user translations endpoint."
     )
     content = serializers.CharField(
+        max_length=COMMENT_MAX_LENGTH,
         help_text="Text of the comment, as plain text: HTML is escaped, and line "
-        "breaks are kept."
+        f"breaks are kept. At most {COMMENT_MAX_LENGTH} characters.",
     )
 
 

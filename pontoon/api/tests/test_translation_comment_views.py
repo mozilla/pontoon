@@ -154,6 +154,7 @@ def test_comment_project_locale_translators(commenter, translation_a):
         ({"translation": "abc", "content": "A comment"}, "translation"),
         ({"translation": None}, "content"),
         ({"translation": None, "content": "   "}, "content"),
+        ({"translation": None, "content": "a" * 5001}, "content"),
     ],
 )
 def test_comment_invalid_request(commenter, translation_a, data, invalid_field):

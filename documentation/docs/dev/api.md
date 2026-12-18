@@ -504,7 +504,7 @@ The request body is JSON with these fields:
 | Field         | Description                                                                               |
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `translation` | ID of the translation, as in the `translation_pk` field of the user translations endpoint |
-| `content`     | Text of the comment                                                                       |
+| `content`     | Text of the comment, at most 5000 characters                                              |
 
 ```bash
 $ curl -X POST \
