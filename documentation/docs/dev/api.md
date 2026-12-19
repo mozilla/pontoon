@@ -6,7 +6,7 @@ Pontoon provides a set of [RESTful](https://developer.mozilla.org/en-US/docs/Glo
 
 Most endpoints are publicly accessible and require no authentication. A few endpoints require an authenticated user.
 
-Requests can be authenticated either with a session cookie or with a Personal Access Token (PAT). Session requests that write data are subject to Django's CSRF checks. The upload endpoints accept both; `POST /api/v2/pretranslate/`, which returns a machine pretranslation for a string, accepts only a PAT. You can create a PAT from your [user settings](https://pontoon.mozilla.org/settings/) page (see the [User Accounts & Settings](../localizer/users.md#personal-access-tokens) documentation for details).
+Requests can be authenticated either with a session cookie or with a Personal Access Token (PAT). Session requests that write data are subject to Django's CSRF checks. The upload and comment endpoints accept both; `POST /api/v2/pretranslate/`, which returns a machine pretranslation for a string, accepts only a PAT. You can create a PAT from your [user settings](https://pontoon.mozilla.org/settings/) page (see the [User Accounts & Settings](../localizer/users.md#personal-access-tokens) documentation for details).
 
 Send the token in the `Authorization` header using the `Bearer` scheme:
 
@@ -491,3 +491,75 @@ could submit thousands of suggestions.
 
 The requirements, limits and status codes of
 [`POST /api/v2/upload/translations/`](#post-apiv2uploadtranslations) also apply here.
+
+### `POST /api/v2/translation-comment/`
+
+Add a comment to a translation, as the authenticated user. The comment is displayed in
+the translate view like any other translation comment, and is included in the
+`comments` field of
+[`GET /api/v2/users/{username}/translations/`](#get-apiv2usersusernametranslations).
+
+The request body is JSON with these fields:
+
+| Field         | Description                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------- |
+| `translation` | ID of the translation, as in the `translation_pk` field of the user translations endpoint |
+| `content`     | Text of the comment, at most 5000 characters                                              |
+
+```bash
+$ curl -X POST \
+  -H "Authorization: Bearer <YOUR-TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"translation": 1234, "content": "Use “scheda” consistently."}' \
+  "https://example.com/api/v2/translation-comment/"
+```
+
+A successful request returns `201` with the new comment:
+
+```json
+{
+  "id": 42,
+  "translation": 1234,
+  "author": { "username": "lqa-bot", "name": "LQA Bot" },
+  "date": "2026-10-03T15:00:40.123456Z",
+  "content": "<p>Use “scheda” consistently.</p>"
+}
+```
+
+`content` is plain text: HTML is escaped, so `@mentions` are not supported. Line breaks
+are kept, and surrounding whitespace is removed. In the response, `content` is the
+comment as stored and displayed in Pontoon: the escaped text, wrapped in a paragraph.
+`author` has the same format as in the `comments` field of the user translations
+endpoint.
+
+Notifications are sent to the author and reviewers of the translation, and to the authors
+of other comments on it. Unlike for comments added in the translate view, the translators
+and managers of the locale are not notified, so that a client reviewing many translations
+does not notify all of them about each comment.
+
+Requirements:
+
+- You must have translator rights for the locale of the translation. Otherwise the
+  request is rejected with `403`.
+- The project of the translation must not be disabled, and must be enabled for the locale.
+  Translations in private projects can only be commented on by administrators. Otherwise
+  the request is rejected with `404`.
+- The endpoint is rate limited per user, with a burst limit of 60 calls per minute and a
+  sustained limit of 600 calls per hour by default (configurable via
+  `API_COMMENT_THROTTLE_BURST` and `API_COMMENT_THROTTLE_SUSTAINED`). Calls over the
+  limit are rejected with `429`. As for the other endpoints, calls rejected by the burst
+  limit still count against the sustained limit.
+
+NOTE: unlike in the UI, where any user can comment, this endpoint requires translator
+rights. This is done to prevent abuse, since a malicious actor could post thousands of
+comments.
+
+Status codes:
+
+| Code  | Meaning                                                                                                  |
+| ----- | -------------------------------------------------------------------------------------------------------- |
+| `201` | Comment added                                                                                            |
+| `400` | Missing or invalid field                                                                                 |
+| `403` | Not authenticated, invalid or expired token, missing CSRF token, or insufficient permission              |
+| `404` | Unknown translation, translation in a disabled or private project, or project not enabled for the locale |
+| `429` | Rate limit exceeded                                                                                      |

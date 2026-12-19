@@ -1,10 +1,12 @@
 import pytest
 
+from notifications.models import Notification
+
 from django.contrib.auth.models import Permission
 from django.urls import reverse
 
 from pontoon.base.models import Comment
-from pontoon.test.factories import TranslationCommentFactory
+from pontoon.test.factories import TranslationCommentFactory, UserFactory
 
 
 @pytest.mark.django_db
@@ -26,6 +28,32 @@ def test_add_comment(member, translation_a):
 
     comment = Comment.objects.get(translation=translation_a, author=member.user)
     assert comment.content == "new comment"
+
+
+@pytest.mark.django_db
+def test_add_comment_notifies_team(member, translation_a, locale_a):
+    """Unlike comments added through the API, comments added in the editor notify
+    all translators and managers of the locale."""
+    translator = UserFactory.create()
+    locale_a.translators_group.user_set.add(translator)
+    manager = UserFactory.create()
+    locale_a.managers_group.user_set.add(manager)
+
+    response = member.client.post(
+        reverse("pontoon.add_comment"),
+        {
+            "translation": translation_a.pk,
+            "entity": translation_a.entity.pk,
+            "locale": translation_a.locale.code,
+            "comment": "new comment",
+        },
+        HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+    )
+
+    assert response.status_code == 200
+    assert {translator.pk, manager.pk} <= set(
+        Notification.objects.values_list("recipient", flat=True)
+    )
 
 
 @pytest.mark.django_db

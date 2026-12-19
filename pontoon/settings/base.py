@@ -1353,6 +1353,10 @@ REST_FRAMEWORK = {
         "terminology_sustained": os.environ.get(
             "API_TERMINOLOGY_THROTTLE_SUSTAINED", "600/hour"
         ),
+        "comment_burst": os.environ.get("API_COMMENT_THROTTLE_BURST", "60/minute"),
+        "comment_sustained": os.environ.get(
+            "API_COMMENT_THROTTLE_SUSTAINED", "600/hour"
+        ),
     },
 }
 
