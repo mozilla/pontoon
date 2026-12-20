@@ -207,6 +207,7 @@ def send_add_comment_notifications(
         human_users()
         .filter(pk__in=recipients, profile__comment_notifications=True)
         .exclude(pk=user.pk)
+        .select_related("profile")
     ):
         send_notification(
             user,

@@ -541,9 +541,9 @@ Requirements:
 
 - You must have translator rights for the locale of the translation. Otherwise the
   request is rejected with `403`.
-- The project of the translation must not be disabled, and must be enabled for the locale.
-  Translations in private projects can only be commented on by administrators. Otherwise
-  the request is rejected with `404`.
+- The string must not be obsolete, and the project of the translation must not be
+  disabled and must be enabled for the locale. Translations in private projects can only
+  be commented on by administrators. Otherwise the request is rejected with `404`.
 - The endpoint is rate limited per user, with a burst limit of 60 calls per minute and a
   sustained limit of 600 calls per hour by default (configurable via
   `API_COMMENT_THROTTLE_BURST` and `API_COMMENT_THROTTLE_SUSTAINED`). Calls over the
@@ -556,10 +556,10 @@ comments.
 
 Status codes:
 
-| Code  | Meaning                                                                                                  |
-| ----- | -------------------------------------------------------------------------------------------------------- |
-| `201` | Comment added                                                                                            |
-| `400` | Missing or invalid field                                                                                 |
-| `403` | Not authenticated, invalid or expired token, missing CSRF token, or insufficient permission              |
-| `404` | Unknown translation, translation in a disabled or private project, or project not enabled for the locale |
-| `429` | Rate limit exceeded                                                                                      |
+| Code  | Meaning                                                                                                                           |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `201` | Comment added                                                                                                                     |
+| `400` | Missing or invalid field                                                                                                          |
+| `403` | Not authenticated, invalid or expired token, missing CSRF token, or insufficient permission                                       |
+| `404` | Unknown translation, translation of an obsolete string or in a disabled or private project, or project not enabled for the locale |
+| `429` | Rate limit exceeded                                                                                                               |

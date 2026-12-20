@@ -1244,8 +1244,9 @@ class TranslationCommentView(APIView):
                 "translation."
             ),
             404: OpenApiResponse(
-                description="Unknown translation, a translation in a disabled or "
-                "private project, or a project not enabled for the locale."
+                description="Unknown translation, a translation of an obsolete "
+                "string or in a disabled or private project, or a project not enabled "
+                "for the locale."
             ),
             429: OpenApiResponse(description="Rate limit exceeded."),
         },
@@ -1267,16 +1268,18 @@ class TranslationCommentView(APIView):
         translation = get_object_or_404(
             Translation.objects.select_related("entity__resource__project", "locale"),
             pk=serializer.validated_data["translation"],
-            entity__resource__project__in=Project.objects.visible_for(
-                request.user
-            ).available(),
+            entity__obsolete=False,
+            entity__resource__project__disabled=False,
+            entity__resource__project__in=Project.objects.visible_for(request.user),
         )
         entity = translation.entity
         project = entity.resource.project
         locale = translation.locale
 
-        get_object_or_404(ProjectLocale, project=project, locale=locale)
-        if not can_translate(request.user, project, locale):
+        project_locale = get_object_or_404(
+            ProjectLocale, project=project, locale=locale
+        )
+        if not can_translate(request.user, project, locale, project_locale):
             raise PermissionDenied(
                 "You don't have permission to comment on this translation."
             )
