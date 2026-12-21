@@ -50,11 +50,29 @@ def test_send_verification_email(member):
 
 
 @pytest.mark.django_db
-def test_send_monthly_activity_summary_excludes_system_users(member, sync_user):
-    """System users must not receive Monthly activity summary emails."""
-    for user in (member.user, sync_user):
+def test_send_monthly_activity_summary_recipients(sync_user, caplog):
+    """Only human subscribers who submitted or reviewed translations get a report."""
+    submitter, reviewer, idle, implicit_reviewer = UserFactory.create_batch(4)
+    for user in (submitter, reviewer, idle, implicit_reviewer, sync_user):
         user.profile.monthly_activity_summary = True
         user.profile.save()
+
+    submitted = ActionLog.ActionType.TRANSLATION_CREATED
+    approved = ActionLog.ActionType.TRANSLATION_APPROVED
+    translation = TranslationFactory(user=submitter)
+    for user, action, implicit in (
+        (submitter, submitted, False),
+        (reviewer, approved, False),
+        (implicit_reviewer, approved, True),
+        (sync_user, approved, False),
+    ):
+        ActionLog.objects.create(
+            performed_by=user,
+            action_type=action,
+            is_implicit_action=implicit,
+            translation=translation,
+            created_at=datetime(2025, 10, 15, tzinfo=UTC),
+        )
 
     # Create snapshots required by send_monthly_activity_summary() and
     # pin the current date.
@@ -68,14 +86,18 @@ def test_send_monthly_activity_summary_excludes_system_users(member, sync_user):
             completion=100.0,
         )
 
-    # Discard the onboarding email sent when the member fixture is created
+    # Discard onboarding emails.
     mail.outbox.clear()
+    caplog.set_level("INFO", logger="pontoon.messaging.emails")
     with patch("pontoon.messaging.emails.timezone") as mock_tz:
         mock_tz.now.return_value = datetime(2025, 11, 1, 6, 30, 0, tzinfo=UTC)
         send_monthly_activity_summary()
 
     recipients = [address for message in mail.outbox for address in message.to]
-    assert recipients == [member.user.contact_email]
+    assert sorted(recipients) == sorted(
+        [submitter.contact_email, reviewer.contact_email]
+    )
+    assert "Monthly activity summary emails sent to 2 users." in caplog.messages
 
 
 @pytest.mark.django_db
