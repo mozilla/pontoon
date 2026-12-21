@@ -120,8 +120,6 @@ def send_add_comment_notifications(
     notified if they are otherwise involved, e.g. as the author of the translation.
     """
     # On translation comment, notify:
-    #   - project-locale translators or locale translators
-    #   - locale managers
     #   - authors of other translation comments in the thread
     #   - translation author
     #   - translation reviewers
@@ -140,8 +138,6 @@ def send_add_comment_notifications(
             recipients.add(translation.unrejected_user.pk)
 
     # On team comment, notify:
-    #   - project-locale translators or locale translators
-    #   - locale managers
     #   - authors of other team comments in the thread
     #   - authors of translation comments
     #   - translation authors
@@ -176,7 +172,8 @@ def send_add_comment_notifications(
             translations.values_list("unrejected_user__pk", flat=True)
         )
 
-    # In both cases, notify locale managers and translators
+    # In both cases, also notify project-locale translators or locale translators,
+    # and locale managers, unless `notify_team` is False.
     if notify_team:
         project_locale = ProjectLocale.objects.get(
             project=entity.resource.project,

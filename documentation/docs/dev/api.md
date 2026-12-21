@@ -505,6 +505,7 @@ The request body is JSON with these fields:
 | ------------- | ----------------------------------------------------------------------------------------- |
 | `translation` | ID of the translation, as in the `translation_pk` field of the user translations endpoint |
 | `content`     | Text of the comment, at most 5000 characters                                              |
+| `notify`      | Optional. Set to `false` to send no notifications. Defaults to `true`                     |
 
 ```bash
 $ curl -X POST \
@@ -535,7 +536,8 @@ endpoint.
 Notifications are sent to the author and reviewers of the translation, and to the authors
 of other comments on it. Unlike for comments added in the translate view, the translators
 and managers of the locale are not notified, so that a client reviewing many translations
-does not notify all of them about each comment.
+does not notify all of them about each comment. Set `notify` to `false` to send no
+notifications at all, e.g. when the translation is a suggestion that already awaits review.
 
 Requirements:
 

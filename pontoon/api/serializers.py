@@ -552,6 +552,11 @@ class TranslationCommentRequestSerializer(serializers.Serializer):
         help_text="Text of the comment, as plain text: HTML is escaped, and line "
         f"breaks are kept. At most {COMMENT_MAX_LENGTH} characters.",
     )
+    notify = serializers.BooleanField(
+        default=True,
+        help_text="Whether to notify the author and reviewers of the translation and "
+        "the authors of other comments on it. Defaults to `true`.",
+    )
 
 
 class TranslationCommentResponseSerializer(serializers.Serializer):

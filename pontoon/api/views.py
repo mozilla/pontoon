@@ -1258,7 +1258,8 @@ class TranslationCommentView(APIView):
             "The content is plain text: HTML is escaped, so mentions are not "
             "supported. The author and reviewers of the translation and the authors "
             "of other comments on it are notified, but unlike in the editor, not "
-            "all translators and managers of the locale."
+            "all translators and managers of the locale. Pass `notify: false` to "
+            "skip notifications, e.g. when the translation already awaits review."
         ),
     )
     def post(self, request):
@@ -1297,11 +1298,17 @@ class TranslationCommentView(APIView):
                 request.user,
                 translation=translation,
             )
-            # A client reviewing many translations would otherwise notify every
-            # translator of the locale about each comment.
-            send_add_comment_notifications(
-                request.user, content, entity, locale, translation, notify_team=False
-            )
+            if serializer.validated_data["notify"]:
+                # A client reviewing many translations would otherwise notify every
+                # translator of the locale about each comment.
+                send_add_comment_notifications(
+                    request.user,
+                    content,
+                    entity,
+                    locale,
+                    translation,
+                    notify_team=False,
+                )
 
         return Response(
             TranslationCommentResponseSerializer(comment).data,

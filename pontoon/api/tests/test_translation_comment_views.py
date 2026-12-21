@@ -38,10 +38,10 @@ def _pat_client(user):
     return client
 
 
-def _comment(client, translation, content="A comment"):
+def _comment(client, translation, content="A comment", **extra):
     return client.post(
         TRANSLATION_COMMENT,
-        {"translation": translation.pk, "content": content},
+        {"translation": translation.pk, "content": content, **extra},
         format="json",
     )
 
@@ -155,6 +155,7 @@ def test_comment_project_locale_translators(commenter, translation_a):
         ({"translation": None}, "content"),
         ({"translation": None, "content": "   "}, "content"),
         ({"translation": None, "content": "a" * 5001}, "content"),
+        ({"translation": None, "content": "A comment", "notify": "maybe"}, "notify"),
     ],
 )
 def test_comment_invalid_request(commenter, translation_a, data, invalid_field):
@@ -215,6 +216,18 @@ def test_comment_project_not_enabled_for_locale(commenter, translation_a):
 
 
 @pytest.mark.django_db
+def test_comment_obsolete_string(commenter, translation_a):
+    entity = translation_a.entity
+    entity.obsolete = True
+    entity.save()
+
+    response = _comment(_pat_client(commenter), translation_a)
+
+    assert response.status_code == 404
+    assert not Comment.objects.exists()
+
+
+@pytest.mark.django_db
 def test_comment_notifications(commenter, translation_a, locale_a):
     """
     The author of the translation and of other comments on it are notified, but not
@@ -236,7 +249,30 @@ def test_comment_notifications(commenter, translation_a, locale_a):
     }
 
 
+@pytest.mark.django_db
+def test_comment_without_notifications(commenter, translation_a):
+    """With `notify: false`, the comment is added and logged, but nobody is notified."""
+    TranslationCommentFactory.create(translation=translation_a)
+
+    response = _comment(_pat_client(commenter), translation_a, notify=False)
+
+    assert response.status_code == 201
+    assert Comment.objects.filter(translation=translation_a, author=commenter).exists()
+    assert ActionLog.objects.filter(
+        action_type=ActionLog.ActionType.COMMENT_ADDED, performed_by=commenter
+    ).exists()
+    assert not Notification.objects.exists()
+
+
 # Throttling
+
+
+@pytest.fixture
+def empty_cache():
+    """Start with an empty cache, and clear it afterwards even if the test fails."""
+    cache.clear()
+    yield
+    cache.clear()
 
 
 @pytest.mark.django_db
@@ -247,14 +283,11 @@ def test_comment_notifications(commenter, translation_a, locale_a):
         {"comment_burst": "60/minute", "comment_sustained": "2/hour"},
     ],
 )
-def test_comment_throttled(monkeypatch, commenter, translation_a, rates):
+def test_comment_throttled(monkeypatch, empty_cache, commenter, translation_a, rates):
     # DRF copies the rates into a class attribute at import time, so overriding the
     # REST_FRAMEWORK setting has no effect here.
     monkeypatch.setattr(SimpleRateThrottle, "THROTTLE_RATES", rates)
-    cache.clear()
 
     client = _pat_client(commenter)
     for expected_status in (201, 201, 429):
         assert _comment(client, translation_a).status_code == expected_status
-
-    cache.clear()
