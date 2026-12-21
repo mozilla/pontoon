@@ -23,9 +23,11 @@ from django.db.models import (
 from django.db.models.functions import Greatest
 from django.http import Http404
 from django.shortcuts import get_object_or_404
+from django.utils.html import escape
 from django.utils.timezone import localdate, make_aware
 
 from pontoon.actionlog.models import ActionLog
+from pontoon.actionlog.utils import log_action
 from pontoon.api.authentication import (
     IsPretranslator,
     PersonalAccessTokenAuthentication,
@@ -54,7 +56,7 @@ from pontoon.base.models import (
     Translation,
     TranslationMemoryEntry,
 )
-from pontoon.base.services import readonly_exists
+from pontoon.base.services import readonly_exists, send_add_comment_notifications
 from pontoon.base.user_utils import can_translate, get_user_by_username
 from pontoon.messaging.notifications import send_badge_notification
 from pontoon.pretranslation.pretranslate import get_pretranslation
@@ -83,6 +85,8 @@ from .serializers import (
     NestedProjectSerializer,
     PretranslationResponseSerializer,
     TermSerializer,
+    TranslationCommentRequestSerializer,
+    TranslationCommentResponseSerializer,
     TranslationMemorySerializer,
     UploadPretranslationsResponseSerializer,
     UploadSuggestionsResponseSerializer,
@@ -1218,4 +1222,95 @@ class UploadSuggestionsView(UploadView):
                 **self.undefined_keys(result),
                 **self.badge_updates(badges),
             }
+        )
+
+
+class TranslationCommentView(APIView):
+    permission_classes = [IsAuthenticated]
+    throttle_classes = SCOPED_THROTTLE_CLASSES
+    throttle_scope = "comment"
+
+    @extend_schema(
+        request=TranslationCommentRequestSerializer,
+        responses={
+            201: OpenApiResponse(
+                response=TranslationCommentResponseSerializer,
+                description="Comment added.",
+            ),
+            400: OpenApiResponse(description="Missing or invalid fields."),
+            403: OpenApiResponse(
+                description="Not authenticated, invalid or expired token, missing "
+                "CSRF token, or missing translate permission for the locale of the "
+                "translation."
+            ),
+            404: OpenApiResponse(
+                description="Unknown translation, a translation of an obsolete "
+                "string or in a disabled or private project, or a project not enabled "
+                "for the locale."
+            ),
+            429: OpenApiResponse(description="Rate limit exceeded."),
+        },
+        description=(
+            "Add a comment to a translation, as the authenticated user. Requires "
+            "translator rights for the locale of the translation, which is stricter "
+            "than the editor, where any user can comment: a write API that did not "
+            "require them would let a single account flood a locale with comments. "
+            "The content is plain text: HTML is escaped, so mentions are not "
+            "supported. The author and reviewers of the translation and the authors "
+            "of other comments on it are notified, but unlike in the editor, not "
+            "all translators and managers of the locale. Pass `notify: false` to "
+            "skip notifications, e.g. when the translation already awaits review."
+        ),
+    )
+    def post(self, request):
+        serializer = TranslationCommentRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        translation = get_object_or_404(
+            Translation.objects.select_related("entity__resource__project", "locale"),
+            pk=serializer.validated_data["translation"],
+            entity__obsolete=False,
+            entity__resource__project__disabled=False,
+            entity__resource__project__in=Project.objects.visible_for(request.user),
+        )
+        entity = translation.entity
+        project = entity.resource.project
+        locale = translation.locale
+
+        project_locale = get_object_or_404(
+            ProjectLocale, project=project, locale=locale
+        )
+        if not can_translate(request.user, project, locale, project_locale):
+            raise PermissionDenied(
+                "You don't have permission to comment on this translation."
+            )
+
+        # Store the plain text the way the editor stores comments: as HTML, in a
+        # paragraph. Line breaks are kept.
+        content = f"<p>{escape(serializer.validated_data['content'])}</p>"
+
+        with transaction.atomic():
+            comment = Comment.objects.create(
+                author=request.user, translation=translation, content=content
+            )
+            log_action(
+                ActionLog.ActionType.COMMENT_ADDED,
+                request.user,
+                translation=translation,
+            )
+            if serializer.validated_data["notify"]:
+                # A client reviewing many translations would otherwise notify every
+                # translator of the locale about each comment.
+                send_add_comment_notifications(
+                    request.user,
+                    content,
+                    entity,
+                    locale,
+                    translation,
+                    notify_team=False,
+                )
+
+        return Response(
+            TranslationCommentResponseSerializer(comment).data,
+            status=status.HTTP_201_CREATED,
         )

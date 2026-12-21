@@ -1,3 +1,4 @@
+import re
 import uuid
 
 from django.contrib.auth.models import User
@@ -14,6 +15,8 @@ from pontoon.base.models.permission_changelog import PermissionChangelog
 from pontoon.base.models.project import Project, ProjectSlugHistory
 from pontoon.base.models.project_locale import ProjectLocale
 from pontoon.base.models.translation import Translation
+from pontoon.base.user_utils import human_users
+from pontoon.messaging.notifications import send_notification
 from pontoon.terminology.models import Term
 
 
@@ -105,3 +108,110 @@ def anonymize_user(user: User):
     Term.objects.filter(created_by=user).update(created_by=new_user)
     Comment.objects.filter(author=user).update(author=new_user)
     PersonalAccessToken.objects.filter(user=user).update(revoked=True)
+
+
+def send_add_comment_notifications(
+    user, comment, entity, locale, translation, notify_team=True
+):
+    """
+    Notify users of a new translation comment or team comment.
+
+    With `notify_team=False`, the translators and managers of the locale are only
+    notified if they are otherwise involved, e.g. as the author of the translation.
+    """
+    # On translation comment, notify:
+    #   - authors of other translation comments in the thread
+    #   - translation author
+    #   - translation reviewers
+    if translation:
+        recipients = set(translation.comments.values_list("author__pk", flat=True))
+
+        # Read the foreign keys rather than the users, which would each be a query.
+        for user_id in (
+            translation.user_id,
+            translation.approved_user_id,
+            translation.unapproved_user_id,
+            translation.rejected_user_id,
+            translation.unrejected_user_id,
+        ):
+            if user_id:
+                recipients.add(user_id)
+
+    # On team comment, notify:
+    #   - authors of other team comments in the thread
+    #   - authors of translation comments
+    #   - translation authors
+    #   - translation reviewers
+    else:
+        recipients = set()
+        translations = Translation.objects.filter(entity=entity, locale=locale)
+
+        recipients = recipients.union(
+            Comment.objects.filter(entity=entity, locale=locale).values_list(
+                "author__pk", flat=True
+            )
+        )
+
+        recipients = recipients.union(
+            Comment.objects.filter(translation__in=translations).values_list(
+                "author__pk", flat=True
+            )
+        )
+
+        recipients = recipients.union(translations.values_list("user__pk", flat=True))
+        recipients = recipients.union(
+            translations.values_list("approved_user__pk", flat=True)
+        )
+        recipients = recipients.union(
+            translations.values_list("unapproved_user__pk", flat=True)
+        )
+        recipients = recipients.union(
+            translations.values_list("rejected_user__pk", flat=True)
+        )
+        recipients = recipients.union(
+            translations.values_list("unrejected_user__pk", flat=True)
+        )
+
+    # In both cases, also notify project-locale translators or locale translators,
+    # and locale managers, unless `notify_team` is False.
+    if notify_team:
+        project_locale = ProjectLocale.objects.get(
+            project=entity.resource.project,
+            locale=locale,
+        )
+        translators = []
+        # Some projects (e.g. system projects) don't have translators group
+        if project_locale.translators_group:
+            # Only notify translators of the project if defined
+            translators = project_locale.translators_group.user_set.values_list(
+                "pk", flat=True
+            )
+        if not translators:
+            translators = locale.translators_group.user_set.values_list("pk", flat=True)
+
+        recipients = recipients.union(translators)
+        recipients = recipients.union(
+            locale.managers_group.user_set.values_list("pk", flat=True)
+        )
+
+    # Notify users, mentioned in a comment
+    usernames = re.findall(r"<a href=\"\/contributors/([\w.@+-]+)/\">.+</a>", comment)
+    recipients = recipients.union(
+        User.objects.filter(username__in=usernames).values_list("pk", flat=True)
+    )
+
+    for recipient in (
+        human_users()
+        .filter(pk__in=recipients, profile__comment_notifications=True)
+        .exclude(pk=user.pk)
+        .select_related("profile")
+    ):
+        send_notification(
+            user,
+            recipient=recipient,
+            verb="has added a comment in",
+            action_object=locale,
+            target=entity,
+            description=comment,
+            category="comment",
+        )

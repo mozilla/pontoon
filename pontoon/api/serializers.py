@@ -536,6 +536,44 @@ class PretranslationResponseSerializer(serializers.Serializer):
     )
 
 
+# Comments are read by people, so anything longer is most likely a runaway client.
+COMMENT_MAX_LENGTH = 5000
+
+
+class TranslationCommentRequestSerializer(serializers.Serializer):
+    """Fields of a request adding a comment to a translation."""
+
+    translation = serializers.IntegerField(
+        help_text="ID of the translation to comment on, as returned in the "
+        "`translation_pk` field of the user translations endpoint."
+    )
+    content = serializers.CharField(
+        max_length=COMMENT_MAX_LENGTH,
+        help_text="Text of the comment, as plain text: HTML is escaped, and line "
+        f"breaks are kept. At most {COMMENT_MAX_LENGTH} characters.",
+    )
+    notify = serializers.BooleanField(
+        default=True,
+        help_text="Whether to notify the author and reviewers of the translation and "
+        "the authors of other comments on it. Defaults to `true`.",
+    )
+
+
+class TranslationCommentResponseSerializer(serializers.Serializer):
+    """Comment added to a translation."""
+
+    id = serializers.IntegerField(source="pk", help_text="ID of the comment.")
+    translation = serializers.IntegerField(
+        source="translation_id", help_text="ID of the translation."
+    )
+    author = UserTranslationCommentAuthorSerializer()
+    date = serializers.DateTimeField(source="timestamp")
+    content = serializers.CharField(
+        help_text="Content of the comment as stored and displayed in Pontoon: the "
+        "escaped text, wrapped in a paragraph."
+    )
+
+
 # A serializer would document `uploadfile` as a plain string unless
 # `COMPONENT_SPLIT_REQUEST` is enabled for the whole API, so the request is described
 # with a raw OpenAPI schema here.

@@ -12,7 +12,7 @@ from django.utils import timezone
 
 
 if TYPE_CHECKING:
-    from pontoon.base.models import Locale, Project, User
+    from pontoon.base.models import Locale, Project, ProjectLocale, User
     from pontoon.base.models.user_profile import UserProfile
 
     SystemUserRole = UserProfile.SystemUserRole
@@ -250,15 +250,25 @@ def user_banner(
     return ("", "")
 
 
-def can_translate(user: User, project: "Project", locale: "Locale") -> bool:
-    """Check if user has suitable permissions to translate in given locale or project/locale."""
+def can_translate(
+    user: User,
+    project: "Project",
+    locale: "Locale",
+    project_locale: "ProjectLocale | None" = None,
+) -> bool:
+    """
+    Check if user has suitable permissions to translate in given locale or project/locale.
+
+    Pass `project_locale` if it's already loaded, to avoid querying it again.
+    """
     from pontoon.base.models.project_locale import ProjectLocale
 
     # Locale managers can translate all projects
     if user.has_perm("base.can_manage_locale", locale):
         return True
 
-    project_locale = ProjectLocale.objects.get(project=project, locale=locale)
+    if project_locale is None:
+        project_locale = ProjectLocale.objects.get(project=project, locale=locale)
     if project_locale.has_custom_translators:
         return user.has_perm("base.can_translate_project_locale", project_locale)
 
