@@ -126,16 +126,16 @@ def send_add_comment_notifications(
     if translation:
         recipients = set(translation.comments.values_list("author__pk", flat=True))
 
-        if translation.user:
-            recipients.add(translation.user.pk)
-        if translation.approved_user:
-            recipients.add(translation.approved_user.pk)
-        if translation.unapproved_user:
-            recipients.add(translation.unapproved_user.pk)
-        if translation.rejected_user:
-            recipients.add(translation.rejected_user.pk)
-        if translation.unrejected_user:
-            recipients.add(translation.unrejected_user.pk)
+        # Read the foreign keys rather than the users, which would each be a query.
+        for user_id in (
+            translation.user_id,
+            translation.approved_user_id,
+            translation.unapproved_user_id,
+            translation.rejected_user_id,
+            translation.unrejected_user_id,
+        ):
+            if user_id:
+                recipients.add(user_id)
 
     # On team comment, notify:
     #   - authors of other team comments in the thread
