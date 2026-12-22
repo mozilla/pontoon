@@ -1613,6 +1613,50 @@ def test_entity_alternate(django_assert_num_queries):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    "obsolete_flags", [(True, False), (False, True), (True, False, True)]
+)
+def test_entity_alternate_prefers_current_entity(obsolete_flags):
+    resource = ResourceFactory(project=ProjectFactory(slug="project"), path="a.xliff")
+    entities = [
+        EntityFactory(resource=resource, key=[f"file-{i}", "ID"], obsolete=obsolete)
+        for i, obsolete in enumerate(obsolete_flags)
+    ]
+
+    response = APIClient().get("/api/v2/entities/project/a.xliff/ID/")
+
+    assert response.status_code == 200
+    assert response.data["id"] == entities[obsolete_flags.index(False)].pk
+
+
+@pytest.mark.django_db
+def test_entity_alternate_single_obsolete_entity():
+    resource = ResourceFactory(project=ProjectFactory(slug="project"), path="a.xliff")
+    entity = EntityFactory(resource=resource, key=["file", "ID"], obsolete=True)
+
+    response = APIClient().get("/api/v2/entities/project/a.xliff/ID/")
+
+    assert response.status_code == 200
+    assert response.data["id"] == entity.pk
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "obsolete_flags",
+    [(False, False), (True, True), (True, False, False), (True, True, True)],
+)
+def test_entity_alternate_ambiguous_key(obsolete_flags):
+    resource = ResourceFactory(project=ProjectFactory(slug="project"), path="a.xliff")
+    for i, obsolete in enumerate(obsolete_flags):
+        EntityFactory(resource=resource, key=[f"file-{i}", "ID"], obsolete=obsolete)
+
+    response = APIClient().get("/api/v2/entities/project/a.xliff/ID/")
+
+    assert response.status_code == 400
+    assert "entity" in response.json()
+
+
+@pytest.mark.django_db
 def test_entity_alternate_renamed_slug_redirects():
     project = ProjectFactory(slug="new-slug")
     ProjectSlugHistoryFactory(project=project, old_slug="old-slug")

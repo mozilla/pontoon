@@ -557,12 +557,18 @@ class EntityIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
         if "pk" in self.kwargs:
             return get_object_or_404(queryset, pk=self.kwargs["pk"])
 
-        return get_object_or_404(
-            queryset,
-            resource__project__slug=self.kwargs["project"],
-            resource__path=self.kwargs["resource"],
-            key__overlap=[self.kwargs["entity"]],
-        )
+        try:
+            return queryset.get_by_key(
+                self.kwargs["project"],
+                self.kwargs["resource"],
+                self.kwargs["entity"],
+            )
+        except Entity.DoesNotExist:
+            raise Http404
+        except Entity.MultipleObjectsReturned:
+            raise ValidationError(
+                {"entity": ["Multiple entities match this key. Use the entity ID."]}
+            )
 
 
 class EntityIndividualByPathView(EntityIndividualView):

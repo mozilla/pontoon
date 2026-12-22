@@ -5,7 +5,7 @@ import requests
 from requests.exceptions import RequestException
 
 from django.http import Http404, JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 
@@ -225,11 +225,11 @@ def entity(request, pk):
 def entity_alternate(request, project, resource, entity):
     """Get corresponding entity given entity."""
 
-    entity = get_object_or_404(
-        Entity,
-        resource__project__slug=project,
-        resource__path=resource,
-        key__overlap=[entity],
-    )
+    visible_projects = Project.objects.visible().visible_for(request.user)
+    entities = Entity.objects.filter(resource__project__in=visible_projects)
+    try:
+        entity = entities.get_by_key(project, resource, entity)
+    except (Entity.DoesNotExist, Entity.MultipleObjectsReturned):
+        raise Http404
 
     return redirect(reverse("pontoon.entity", kwargs={"pk": entity.pk}))
