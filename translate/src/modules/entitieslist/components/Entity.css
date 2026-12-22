@@ -75,7 +75,8 @@
   position: absolute;
 }
 
-.entity .status {
+.entity .status,
+.entity.saved:before {
   color: var(--status-missing-color);
 }
 
@@ -91,19 +92,23 @@
   content: '';
 }
 
-.entity.approved .status {
+.entity.approved .status,
+.entity.approved.saved:before {
   color: var(--status-translated-color);
 }
 
-.entity.pretranslated .status {
+.entity.pretranslated .status,
+.entity.pretranslated.saved:before {
   color: var(--status-pretranslated-color);
 }
 
-.entity.errors .status {
+.entity.errors .status,
+.entity.errors.saved:before {
   color: var(--status-error-color);
 }
 
-.entity.warnings .status {
+.entity.warnings .status,
+.entity.warnings.saved:before {
   color: var(--status-warning-color);
 }
 
@@ -116,6 +121,20 @@
 }
 
 /* Saved animations shorter than SAVED_DURATION in SavedEntity. */
+.entity.saved {
+  isolation: isolate;
+}
+
+.entity.saved:before {
+  animation: entity-saved-row 3.2s linear;
+  background: currentColor;
+  content: '';
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  z-index: -1;
+}
+
 .entity.saved .status:before {
   animation: entity-saved-status 3.2s var(--ease-out) both;
   display: inline-block;
@@ -129,8 +148,19 @@
   top: 13px;
 }
 
-.entity.saved.missing .status:after {
+.entity.saved.missing .status:after,
+.entity.saved.missing:before {
   color: var(--status-unreviewed-color);
+}
+
+.entity.saved + .entity.selected {
+  transition-delay: var(--duration-fast);
+}
+
+@keyframes entity-saved-row {
+  7.5% {
+    opacity: 0.25;
+  }
 }
 
 @keyframes entity-saved-status {
