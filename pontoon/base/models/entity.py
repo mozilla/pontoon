@@ -17,6 +17,27 @@ if TYPE_CHECKING:
     from pontoon.terminology.models import Term
 
 
+class EntityQuerySet(models.QuerySet["Entity"]):
+    def get_by_key(self, project_slug: str, path: str, key: str) -> "Entity":
+        """
+        The entity with `key` as any part of its key, preferring one that is not obsolete.
+
+        Raises `DoesNotExist` if there is none, `MultipleObjectsReturned` if ambiguous.
+        """
+        matches = list(
+            self.filter(
+                resource__project__slug=project_slug,
+                resource__path=path,
+                key__overlap=[key],
+            ).order_by("obsolete", "pk")[:2]
+        )
+        if not matches:
+            raise self.model.DoesNotExist
+        if len(matches) == 2 and matches[0].obsolete == matches[1].obsolete:
+            raise self.model.MultipleObjectsReturned
+        return matches[0]
+
+
 class Entity(DirtyFieldsMixin, models.Model):
     resource: models.ForeignKey["Resource"] = models.ForeignKey(
         Resource, models.CASCADE, related_name="entities"
@@ -50,6 +71,8 @@ class Entity(DirtyFieldsMixin, models.Model):
     term: "Term"
     translation_set: "TranslationQuerySet"
     """Actually a RelatedManager"""
+
+    objects = EntityQuerySet.as_manager()
 
     class Meta:
         indexes = [models.Index(fields=["resource", "obsolete"])]

@@ -9,7 +9,6 @@ from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 
-from pontoon.api.utils import get_entity_by_key
 from pontoon.base.models.entity import Entity
 from pontoon.base.models.locale import Locale
 from pontoon.base.models.project import Project
@@ -229,8 +228,8 @@ def entity_alternate(request, project, resource, entity):
     visible_projects = Project.objects.visible().visible_for(request.user)
     entities = Entity.objects.filter(resource__project__in=visible_projects)
     try:
-        entity = get_entity_by_key(entities, project, resource, entity)
-    except Entity.MultipleObjectsReturned:
+        entity = entities.get_by_key(project, resource, entity)
+    except (Entity.DoesNotExist, Entity.MultipleObjectsReturned):
         raise Http404
 
     return redirect(reverse("pontoon.entity", kwargs={"pk": entity.pk}))
