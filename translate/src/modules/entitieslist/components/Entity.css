@@ -9,6 +9,7 @@
   border: 0;
   outline: 0;
   font-size: 100%;
+  transition: background-color var(--duration-fast);
 }
 
 .entity.checked,
@@ -74,8 +75,11 @@
   position: absolute;
 }
 
-.entity .status:before {
+.entity .status {
   color: var(--status-missing-color);
+}
+
+.entity .status:before {
   content: '';
 }
 
@@ -87,20 +91,107 @@
   content: '';
 }
 
-.entity.approved .status:before {
+.entity.approved .status {
   color: var(--status-translated-color);
 }
 
-.entity.pretranslated .status:before {
+.entity.pretranslated .status {
   color: var(--status-pretranslated-color);
 }
 
-.entity.errors .status:before {
+.entity.errors .status {
   color: var(--status-error-color);
 }
 
-.entity.warnings .status:before {
+.entity.warnings .status {
   color: var(--status-warning-color);
+}
+
+.entity.saving .status:before,
+.entity.saving .status:hover:before {
+  animation: fa-spin 2s infinite linear;
+  content: '\f1ce';
+  display: inline-block;
+  margin: 0 -1px;
+}
+
+/* Saved animations shorter than JUST_SAVED_TIME in SavedEntity. */
+.entity.just-saved .status:before {
+  animation: entity-saved-status 1.6s var(--ease-out) both;
+  display: inline-block;
+}
+
+.entity.just-saved .status:after {
+  animation: entity-saved-check 1.6s var(--ease-out) both;
+  content: '\f00c';
+  left: 15px;
+  position: absolute;
+  top: 13px;
+}
+
+.entity.just-saved.missing .status:after {
+  color: var(--status-unreviewed-color);
+}
+
+.entity:is(.saved, .just-saved):not(.selected):before {
+  background: var(--translation-secondary-color);
+  border-radius: var(--radius-pill);
+  bottom: 10px;
+  content: '';
+  left: 4px;
+  position: absolute;
+  top: 10px;
+  width: 3px;
+}
+
+.entity.just-saved:not(.selected):before {
+  animation: entity-saved-marker var(--duration-medium) var(--ease-out);
+  transform-origin: top;
+}
+
+@keyframes entity-saved-status {
+  from,
+  70% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes entity-saved-check {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes entity-saved-marker {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entity.just-saved .status:before,
+  .entity.just-saved .status:after {
+    transform: none !important;
+  }
 }
 
 .entity.sibling {
