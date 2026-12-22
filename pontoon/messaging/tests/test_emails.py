@@ -51,9 +51,9 @@ def test_send_verification_email(member):
 
 @pytest.mark.django_db
 def test_send_monthly_activity_summary_recipients(sync_user, caplog):
-    """Only human subscribers who submitted or reviewed translations get a report."""
-    submitter, reviewer, idle, implicit_reviewer = UserFactory.create_batch(4)
-    for user in (submitter, reviewer, idle, implicit_reviewer, sync_user):
+    """Only human subscribers with personal activity or team locales get a report."""
+    submitter, reviewer, idle, implicit_reviewer, manager = UserFactory.create_batch(5)
+    for user in (submitter, reviewer, idle, implicit_reviewer, manager, sync_user):
         user.profile.monthly_activity_summary = True
         user.profile.save()
 
@@ -85,6 +85,7 @@ def test_send_monthly_activity_summary_recipients(sync_user, caplog):
             approved_strings=100,
             completion=100.0,
         )
+    locale.managers_group.user_set.add(manager)
 
     # Discard onboarding emails.
     mail.outbox.clear()
@@ -95,9 +96,9 @@ def test_send_monthly_activity_summary_recipients(sync_user, caplog):
 
     recipients = [address for message in mail.outbox for address in message.to]
     assert sorted(recipients) == sorted(
-        [submitter.contact_email, reviewer.contact_email]
+        [submitter.contact_email, reviewer.contact_email, manager.contact_email]
     )
-    assert "Monthly activity summary emails sent to 2 users." in caplog.messages
+    assert "Monthly activity summary emails sent to 3 users." in caplog.messages
 
 
 @pytest.mark.django_db

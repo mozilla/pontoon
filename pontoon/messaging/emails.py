@@ -251,7 +251,11 @@ def send_monthly_activity_summary():
     recipient_count = 0
     for user in users:
         actions = user_month_actions.get(user.pk, {})
-        if not (actions.get("submitted") or actions.get("reviewed")):
+        if not (
+            actions.get("submitted")
+            or actions.get("reviewed")
+            or user_locales.get(user)
+        ):
             continue
 
         user.month_actions = actions
