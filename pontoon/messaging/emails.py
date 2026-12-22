@@ -207,10 +207,6 @@ def send_monthly_activity_summary():
     user_month_actions = _get_monthly_user_actions(users, months_ago=1)
     previous_user_month_actions = _get_monthly_user_actions(users, months_ago=2)
 
-    for user in users:
-        user.month_actions = user_month_actions.get(user.pk, {})
-        user.previous_month_actions = previous_user_month_actions.get(user.pk, {})
-
     # Get locale monthly actions
     locales = Locale.objects.prefetch_related(
         Prefetch("managers_group__user_set", to_attr="fetched_managers"),
@@ -252,7 +248,18 @@ def send_monthly_activity_summary():
     current_year = now.year
     report_year = current_year if current_month > 1 else current_year - 1
 
+    recipient_count = 0
     for user in users:
+        actions = user_month_actions.get(user.pk, {})
+        if not (
+            actions.get("submitted")
+            or actions.get("reviewed")
+            or user_locales.get(user)
+        ):
+            continue
+
+        user.month_actions = actions
+        user.previous_month_actions = previous_user_month_actions.get(user.pk, {})
         body_html = template.render(
             {
                 "subject": subject,
@@ -272,9 +279,7 @@ def send_monthly_activity_summary():
             to=[user.contact_email],
         )
         msg.attach_alternative(body_html, "text/html")
-        msg.send()
-
-    recipient_count = len(users)
+        recipient_count += msg.send()
 
     log.info(f"Monthly activity summary emails sent to {recipient_count} users.")
 
