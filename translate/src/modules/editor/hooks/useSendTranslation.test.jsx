@@ -114,6 +114,23 @@ describe('useSendTranslation', () => {
     expect(savedEntityActions.endSaving).toHaveBeenCalledTimes(1);
   });
 
+  it('ends saving and notifies of a failure on a rejected request', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.mocked(TranslationAPI.createTranslation).mockRejectedValue(
+      new TypeError('Failed to fetch'),
+    );
+
+    const { savedEntityActions, setEditorBusy, showNotification } =
+      mountWrapper();
+    await vi.waitFor(() =>
+      expect(setEditorBusy).toHaveBeenLastCalledWith(false),
+    );
+
+    expect(savedEntityActions.endSaving).toHaveBeenCalledWith(42, false);
+    expect(showNotification).toHaveBeenCalledWith(UNABLE_TO_SAVE_TRANSLATION);
+    console.error.mockRestore();
+  });
+
   describe('notifications', () => {
     const { innerWidth } = window;
 

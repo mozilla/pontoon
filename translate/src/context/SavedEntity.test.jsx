@@ -62,6 +62,18 @@ describe('<SavedEntityProvider>', () => {
     expect(result.state).toEqual({ saving: null, saved: 1 });
   });
 
+  it('drops the mark of an entity that is being saved again', () => {
+    const result = mountSpy();
+
+    act(() => result.actions.startSaving(1));
+    act(() => result.actions.endSaving(1, true));
+    act(() => result.actions.startSaving(1));
+    expect(result.state).toEqual({ saving: 1, saved: null });
+
+    act(() => result.actions.endSaving(1, false));
+    expect(result.state).toEqual({ saving: null, saved: null });
+  });
+
   it('moves the mark to the next saved entity and restarts its animation', () => {
     vi.useFakeTimers();
     const result = mountSpy();

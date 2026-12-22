@@ -38,7 +38,10 @@ export function SavedEntityProvider({
   const actions = useMemo<SavedEntityActions>(
     () => ({
       startSaving: (entity) =>
-        setState((prev) => ({ ...prev, saving: entity })),
+        setState((prev) => ({
+          saving: entity,
+          saved: prev.saved === entity ? null : prev.saved,
+        })),
 
       endSaving(entity, saved) {
         if (saved) {

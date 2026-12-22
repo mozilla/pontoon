@@ -67,18 +67,23 @@ export function useSendTranslation(): (ignoreWarnings?: boolean) => void {
       machinery?.translation === getPlainMessage(entry)
         ? machinery.sources
         : [];
-    const content = await createTranslation(
-      entity.pk,
-      entry,
-      locale.code,
-      forceSuggestions,
-      allResources,
-      ignoreWarnings,
-      sources,
-    );
-    endSaving(entity.pk, !!content.status);
+    let content: Awaited<ReturnType<typeof createTranslation>> | null = null;
+    try {
+      content = await createTranslation(
+        entity.pk,
+        entry,
+        locale.code,
+        forceSuggestions,
+        allResources,
+        ignoreWarnings,
+        sources,
+      );
+    } catch (error) {
+      console.error(error);
+    }
+    endSaving(entity.pk, !!content?.status);
 
-    if (content.status) {
+    if (content?.status) {
       // Narrow screens hide the string list, which otherwise shows the save.
       if (windowWidth === 'narrow') {
         showNotification(TRANSLATION_SAVED);
@@ -113,9 +118,9 @@ export function useSendTranslation(): (ignoreWarnings?: boolean) => void {
 
       // The change did work, we want to move on to the next Entity.
       pushNextTranslatable();
-    } else if (content.failedChecks) {
+    } else if (content?.failedChecks) {
       setFailedChecks(content.failedChecks, 'submitted');
-    } else if (content.same) {
+    } else if (content?.same) {
       // The translation that was provided is the same as an existing
       // translation for that entity.
       showNotification(SAME_TRANSLATION);
