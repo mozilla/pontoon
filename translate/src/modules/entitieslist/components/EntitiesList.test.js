@@ -221,10 +221,9 @@ describe('<EntitiesList>', () => {
   });
 
   it.each([
-    [{ saving: 2, saved: null, justSaved: false }, [null, 'saving']],
-    [{ saving: null, saved: 1, justSaved: true }, ['just-saved', null]],
-    [{ saving: null, saved: 1, justSaved: false }, ['saved', null]],
-    [{ saving: 1, saved: 1, justSaved: true }, ['saving', null]],
+    [{ saving: 2, saved: null }, [null, 'saving']],
+    [{ saving: null, saved: 1 }, ['saved', null]],
+    [{ saving: 1, saved: 1 }, ['saving', null]],
   ])('shows the save state %o of the entities', (savedEntity, expected) => {
     const store = createReduxStore();
     store.dispatch({
@@ -246,7 +245,7 @@ describe('<EntitiesList>', () => {
     const rows = [...container.querySelectorAll('.entity')];
     const saveStates = rows.map(
       (row) =>
-        ['saving', 'just-saved', 'saved']
+        ['saving', 'saved']
           .filter((cn) => row.classList.contains(cn))
           .join(' ') || null,
     );

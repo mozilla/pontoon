@@ -30,32 +30,28 @@ describe('<SavedEntityProvider>', () => {
 
   it('starts with no entity being saved or saved', () => {
     const result = mountSpy();
-    expect(result.state).toEqual({
-      saving: null,
-      saved: null,
-      justSaved: false,
-    });
+    expect(result.state).toEqual({ saving: null, saved: null });
   });
 
   it('tracks the entity whose translation is being saved', () => {
     const result = mountSpy();
     act(() => result.actions.startSaving(1));
-    expect(result.state).toEqual({ saving: 1, saved: null, justSaved: false });
+    expect(result.state).toEqual({ saving: 1, saved: null });
   });
 
-  it('marks the saved entity, and ends its animation after a moment', () => {
+  it('marks the saved entity for a moment', () => {
     vi.useFakeTimers();
     const result = mountSpy();
 
     act(() => result.actions.startSaving(1));
     act(() => result.actions.endSaving(1, true));
-    expect(result.state).toEqual({ saving: null, saved: 1, justSaved: true });
+    expect(result.state).toEqual({ saving: null, saved: 1 });
 
     act(() => vi.advanceTimersByTime(2000));
-    expect(result.state).toEqual({ saving: null, saved: 1, justSaved: false });
+    expect(result.state).toEqual({ saving: null, saved: null });
   });
 
-  it('keeps the last saved entity when saving another one fails', () => {
+  it('does not mark an entity whose save failed', () => {
     const result = mountSpy();
 
     act(() => result.actions.startSaving(1));
@@ -63,7 +59,7 @@ describe('<SavedEntityProvider>', () => {
     act(() => result.actions.startSaving(2));
     act(() => result.actions.endSaving(2, false));
 
-    expect(result.state).toMatchObject({ saving: null, saved: 1 });
+    expect(result.state).toEqual({ saving: null, saved: 1 });
   });
 
   it('moves the mark to the next saved entity and restarts its animation', () => {
@@ -73,13 +69,13 @@ describe('<SavedEntityProvider>', () => {
     act(() => result.actions.endSaving(1, true));
     act(() => vi.advanceTimersByTime(1500));
     act(() => result.actions.endSaving(2, true));
-    expect(result.state).toEqual({ saving: null, saved: 2, justSaved: true });
+    expect(result.state).toEqual({ saving: null, saved: 2 });
 
     act(() => vi.advanceTimersByTime(1500));
-    expect(result.state.justSaved).toBe(true);
+    expect(result.state.saved).toBe(2);
 
     act(() => vi.advanceTimersByTime(500));
-    expect(result.state.justSaved).toBe(false);
+    expect(result.state.saved).toBeNull();
   });
 
   it('does not stop tracking another entity that is being saved', () => {

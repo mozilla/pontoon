@@ -44,13 +44,13 @@ import { ShowNotification } from '~/context/Notification';
 
 function getSaveState(
   entity: number,
-  { saving, saved, justSaved }: SavedEntity,
+  { saving, saved }: SavedEntity,
 ): SaveState {
   if (entity === saving) {
     return 'saving';
   }
   if (entity === saved) {
-    return justSaved ? 'just-saved' : 'saved';
+    return 'saved';
   }
   return null;
 }

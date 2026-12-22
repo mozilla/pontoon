@@ -6,12 +6,11 @@ import React, {
   useState,
 } from 'react';
 
-const JUST_SAVED_TIME = 2000;
+const SAVED_DURATION = 2000;
 
 export type SavedEntity = Readonly<{
   saving: number | null;
   saved: number | null;
-  justSaved: boolean;
 }>;
 
 export type SavedEntityActions = Readonly<{
@@ -19,11 +18,7 @@ export type SavedEntityActions = Readonly<{
   endSaving(entity: number, saved: boolean): void;
 }>;
 
-const initSavedEntity: SavedEntity = {
-  saving: null,
-  saved: null,
-  justSaved: false,
-};
+const initSavedEntity: SavedEntity = { saving: null, saved: null };
 
 export const SavedEntity = createContext(initSavedEntity);
 
@@ -49,14 +44,13 @@ export function SavedEntityProvider({
         if (saved) {
           window.clearTimeout(timeout.current);
           timeout.current = window.setTimeout(
-            () => setState((prev) => ({ ...prev, justSaved: false })),
-            JUST_SAVED_TIME,
+            () => setState((prev) => ({ ...prev, saved: null })),
+            SAVED_DURATION,
           );
         }
         setState((prev) => ({
           saving: prev.saving === entity ? null : prev.saving,
           saved: saved ? entity : prev.saved,
-          justSaved: saved || prev.justSaved,
         }));
       },
     }),

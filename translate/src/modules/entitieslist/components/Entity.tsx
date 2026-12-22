@@ -16,13 +16,7 @@ import {
 
 import './Entity.css';
 
-/**
- * The entity's part in saving translations:
- *   - "saving": its translation is being saved or approved
- *   - "just-saved": its translation was saved a moment ago
- *   - "saved": its translation was saved last, before moving on to the next string
- */
-export type SaveState = 'saving' | 'just-saved' | 'saved' | null;
+export type SaveState = 'saving' | 'saved' | null;
 
 type Props = {
   checkedForBatchEditing: boolean;
