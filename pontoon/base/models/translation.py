@@ -64,6 +64,7 @@ class TranslationQuerySet(models.QuerySet["Translation"]):
             ),
             unreviewed_count=Count(
                 "pk",
+                distinct=True,
                 filter=Q(
                     approved=False, rejected=False, pretranslated=False, fuzzy=False
                 ),

@@ -16,6 +16,7 @@ from pontoon.base.models import (
 )
 from pontoon.checks.models import Error, Warning
 from pontoon.sync import upload as sync_upload
+from pontoon.sync.core.stats import update_stats
 from pontoon.sync.upload import (
     FailedCheck,
     UploadConflictError,
@@ -1433,14 +1434,114 @@ def test_upload_locks_entities_in_order_before_reading_translations(
         import_uploaded_suggestions,
     ],
 )
-def test_upload_does_not_lock_translated_resource(
+def test_upload_locks_only_target_translated_resource_after_writing(
     importer, project_locale_a, resource, po_translation, uploader
 ):
     with CaptureQueriesContext(connection) as queries:
         _import(importer, project_locale_a, resource, uploader)
 
-    assert not [
-        query["sql"]
-        for query in queries.captured_queries
-        if "base_translatedresource" in query["sql"] and " FOR " in query["sql"]
+    statements = [query["sql"] for query in queries.captured_queries]
+    locks = [
+        i
+        for i, sql in enumerate(statements)
+        if 'FROM "base_translatedresource"' in sql and " FOR " in sql
     ]
+    last_write = max(
+        i
+        for i, sql in enumerate(statements)
+        if sql.startswith(
+            ('INSERT INTO "base_translation"', 'UPDATE "base_translation"')
+        )
+    )
+
+    assert len(locks) == 1
+    assert last_write < locks[0]
+
+    where = statements[locks[0]].partition(" WHERE ")[2]
+    assert f'"resource_id" = {resource.pk}' in where
+    assert f'"locale_id" = {project_locale_a.locale.pk}' in where
+    assert " OR " not in where
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "importer",
+    [
+        import_uploaded_file,
+        import_uploaded_pretranslations,
+        import_uploaded_suggestions,
+    ],
+)
+def test_upload_conflicts_with_removed_translated_resource(
+    importer, project_locale_a, resource, uploader
+):
+    """Nothing is imported if the resource was removed from the locale meanwhile."""
+    TranslatedResource.objects.filter(
+        resource=resource, locale=project_locale_a.locale
+    ).delete()
+
+    _import_conflicts(importer, project_locale_a, resource, uploader)
+
+    assert not Translation.objects.filter(string="new translation").exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "importer",
+    [
+        import_uploaded_file,
+        import_uploaded_pretranslations,
+        import_uploaded_suggestions,
+    ],
+)
+def test_upload_leaves_stats_of_other_locales_alone(
+    importer, project_locale_a, resource, locale_b, uploader
+):
+    """Updating the rows of other locales could deadlock with their uploads."""
+    other = TranslatedResourceFactory.create(
+        resource=resource, locale=locale_b, total_strings=123, unreviewed_strings=45
+    )
+
+    _import(importer, project_locale_a, resource, uploader)
+
+    other.refresh_from_db()
+    assert other.total_strings == 123
+    assert other.unreviewed_strings == 45
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "importer",
+    [
+        import_uploaded_file,
+        import_uploaded_pretranslations,
+        import_uploaded_suggestions,
+    ],
+)
+def test_upload_stats_match_project_stats(
+    monkeypatch, importer, project_locale_a, resource, untranslated_entity, uploader
+):
+    """The stats of an uploaded resource are the same as those set by a sync."""
+    monkeypatch.setattr(
+        sync_upload,
+        "run_checks",
+        _failing_checks({"pWarnings": ["first warning", "second warning"]}),
+    )
+    resource.total_strings = 2
+    resource.save()
+    _import(
+        importer,
+        project_locale_a,
+        resource,
+        uploader,
+        contents=(f'{PO_CONTENTS}\n\nmsgid "other_key"\nmsgstr "another translation"'),
+    )
+
+    translated_resource = TranslatedResource.objects.get(
+        resource=resource, locale=project_locale_a.locale
+    )
+    stats = translated_resource.stats_data()
+    update_stats(project_locale_a.project)
+    translated_resource.refresh_from_db()
+
+    assert stats == translated_resource.stats_data()

@@ -3,6 +3,7 @@ from datetime import timedelta
 import pytest
 
 from notifications.models import Notification
+from psycopg2.errors import ConnectionException, DeadlockDetected
 from rest_framework.test import APIClient
 from rest_framework.throttling import SimpleRateThrottle
 
@@ -10,7 +11,7 @@ from django.contrib.auth.hashers import make_password
 from django.contrib.auth.models import Group
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.db import IntegrityError
+from django.db import IntegrityError, OperationalError
 from django.utils.timezone import now
 
 from pontoon.actionlog.models import ActionLog
@@ -478,6 +479,27 @@ def test_upload_resource_not_enabled_for_locale(
 
     assert response.status_code == 404
     assert not Translation.objects.filter(entity__resource=resource_a).exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "cause, status_code", [(DeadlockDetected(), 409), (ConnectionException(), 500)]
+)
+def test_upload_database_error(
+    monkeypatch, cause, status_code, upload_translator, project_locale_a, resource_path
+):
+    """Only a deadlock is reported as a conflict, not other operational errors."""
+
+    def failing_import(*args, **kwargs):
+        raise OperationalError() from cause
+
+    monkeypatch.setattr(sync_upload, IMPORTERS[SUGGESTIONS], failing_import)
+    client = _pat_client(upload_translator.user)
+    client.raise_request_exception = False
+
+    response = _upload(client, SUGGESTIONS, project_locale_a, resource_path)
+
+    assert response.status_code == status_code
 
 
 @pytest.mark.django_db
