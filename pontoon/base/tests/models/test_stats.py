@@ -187,6 +187,23 @@ def test_translation_with_warning(translation_a):
 
 
 @pytest.mark.django_db
+def test_unreviewed_translation_with_multiple_failed_checks(translation_a):
+    """An unreviewed translation is counted once, however many checks it fails."""
+    translation_a.save(
+        failed_checks={"pErrors": ["error"], "pWarnings": ["warning 1", "warning 2"]}
+    )
+
+    assert get_stats(translation_a) == {
+        "total": 1,
+        "approved": 0,
+        "pretranslated": 0,
+        "unreviewed": 1,
+        "warnings": 0,
+        "errors": 0,
+    }
+
+
+@pytest.mark.django_db
 def test_string_stats_includes_private_projects(project_a, locale_a, resource_a):
     """Private projects are included unless only_public is requested."""
     project_a.visibility = Project.Visibility.PRIVATE

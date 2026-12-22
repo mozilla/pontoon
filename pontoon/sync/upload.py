@@ -20,12 +20,12 @@ from pontoon.base.models import (
     Locale,
     Project,
     Resource as DbResource,
+    TranslatedResource,
     Translation,
     User,
 )
 from pontoon.checks.libraries import run_checks
 from pontoon.checks.utils import are_blocking_checks, get_failed_checks_db_objects
-from pontoon.sync.core.stats import update_stats
 from pontoon.sync.core.translations_from_repo import (
     Updates,
     build_translation,
@@ -153,7 +153,7 @@ def import_uploaded_file(
         keys = {entities[key]: key for key in upload_translations}
         written = write_db_updates(project, updates, user, now)
         result.translation_ids = {keys[tx.entity_id]: tx.pk for tx in written}
-        update_stats(project)
+        update_target_stats(db_res, locale)
         ChangedEntityLocale.objects.bulk_create(
             (
                 ChangedEntityLocale(entity_id=entity_id, locale_id=locale_id, when=now)
@@ -205,11 +205,7 @@ def lock_import_target(entity_ids: Iterable[int]) -> None:
     first and then updates its `TranslatedResource` through `adjust_stats()`. A review
     and an import could therefore each hold the lock the other needs next.
 
-    The same inversion could deadlock two imports of different resources. Each would
-    hold its target `TranslatedResource`, then `update_stats()` would try to update all
-    translated resources in the project, including the row held by the other import.
-
-    Entity locks avoid both inversions. The no-key mode still conflicts with other
+    Entity locks avoid this inversion. The no-key mode still conflicts with other
     no-key locks, so overlapping imports still run one at a time, but it does not
     conflict with the key-share lock PostgreSQL takes when inserting a translation
     that references the entity. A full `FOR UPDATE` lock would unnecessarily block
@@ -228,6 +224,32 @@ def lock_import_target(entity_ids: Iterable[int]) -> None:
         .order_by("pk")
         .values_list("pk", flat=True)
     )
+
+
+def update_target_stats(db_res: DbResource, locale: Locale) -> None:
+    """
+    Recalculate the stats of the translated resource targeted by an import.
+
+    Recalculating the whole project would also lock the rows of other locales, and
+    deadlock with their imports: each holds its own row while waiting for the `Project`
+    row in `update_latest_translation()`.
+
+    The row is locked before calculating, so that the stats of a concurrent review are
+    not overwritten. Must run after the translations are written, to lock rows in the
+    same order as `Translation.save()`.
+
+    `total_strings` is copied from the resource rather than recounted, as imports do not
+    change source entities.
+
+    Raises `UploadConflictError` if the translated resource no longer exists.
+    """
+    try:
+        translated_resource = TranslatedResource.objects.select_for_update(
+            no_key=True
+        ).get(resource=db_res, locale=locale)
+    except TranslatedResource.DoesNotExist:
+        raise UploadConflictError()
+    translated_resource.calculate_stats()
 
 
 def translations_by_entity(
@@ -397,7 +419,8 @@ def reject_translations(ids: list[int], now: datetime, user: User) -> list[Actio
 
 
 def write_changes(
-    project: Project,
+    db_res: DbResource,
+    locale: Locale,
     user: User,
     now: datetime,
     applied: list[PendingChange],
@@ -484,7 +507,7 @@ def write_changes(
 
     changed_pks = [tx.pk for tx in created + matched]
     if changed_pks or reject_ids:
-        update_stats(project)
+        update_target_stats(db_res, locale)
         if mark_changed:
             Translation.objects.filter(
                 pk__in=reject_ids + changed_pks
@@ -673,7 +696,8 @@ def import_uploaded_pretranslations(
             result.created += 1
 
     write_changes(
-        project,
+        db_res,
+        locale,
         user,
         now,
         applied,
@@ -797,7 +821,8 @@ def import_uploaded_suggestions(
     result.created = len(applied) - result.restored
 
     write_changes(
-        project,
+        db_res,
+        locale,
         user,
         now,
         applied,

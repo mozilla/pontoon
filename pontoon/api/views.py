@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
+from psycopg2.errors import DeadlockDetected
 from rest_framework import generics, status
 from rest_framework.exceptions import APIException, PermissionDenied, ValidationError
 from rest_framework.permissions import IsAuthenticated
@@ -11,7 +12,7 @@ from rest_framework.views import APIView
 
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.files.uploadedfile import UploadedFile
-from django.db import IntegrityError, transaction
+from django.db import IntegrityError, OperationalError, transaction
 from django.db.models import (
     BooleanField,
     Exists,
@@ -1042,6 +1043,10 @@ class UploadView(APIView):
             raise ValidationError({"uploadfile": [str(error)]})
         except (IntegrityError, UploadConflictError):
             raise UploadConflict()
+        except OperationalError as error:
+            if isinstance(error.__cause__, DeadlockDetected):
+                raise UploadConflict()
+            raise
 
         new_levels = new_badge_levels(user, levels_before)
         for badge, level in new_levels:
