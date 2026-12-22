@@ -8,6 +8,7 @@ import { FailedChecksData } from '~/context/FailedChecksData';
 import { Locale } from '~/context/Locale';
 import { Location } from '~/context/Location';
 import { ShowNotification } from '~/context/Notification';
+import { SavedEntityActions } from '~/context/SavedEntity';
 import { UnsavedActions } from '~/context/UnsavedChanges';
 import { updateEntityTranslation } from '~/modules/entities/actions';
 import { usePushNextTranslatable } from '~/modules/entities/hooks';
@@ -20,6 +21,7 @@ import {
 import { updateResource } from '~/modules/resource/actions';
 import { updateStats } from '~/modules/stats/actions';
 import { useAppDispatch, useAppSelector } from '~/hooks';
+import { useWindowWidth } from '~/hooks/useWindowWidth';
 import { getPlainMessage } from '~/utils/message';
 import { ShowBadgeTooltip } from '~/context/BadgeTooltip';
 
@@ -43,6 +45,8 @@ export function useSendTranslation(): (ignoreWarnings?: boolean) => void {
   const { setEditorBusy } = useContext(EditorActions);
   const { busy, machinery } = useContext(EditorData);
   const entry = useContext(EditorResult);
+  const { startSaving, endSaving } = useContext(SavedEntityActions);
+  const windowWidth = useWindowWidth();
 
   return async (ignoreWarnings = false) => {
     if (busy || entity.pk === 0) {
@@ -56,6 +60,7 @@ export function useSendTranslation(): (ignoreWarnings?: boolean) => void {
 
     NProgress.start();
     setEditorBusy(true);
+    startSaving(entity.pk);
 
     const allResources = location.resource == 'all-resources';
     const sources =
@@ -71,10 +76,13 @@ export function useSendTranslation(): (ignoreWarnings?: boolean) => void {
       ignoreWarnings,
       sources,
     );
+    endSaving(entity.pk, !!content.status);
 
     if (content.status) {
-      // Notify the user of the change that happened.
-      showNotification(TRANSLATION_SAVED);
+      // Narrow screens hide the string list, which otherwise shows the save.
+      if (windowWidth === 'narrow') {
+        showNotification(TRANSLATION_SAVED);
+      }
 
       // Ignore existing unsavedchanges because they are saved now.
       resetUnsavedChanges(true);
