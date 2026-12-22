@@ -117,12 +117,12 @@
 
 /* Saved animations shorter than SAVED_DURATION in SavedEntity. */
 .entity.saved .status:before {
-  animation: entity-saved-status 1.6s var(--ease-out) both;
+  animation: entity-saved-status 3.2s var(--ease-out) both;
   display: inline-block;
 }
 
 .entity.saved .status:after {
-  animation: entity-saved-check 1.6s var(--ease-out) both;
+  animation: entity-saved-check 3.2s var(--ease-out) both;
   content: '\f00c';
   left: 15px;
   position: absolute;
@@ -135,7 +135,7 @@
 
 @keyframes entity-saved-status {
   from,
-  70% {
+  85% {
     opacity: 0;
     transform: scale(0.5);
   }
@@ -150,12 +150,12 @@
     opacity: 0;
     transform: scale(0.5);
   }
-  15% {
+  7.5% {
     opacity: 1;
     transform: scale(1.2);
   }
-  30%,
-  70% {
+  15%,
+  85% {
     opacity: 1;
     transform: none;
   }

@@ -47,7 +47,7 @@ describe('<SavedEntityProvider>', () => {
     act(() => result.actions.endSaving(1, true));
     expect(result.state).toEqual({ saving: null, saved: 1 });
 
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => vi.advanceTimersByTime(4000));
     expect(result.state).toEqual({ saving: null, saved: null });
   });
 
@@ -67,14 +67,14 @@ describe('<SavedEntityProvider>', () => {
     const result = mountSpy();
 
     act(() => result.actions.endSaving(1, true));
-    act(() => vi.advanceTimersByTime(1500));
+    act(() => vi.advanceTimersByTime(3000));
     act(() => result.actions.endSaving(2, true));
     expect(result.state).toEqual({ saving: null, saved: 2 });
 
-    act(() => vi.advanceTimersByTime(1500));
+    act(() => vi.advanceTimersByTime(3000));
     expect(result.state.saved).toBe(2);
 
-    act(() => vi.advanceTimersByTime(500));
+    act(() => vi.advanceTimersByTime(1000));
     expect(result.state.saved).toBeNull();
   });
 

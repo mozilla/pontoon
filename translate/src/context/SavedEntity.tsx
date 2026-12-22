@@ -6,7 +6,7 @@ import React, {
   useState,
 } from 'react';
 
-const SAVED_DURATION = 2000;
+const SAVED_DURATION = 4000;
 
 export type SavedEntity = Readonly<{
   saving: number | null;
