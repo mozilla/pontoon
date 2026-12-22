@@ -16,12 +16,21 @@ import {
 
 import './Entity.css';
 
+/**
+ * The entity's part in saving translations:
+ *   - "saving": its translation is being saved or approved
+ *   - "just-saved": its translation was saved a moment ago
+ *   - "saved": its translation was saved last, before moving on to the next string
+ */
+export type SaveState = 'saving' | 'just-saved' | 'saved' | null;
+
 type Props = {
   checkedForBatchEditing: boolean;
   toggleForBatchEditing: (entityPK: number, shiftPressed: boolean) => void;
   entity: EntityType;
   isReadOnlyEditor: boolean;
   selected: boolean;
+  saveState: SaveState;
   selectEntity: (entity: EntityType) => void;
   getSiblingEntities: (entityPK: number) => void;
   parameters: Location;
@@ -50,6 +59,7 @@ export function Entity({
   getSiblingEntities,
   isReadOnlyEditor,
   parameters,
+  saveState,
   selected,
   selectEntity,
   toggleForBatchEditing,
@@ -116,6 +126,7 @@ export function Entity({
     isTranslator && !isReadOnlyEditor && 'batch-editable',
     checkedForBatchEditing && 'checked',
     entity.isSibling && 'sibling',
+    saveState,
   );
 
   return (

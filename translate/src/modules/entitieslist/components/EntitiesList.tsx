@@ -34,12 +34,26 @@ import {
 } from '~/modules/batchactions/actions';
 import { DEFAULT_SEARCH_OPTIONS } from '~/modules/search/constants';
 import { useBatchactions } from '~/modules/batchactions/hooks';
+import { SavedEntity } from '~/context/SavedEntity';
 import { UnsavedActions } from '~/context/UnsavedChanges';
 
 import './EntitiesList.css';
-import { Entity } from './Entity';
+import { Entity, type SaveState } from './Entity';
 import { USER } from '~/modules/user';
 import { ShowNotification } from '~/context/Notification';
+
+function getSaveState(
+  entity: number,
+  { saving, saved, justSaved }: SavedEntity,
+): SaveState {
+  if (entity === saving) {
+    return 'saving';
+  }
+  if (entity === saved) {
+    return justSaved ? 'just-saved' : 'saved';
+  }
+  return null;
+}
 
 const EntitiesToolbar = ({
   count,
@@ -110,6 +124,7 @@ export function EntitiesList(): React.ReactElement<'div'> {
   const location = useContext(Location);
   const isAuthUser = useAppSelector((state) => state[USER].isAuthenticated);
   const { checkUnsavedChanges } = useContext(UnsavedActions);
+  const savedEntity = useContext(SavedEntity);
 
   const mounted = useRef(false);
   const list = useRef<HTMLDivElement>(null);
@@ -411,6 +426,7 @@ export function EntitiesList(): React.ReactElement<'div'> {
             entity={entity}
             isReadOnlyEditor={entity.readonly || !isAuthUser}
             selected={!selectedEntitiesCount && entity.pk === location.entity}
+            saveState={getSaveState(entity.pk, savedEntity)}
             selectEntity={selectEntity}
             getSiblingEntities={getSiblingEntities_}
             parameters={location}

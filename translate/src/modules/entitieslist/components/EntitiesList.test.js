@@ -1,6 +1,8 @@
 import { createMemoryHistory } from 'history';
+import React from 'react';
 // import { mockAllIsIntersecting } from 'react-intersection-observer/test-utils';
 
+import { SavedEntity } from '~/context/SavedEntity';
 import * as BatchActions from '~/modules/batchactions/actions';
 import * as EntitiesActions from '~/modules/entities/actions';
 import * as uxaction from '~/api/uxaction';
@@ -216,6 +218,39 @@ describe('<EntitiesList>', () => {
     });
 
     expect(history.location.search).toBe('?status=missing');
+  });
+
+  it.each([
+    [{ saving: 2, saved: null, justSaved: false }, [null, 'saving']],
+    [{ saving: null, saved: 1, justSaved: true }, ['just-saved', null]],
+    [{ saving: null, saved: 1, justSaved: false }, ['saved', null]],
+    [{ saving: 1, saved: 1, justSaved: true }, ['saving', null]],
+  ])('shows the save state %o of the entities', (savedEntity, expected) => {
+    const store = createReduxStore();
+    store.dispatch({
+      type: EntitiesActions.RECEIVE_ENTITIES,
+      entities: ENTITIES,
+      hasMore: false,
+    });
+
+    const { container } = mountComponentWithStore(
+      () =>
+        React.createElement(
+          SavedEntity.Provider,
+          { value: savedEntity },
+          React.createElement(EntitiesList),
+        ),
+      store,
+    );
+
+    const rows = [...container.querySelectorAll('.entity')];
+    const saveStates = rows.map(
+      (row) =>
+        ['saving', 'just-saved', 'saved']
+          .filter((cn) => row.classList.contains(cn))
+          .join(' ') || null,
+    );
+    expect(saveStates).toEqual(expected);
   });
 
   it('toggles entity for batch editing', () => {
