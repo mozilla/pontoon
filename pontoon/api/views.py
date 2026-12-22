@@ -37,6 +37,7 @@ from pontoon.api.throttling import SCOPED_THROTTLE_CLASSES
 from pontoon.api.utils import (
     former_locale,
     former_project,
+    get_entity_by_key,
     get_locale_or_404,
     get_project_or_404,
     locales_by_code,
@@ -556,12 +557,17 @@ class EntityIndividualView(RequestFieldsMixin, generics.RetrieveAPIView):
         if "pk" in self.kwargs:
             return get_object_or_404(queryset, pk=self.kwargs["pk"])
 
-        return get_object_or_404(
-            queryset,
-            resource__project__slug=self.kwargs["project"],
-            resource__path=self.kwargs["resource"],
-            key__overlap=[self.kwargs["entity"]],
-        )
+        try:
+            return get_entity_by_key(
+                queryset,
+                self.kwargs["project"],
+                self.kwargs["resource"],
+                self.kwargs["entity"],
+            )
+        except Entity.MultipleObjectsReturned:
+            raise ValidationError(
+                {"entity": ["Multiple entities match this key. Use the entity ID."]}
+            )
 
 
 class EntityIndividualByPathView(EntityIndividualView):

@@ -91,3 +91,53 @@ def test_search_locale_defaults_to_homepage_locale(
     response = member.client.get(search_url, HTTP_ACCEPT_LANGUAGE=locale_b.code)
     assert response.status_code == 200
     assert f'<span class="code">{locale_a.code}</span>' in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_entity_alternate_prefers_current_entity(client, resource_a):
+    """A string moved to another file has both an obsolete and a current entity."""
+    factories.EntityFactory(resource=resource_a, key=["old", "ID"], obsolete=True)
+    current = factories.EntityFactory(resource=resource_a, key=["new", "ID"])
+
+    response = client.get(
+        reverse(
+            "pontoon.entity.alternate",
+            args=[resource_a.project.slug, resource_a.path, "ID"],
+        )
+    )
+
+    assert response.status_code == 302
+    assert response["Location"] == reverse("pontoon.entity", args=[current.pk])
+
+
+@pytest.mark.django_db
+def test_entity_alternate_ambiguous_key(client, resource_a):
+    for path in ("file-1", "file-2"):
+        factories.EntityFactory(resource=resource_a, key=[path, "ID"])
+
+    response = client.get(
+        reverse(
+            "pontoon.entity.alternate",
+            args=[resource_a.project.slug, resource_a.path, "ID"],
+        )
+    )
+
+    assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_entity_alternate_private_project(client, admin_client, resource_a):
+    """The ID of an entity is only exposed to users who can access its project."""
+    resource_a.project.visibility = "private"
+    resource_a.project.save()
+    entity = factories.EntityFactory(resource=resource_a, key=["ID"])
+    url = reverse(
+        "pontoon.entity.alternate",
+        args=[resource_a.project.slug, resource_a.path, "ID"],
+    )
+
+    assert client.get(url).status_code == 404
+
+    response = admin_client.get(url)
+    assert response.status_code == 302
+    assert response["Location"] == reverse("pontoon.entity", args=[entity.pk])

@@ -5,10 +5,11 @@ import requests
 from requests.exceptions import RequestException
 
 from django.http import Http404, JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.template.loader import render_to_string
 from django.urls import reverse
 
+from pontoon.api.utils import get_entity_by_key
 from pontoon.base.models.entity import Entity
 from pontoon.base.models.locale import Locale
 from pontoon.base.models.project import Project
@@ -225,11 +226,11 @@ def entity(request, pk):
 def entity_alternate(request, project, resource, entity):
     """Get corresponding entity given entity."""
 
-    entity = get_object_or_404(
-        Entity,
-        resource__project__slug=project,
-        resource__path=resource,
-        key__overlap=[entity],
-    )
+    visible_projects = Project.objects.visible().visible_for(request.user)
+    entities = Entity.objects.filter(resource__project__in=visible_projects)
+    try:
+        entity = get_entity_by_key(entities, project, resource, entity)
+    except Entity.MultipleObjectsReturned:
+        raise Http404
 
     return redirect(reverse("pontoon.entity", kwargs={"pk": entity.pk}))
