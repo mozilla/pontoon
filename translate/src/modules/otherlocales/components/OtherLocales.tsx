@@ -38,33 +38,46 @@ export function OtherLocales({
 
   return (
     <section className='other-locales'>
-      <ul className='preferred-list'>
-        {translations.map((translation, index) =>
-          translation.is_preferred ? (
-            <OtherLocaleTranslationComponent
-              entity={entity}
-              index={index}
-              key={index}
-              parameters={parameters}
-              translation={translation}
-            />
-          ) : null,
-        )}
-      </ul>
+      <header>
+        <Localized id='otherlocales-OtherLocales--all-translations'>
+          <a
+            href={`/entities/${entity.pk}/`}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            See translations in all locales
+          </a>
+        </Localized>
+      </header>
+      <div className='list-wrapper'>
+        <ul className='preferred-list'>
+          {translations.map((translation, index) =>
+            translation.is_preferred ? (
+              <OtherLocaleTranslationComponent
+                entity={entity}
+                index={index}
+                key={index}
+                parameters={parameters}
+                translation={translation}
+              />
+            ) : null,
+          )}
+        </ul>
 
-      <ul>
-        {translations.map((translation, index) =>
-          translation.is_preferred ? null : (
-            <OtherLocaleTranslationComponent
-              entity={entity}
-              index={index}
-              key={index}
-              parameters={parameters}
-              translation={translation}
-            />
-          ),
-        )}
-      </ul>
+        <ul>
+          {translations.map((translation, index) =>
+            translation.is_preferred ? null : (
+              <OtherLocaleTranslationComponent
+                entity={entity}
+                index={index}
+                key={index}
+                parameters={parameters}
+                translation={translation}
+              />
+            ),
+          )}
+        </ul>
+      </div>
     </section>
   );
 }
