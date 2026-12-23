@@ -98,6 +98,44 @@ describe('<Metadata>', () => {
     expect(navigateToPath).toHaveBeenCalledWith(target);
   });
 
+  it('links the entity key to the page with all translations', () => {
+    const { container } = createMetadata({
+      ...ENTITY,
+      format: 'ini',
+      key: ['section', 'name'],
+    });
+
+    const link = container.querySelector('a.entity-key');
+    expect(link.textContent).toBe('name•section');
+    expect(link.getAttribute('href')).toBe(`/entities/${ENTITY.pk}/`);
+    expect(link.getAttribute('target')).toBe('_blank');
+  });
+
+  it('links the context of gettext strings, without the source string', () => {
+    const { container } = createMetadata({
+      ...ENTITY,
+      format: 'gettext',
+      key: ['le test', 'my context'],
+    });
+
+    const link = container.querySelector('a.entity-key');
+    expect(link.textContent).toBe('my context');
+    expect(link.getAttribute('href')).toBe(`/entities/${ENTITY.pk}/`);
+  });
+
+  it('does not add an entity key link to gettext strings without context', () => {
+    const { container } = createMetadata({
+      ...ENTITY,
+      format: 'gettext',
+      key: ['le test'],
+    });
+
+    expect(container.querySelector('a.entity-key')).toBeNull();
+    expect(container.querySelector('.context .content').textContent).toBe(
+      `${ENTITY.path}•${ENTITY.project.name}`,
+    );
+  });
+
   it('finds examples for placeholders with source', () => {
     const { container } = createMetadata({
       ...ENTITY,

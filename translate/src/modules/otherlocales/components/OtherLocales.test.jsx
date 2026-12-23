@@ -51,6 +51,24 @@ describe('<OtherLocales>', () => {
     expect(getAllByTitle(testTitle)).toHaveLength(3);
   });
 
+  it('links to the page with translations in all locales', () => {
+    const { getByRole } = mountComponentWithStore(
+      OtherLocales,
+      createReduxStore(),
+      {
+        entity: { pk: 42, format: '' },
+        otherlocales: { translations: [{ locale: { code: 'ar' } }] },
+        parameters: { locale: 'kg', project: 'tmo' },
+      },
+      undefined,
+      'otherlocales-OtherLocales--all-translations = test-link',
+    );
+
+    const link = getByRole('link', { name: 'test-link' });
+    expect(link).toHaveAttribute('href', '/entities/42/');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('returns null while otherlocales are loading', () => {
     const otherlocales = {
       fetching: true,
@@ -70,7 +88,7 @@ describe('<OtherLocales>', () => {
       translations: [],
     };
     const user = {};
-    const { getByText } = render(
+    const { container, getByText } = render(
       <MockLocalizationProvider
         resources={[`history-History--no-translations = ${message}`]}
       >
@@ -78,5 +96,6 @@ describe('<OtherLocales>', () => {
       </MockLocalizationProvider>,
     );
     getByText(message);
+    expect(container.querySelector('header')).toBeNull();
   });
 });

@@ -667,6 +667,12 @@ notification--comment-edited = Comment edited
 notification--comment-deleted = Comment deleted
 
 
+## OtherLocales
+## Shows translations of the current string in other locales
+
+otherlocales-OtherLocales--all-translations = See translations in all locales
+
+
 ## OtherLocales Translation
 ## Shows a specific translation from a different locale
 
