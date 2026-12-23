@@ -8,6 +8,7 @@ import './index.css';
 import { App } from './App';
 import { EntitiesListProvider } from './context/EntitiesList';
 import { LocationProvider } from './context/Location';
+import { SavedEntityProvider } from './context/SavedEntity';
 import { UnsavedChangesProvider } from './context/UnsavedChanges';
 import { AppLocalizationProvider } from './modules/l10n/components/AppLocalizationProvider';
 import { history } from './historyInstance';
@@ -24,7 +25,9 @@ render(
       <AppLocalizationProvider>
         <UnsavedChangesProvider>
           <EntitiesListProvider>
-            <App />
+            <SavedEntityProvider>
+              <App />
+            </SavedEntityProvider>
           </EntitiesListProvider>
         </UnsavedChangesProvider>
       </AppLocalizationProvider>
