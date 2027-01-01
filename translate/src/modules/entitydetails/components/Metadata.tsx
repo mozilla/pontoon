@@ -210,34 +210,50 @@ const EntityContext = ({
   entity: Entity;
   localeCode: string;
   navigateToPath: (path: string) => void;
-}) => (
-  <Localized id='entitydetails-Metadata--context' attrs={{ title: true }}>
-    <Property title='CONTEXT' className='context'>
-      {key
-        .filter((_, i) => i !== 0 || format !== 'gettext')
-        .toReversed()
-        .map((k, i) => (
-          <Fragment key={i}>
-            {k}
+}) => {
+  // The first key part of gettext entities is the source string
+  const keyParts = key
+    .filter((_, i) => i !== 0 || format !== 'gettext')
+    .toReversed();
+
+  return (
+    <Localized id='entitydetails-Metadata--context' attrs={{ title: true }}>
+      <Property title='CONTEXT' className='context'>
+        {keyParts.length > 0 && (
+          <>
+            <a
+              href={`/entities/${pk}/`}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='entity-key'
+            >
+              {keyParts.map((k, i) => (
+                <Fragment key={i}>
+                  {i > 0 && <span className='divider'>&bull;</span>}
+                  {k}
+                </Fragment>
+              ))}
+            </a>
             <span className='divider'>&bull;</span>
-          </Fragment>
-        ))}
-      <a
-        href={`/${localeCode}/${project.slug}/${path}/?string=${pk}`}
-        onClick={(ev) => {
-          ev.preventDefault();
-          const { pathname, search } = ev.currentTarget;
-          navigateToPath(pathname + search);
-        }}
-        className='resource-path'
-      >
-        {path}
-      </a>
-      <span className='divider'>&bull;</span>
-      <a href={`/${localeCode}/${project.slug}/`}>{project.name}</a>
-    </Property>
-  </Localized>
-);
+          </>
+        )}
+        <a
+          href={`/${localeCode}/${project.slug}/${path}/?string=${pk}`}
+          onClick={(ev) => {
+            ev.preventDefault();
+            const { pathname, search } = ev.currentTarget;
+            navigateToPath(pathname + search);
+          }}
+          className='resource-path'
+        >
+          {path}
+        </a>
+        <span className='divider'>&bull;</span>
+        <a href={`/${localeCode}/${project.slug}/`}>{project.name}</a>
+      </Property>
+    </Localized>
+  );
+};
 
 /**
  * Component showing metadata of an entity.
