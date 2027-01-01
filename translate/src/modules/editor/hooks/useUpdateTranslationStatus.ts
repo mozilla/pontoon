@@ -8,6 +8,7 @@ import { FailedChecksData } from '~/context/FailedChecksData';
 import { HistoryData } from '~/context/HistoryData';
 import { Location } from '~/context/Location';
 import { ShowNotification } from '~/context/Notification';
+import { SavedEntityActions } from '~/context/SavedEntity';
 import { ShowBadgeTooltip } from '~/context/BadgeTooltip';
 import { updateEntityTranslation } from '~/modules/entities/actions';
 import { usePushNextTranslatable } from '~/modules/entities/hooks';
@@ -24,6 +25,7 @@ import {
 import { updateResource } from '~/modules/resource/actions';
 import { updateStats } from '~/modules/stats/actions';
 import { useAppDispatch } from '~/hooks';
+import { useWindowWidth } from '~/hooks/useWindowWidth';
 
 /**
  * Return a function to update the status (approved, rejected... ) of a translation.
@@ -45,6 +47,8 @@ export function useUpdateTranslationStatus(
   const { updateHistory } = useContext(HistoryData);
   const { setFailedChecks } = useContext(FailedChecksData);
   const { setEditorBusy, setEditorFromHistory } = useContext(EditorActions);
+  const { startSaving, endSaving } = useContext(SavedEntityActions);
+  const windowWidth = useWindowWidth();
 
   return async (
     translationId: number,
@@ -60,6 +64,11 @@ export function useUpdateTranslationStatus(
     }
     NProgress.start();
 
+    const approve = change === 'approve';
+    if (approve) {
+      startSaving(entity.pk);
+    }
+
     let results: Awaited<ReturnType<typeof setTranslationStatus>> | null = null;
     try {
       results = await setTranslationStatus(
@@ -70,6 +79,10 @@ export function useUpdateTranslationStatus(
       );
     } catch (error) {
       console.error(error);
+    }
+
+    if (approve) {
+      endSaving(entity.pk, !!results?.status);
     }
 
     // Update the UI based on the response.
@@ -88,7 +101,10 @@ export function useUpdateTranslationStatus(
       showNotification(getNotification(change, false));
       updateHistory();
     } else {
-      showNotification(getNotification(change, true));
+      // Narrow screens hide the string list, which otherwise shows approvals.
+      if (!approve || windowWidth === 'narrow') {
+        showNotification(getNotification(change, true));
+      }
 
       if (results.translation && change === 'approve') {
         // The change did work, we want to move on to the next Entity.

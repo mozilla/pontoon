@@ -16,12 +16,15 @@ import {
 
 import './Entity.css';
 
+export type SaveState = 'saving' | 'saved' | null;
+
 type Props = {
   checkedForBatchEditing: boolean;
   toggleForBatchEditing: (entityPK: number, shiftPressed: boolean) => void;
   entity: EntityType;
   isReadOnlyEditor: boolean;
   selected: boolean;
+  saveState: SaveState;
   selectEntity: (entity: EntityType) => void;
   getSiblingEntities: (entityPK: number) => void;
   parameters: Location;
@@ -50,6 +53,7 @@ export function Entity({
   getSiblingEntities,
   isReadOnlyEditor,
   parameters,
+  saveState,
   selected,
   selectEntity,
   toggleForBatchEditing,
@@ -116,6 +120,7 @@ export function Entity({
     isTranslator && !isReadOnlyEditor && 'batch-editable',
     checkedForBatchEditing && 'checked',
     entity.isSibling && 'sibling',
+    saveState,
   );
 
   return (

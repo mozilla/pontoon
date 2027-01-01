@@ -100,6 +100,24 @@ describe('<Entity>', () => {
     expect(container.querySelector(`.${classname}`)).toBeInTheDocument();
   });
 
+  it.each(['saving', 'saved'])('renders the %s save state', (saveState) => {
+    const { getByRole } = render(
+      <WrapEntity entity={ENTITY_A} saveState={saveState} parameters={{}} />,
+    );
+
+    expect(getByRole('button')).toHaveClass(saveState);
+  });
+
+  it('renders no save state for other entities', () => {
+    const { getByRole } = render(
+      <WrapEntity entity={ENTITY_A} saveState={null} parameters={{}} />,
+    );
+
+    const li = getByRole('button');
+    expect(li).not.toHaveClass('saving');
+    expect(li).not.toHaveClass('saved');
+  });
+
   it('calls the selectEntity function on click on li', () => {
     const selectEntityFn = vi.fn();
     const { getByRole } = render(
